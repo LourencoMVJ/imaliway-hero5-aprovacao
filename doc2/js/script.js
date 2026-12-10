@@ -1085,7 +1085,7 @@
     const btn = document.querySelector('.topbar-cta');
     if (btn) {
       btn.addEventListener('click', () => {
-        window.location.href = '/Formulario/index.html';
+        window.location.href = '/imaliway-hero5-aprovacao/Formulario/index.html';
       });
     }
   }

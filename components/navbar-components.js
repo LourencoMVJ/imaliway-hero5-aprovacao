@@ -11,7 +11,7 @@ class SiteHeader extends HTMLElement {
     const loginUrl = `${authBase}?tab=login`;
     const signupUrl = `${authBase}?tab=signup`;
     // Botão "Solicitar acesso" — caminho absoluto para funcionar em qualquer profundidade de página
-    const accessUrl = '/Formulario/index.html';
+    const accessUrl = '/imaliway-hero5-aprovacao/Formulario/index.html';
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -183,14 +183,14 @@ class SiteHeader extends HTMLElement {
       <header class="navbar" id="navbar">
         <div class="nav-wrap">
           <a href="/" class="nav-logo" aria-label="IMaliway">
-            <img src="/assets/designer/Logo MWay.png" alt="iMali Way" style="height:32px;width:auto;display:block;">
+            <img src="/imaliway-hero5-aprovacao/assets/designer/Logo MWay.png" alt="iMali Way" style="height:32px;width:auto;display:block;">
           </a>
 
           <nav class="nav-links" aria-label="Navegação" id="navLinks">
             <a href="/" class="nav-link active" data-i18n="home">Início</a>
             <a href="/#tarifario" class="nav-link" id="navTarifario" data-i18n="pricing">Tarifário</a>
-            <a href="/doc2/doc.html" class="nav-link" data-i18n="docs">Documentação</a>
-            <a href="/contactV2/index.html" class="nav-link" data-i18n="contacts">Contactos</a>
+            <a href="/imaliway-hero5-aprovacao/doc2/doc.html" class="nav-link" data-i18n="docs">Documentação</a>
+            <a href="/imaliway-hero5-aprovacao/contactV2/index.html" class="nav-link" data-i18n="contacts">Contactos</a>
           </nav>
 
           <div class="nav-end">
@@ -217,9 +217,9 @@ class SiteHeader extends HTMLElement {
         <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
           <a href="/" class="mob-link" data-i18n="home">Início</a>
           <a href="/#tarifario" class="mob-link" id="mobTarifario" data-i18n="pricing">Tarifário</a>
-          <a href="/doc2/doc.html" class="mob-link" data-i18n="docs">Documentação</a>
+          <a href="/imaliway-hero5-aprovacao/doc2/doc.html" class="mob-link" data-i18n="docs">Documentação</a>
           <a href="#link-sandbox" class="mob-link" data-i18n="sandbox">Sandbox</a>
-          <a href="/contactV2/index.html" class="mob-link" data-i18n="contacts">Contactos</a>
+          <a href="/imaliway-hero5-aprovacao/contactV2/index.html" class="mob-link" data-i18n="contacts">Contactos</a>
           <div class="mob-ctas">
             <a href="${signupUrl}" class="btn btn-ghost nav-hidden" data-i18n="signup">Criar conta</a>
             <a href="${loginUrl}" class="btn btn-primary nav-hidden" data-i18n="login">Iniciar sessão</a>
