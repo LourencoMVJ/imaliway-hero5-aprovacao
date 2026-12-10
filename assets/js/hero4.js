@@ -33,9 +33,11 @@
 
   var applyVars = function (c) {
     var h = c.hand, sc = c.screen, s = stage.style;
+    /* hero com data-scale-offsets: os ajustes finos em px escalam com a altura do ecrã (referência 860 px), para a mão ficar sempre no mesmo sítio do canto */
+    var k = 1; if (stage.parentNode.hasAttribute('data-scale-offsets')) k = Math.min(1.6, Math.max(.5, stage.getBoundingClientRect().height / 860));
     s.setProperty('--h4-h', 'min(' + h.heightCqh + 'cqh, ' + h.maxHeightCqw + 'cqw)');
     s.setProperty('--h4-right', h.rightCqw + 'cqw'); s.setProperty('--h4-bottom', h.bottomCqh + 'cqh');
-    s.setProperty('--h4-dx', h.dxPx + 'px'); s.setProperty('--h4-dy', h.dyPx + 'px'); s.setProperty('--h4-shadow', h.shadow);
+    s.setProperty('--h4-dx', (h.dxPx * k) + 'px'); s.setProperty('--h4-dy', (h.dyPx * k) + 'px'); s.setProperty('--h4-shadow', h.shadow);
     s.setProperty('--h4-logo-w', sc.logoWidth + '%'); s.setProperty('--h4-logo-x', sc.logoX + '%'); s.setProperty('--h4-logo-y', sc.logoY + '%');
     s.setProperty('--h4-screen', safeColor(sc.color));
     s.setProperty('--h4-bg-pos', c.bg.focusX + '% ' + c.bg.focusY + '%');
