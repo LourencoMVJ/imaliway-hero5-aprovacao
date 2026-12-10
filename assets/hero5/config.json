@@ -98,10 +98,10 @@
   },
   "mobile": {
     "hand": {
-      "heightCqh": 40,
-      "maxHeightCqw": 100,
-      "rightCqw": -10,
-      "bottomCqh": -12,
+      "heightCqh": 50,
+      "maxHeightCqw": 125,
+      "rightCqw": -12,
+      "bottomCqh": -4,
       "dxPx": 0,
       "dyPx": 0
     }

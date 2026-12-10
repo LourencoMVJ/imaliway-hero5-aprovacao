@@ -1033,7 +1033,9 @@
     .footer3-top { grid-template-columns: 1fr; }
   }
   
-  </style>
+    /* versão de amostra: sem calculadora, o cartão de taxa fica sozinho e centrado */
+  .pricing-grid { grid-template-columns: minmax(0, 560px); justify-content: center; }
+</style>
 </head>
 <body>
 
@@ -1437,46 +1439,6 @@ res = requests.post(
             <li>Relatórios em tempo real incluídos</li>
             <li>Suporte dedicado</li>
           </ul>
-        </div>
-
-        <!-- RIGHT — interactive calculator -->
-        <div class="pricing-card">
-          <div class="pricing-calc-header">
-            <div class="pricing-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-            </div>
-            <div>
-              <h3 class="pricing-card-title" data-i18n="pricingCalcTitle">Calculadora de Taxas</h3>
-              <p class="pricing-calc-sub" data-i18n="pricingCalcSub">Veja exactamente quanto vai receber</p>
-            </div>
-          </div>
-
-          <label class="pricing-label" for="pcAmount" data-i18n="pricingAmountLabel">Valor da Transacção (MZN)</label>
-          <input type="range" id="pcSlider" class="pricing-slider" min="50" max="200000" step="50" value="1000">
-          <div class="pricing-slider-scale"><span>50 MT</span><span>200 000 MT</span></div>
-          <input type="number" id="pcAmount" class="pricing-amount-input" value="1000" min="50" max="200000">
-
-          <label class="pricing-label" data-i18n="pricingMethodLabel">Método de Pagamento</label>
-          <div class="pricing-method-grid" id="pcMethods">
-            <button class="pricing-method active" data-method="mpesa" data-settle-pt="Imediato" data-settle-en="Instant" data-settle="Imediato">
-              <span>M-Pesa</span><strong>3,0%</strong>
-            </button>
-            <button class="pricing-method" data-method="emola" data-settle-pt="Imediato" data-settle-en="Instant" data-settle="Imediato">
-              <span>e-Mola</span><strong>3,0%</strong>
-            </button>
-            <button class="pricing-method" data-method="mkesh" data-settle-pt="D+2" data-settle-en="D+2" data-settle="D+2">
-              <span>mKesh</span><strong>3,0%</strong>
-            </button>
-            <button class="pricing-method" data-method="visa" data-settle-pt="D+2" data-settle-en="D+2" data-settle="D+2">
-              <span>Visa / Mastercard</span><strong>--</strong>
-            </button>
-          </div>
-
-          <div class="pricing-result">
-            <div class="pricing-result-row"><span id="pcFeeLabel">Taxa da transacção (3,0%)</span><strong id="pcFee">30,00 MT</strong></div>
-            <div class="pricing-result-row"><span data-i18n="pricingSettleLabel">Liquidação</span><strong id="pcSettle">Imediato</strong></div>
-            <div class="pricing-result-row pricing-result-total"><span data-i18n="pricingNetLabel">Valor líquido a receber</span><strong id="pcNet">970,00 MT</strong></div>
-          </div>
         </div>
 
       </div>

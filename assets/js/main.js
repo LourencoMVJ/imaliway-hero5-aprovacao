@@ -193,7 +193,7 @@ function initializeApp() {
   const pcSettle   = document.getElementById('pcSettle');
   const pcNet      = document.getElementById('pcNet');
 
-  if (pcFlowBtns.length && pcSlider && pcAmount) {
+  if (pcFlowBtns.length) {
     const fmtPct = n => n.toString().replace('.', ',');
     const fmt = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MT';
 
@@ -213,11 +213,13 @@ function initializeApp() {
     let feeRate = 0.03; // taxa efectiva (ponto médio) do fluxo activo
 
     const updateSliderFill = () => {
+      if (!pcSlider) return;
       const pct = (pcSlider.value - pcSlider.min) / (pcSlider.max - pcSlider.min) * 100;
       pcSlider.style.setProperty('--fill', pct + '%');
     };
 
     const recalcPricing = () => {
+      if (!pcAmount) return;
       const lang = currentLang();
       const amount = parseFloat(pcAmount.value) || 0;
       const fee = amount * feeRate;
@@ -259,13 +261,13 @@ function initializeApp() {
       });
     });
 
-    pcSlider.addEventListener('input', () => {
+    if (pcSlider && pcAmount) pcSlider.addEventListener('input', () => {
       pcAmount.value = pcSlider.value;
       updateSliderFill();
       recalcPricing();
     });
 
-    pcAmount.addEventListener('input', () => {
+    if (pcSlider && pcAmount) pcAmount.addEventListener('input', () => {
       let v = parseFloat(pcAmount.value);
       if (isNaN(v)) v = 0;
       v = Math.min(Math.max(v, pcSlider.min), pcSlider.max);

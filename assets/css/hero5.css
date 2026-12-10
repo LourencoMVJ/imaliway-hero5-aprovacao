@@ -19,3 +19,12 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 95%, rgba(0,0,0,.5) 98%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0, #000 95%, rgba(0,0,0,.5) 98%, transparent 100%);
 }
+
+/* Responsivo (tablet e telemóvel): a copy não pode ficar por baixo da barra fixa; a seta e o telemóvel têm espaço próprio. */
+@media (max-width: 900px) {
+  .hero5 .hero-grid { padding-top: calc(var(--nav-h, 80px) + 3svh); }
+  /* em retrato a imagem não é cortada em cima: empurra a faixa verde da borda para fora do ecrã */
+  .hero5 .h4-bg { top: -7svh; height: calc(100% + 7svh); }
+  /* em ecrãs pequenos o logótipo e o menu ficam por cima do conteúdo: a barra ganha fundo ao fazer scroll */
+  .hero5 .nav.is-scrolled { background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19, 26, 16, .08); }
+}
