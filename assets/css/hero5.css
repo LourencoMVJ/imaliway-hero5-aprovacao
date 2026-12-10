@@ -30,3 +30,11 @@
   /* em ecrãs pequenos o logótipo e o menu ficam por cima do conteúdo: a barra ganha fundo ao fazer scroll */
   .hero5 .nav.is-scrolled { background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19, 26, 16, .08); }
 }
+
+/* Navegação: a pílula dos links fica sempre no centro exato da barra, qualquer que seja a largura do logótipo e dos botões. */
+@media (min-width: 901px) {
+  .hero5 .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-content: normal; }
+  .hero5 .nav .nav-links { justify-self: center; }
+  .hero5 .nav .nav-actions { justify-self: end; }
+  .hero5 .nav .nav-logo { justify-self: start; }
+}
