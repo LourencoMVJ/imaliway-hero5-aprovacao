@@ -99,9 +99,9 @@
   "mobile": {
     "hand": {
       "heightCqh": 50,
-      "maxHeightCqw": 125,
-      "rightCqw": -12,
-      "bottomCqh": -4,
+      "maxHeightCqw": 140,
+      "rightCqw": -1,
+      "bottomCqh": -1,
       "dxPx": 0,
       "dyPx": 0
     }
