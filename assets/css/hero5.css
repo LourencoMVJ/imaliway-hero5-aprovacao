@@ -22,14 +22,31 @@
 
 /* Responsivo (tablet e telemóvel): a copy não pode ficar por baixo da barra fixa; a seta e o telemóvel têm espaço próprio. */
 @media (max-width: 900px) {
-  .hero5 .hero-grid { padding-top: calc(var(--nav-h, 80px) + 3svh); }
+  /* Telemóvel (desenho aprovado): logótipo e menu em cima, título grande, texto, dois botões lado a lado, e o telemóvel centrado por baixo com a mão a sair pelo canto inferior direito. */
+  .hero5 { --pad-x: 7vw; --nav-h: 64px; }
+  .hero5 .nav-actions .lang { display: none; }
+  .hero5 .nav { margin-top: 0; }
+  .hero5 .nav-logo img { height: 36px; }
+  .hero5 .menu-btn { width: 44px; height: 44px; border: 0; }
+  .hero5 .menu-btn span { left: 9px; right: 9px; height: 3px; background: #141a12; }
+  .hero5 .menu-btn span:first-child { top: 12px; } .hero5 .menu-btn span:last-child { top: 28px; }
+  .hero5 .menu-btn::after { content: ""; position: absolute; left: 9px; right: 9px; top: 20px; height: 3px; border-radius: 2px; background: #141a12; transition: opacity .2s; }
+  .hero5 .menu-btn[aria-expanded="true"]::after { opacity: 0; }
+  .hero5 .menu-btn[aria-expanded="true"] span:first-child { top: 20px; } .hero5 .menu-btn[aria-expanded="true"] span:last-child { top: 20px; }
+
+  .hero5 .hero-grid { padding-top: calc(var(--nav-h, 64px) + 10px); }
+  .hero5 h1 { font-size: clamp(2rem, 9.3vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; }
+  .hero5 .lead { max-width: 100%; margin-bottom: 24px; font-size: clamp(.9rem, 4.05vw, 1.2rem); line-height: 1.5; }
+  .hero5 .cta-row { flex-wrap: nowrap; gap: 10px; }
+  .hero5 .cta-row .btn { width: auto; flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; justify-content: center; text-align: center; white-space: nowrap; font-size: clamp(.7rem, 3.25vw, .95rem); }
+
+  /* mão proporcional à largura do ecrã, com cerca de 21% a sair por baixo; o hero ganha a altura que o texto e o telemóvel precisam */
+  .hero5 .h4-hand { --hh: min(113cqw, 760px); bottom: calc(var(--hh) * -.21); }
+  .hero5:has(> .h3-seta) { height: auto; min-height: max(100svh, calc(min(103vw, 520px) + min(113vw, 760px) * .79)); }
+
   /* em retrato a imagem não é cortada em cima: empurra a faixa verde da borda para fora do ecrã */
-  /* hero mais alto em retrato: dá espaço para o telemóvel aparecer inteiro por baixo do texto */
-  .hero5:has(> .h3-seta) { height: auto; min-height: max(100svh, calc(560px + min(118vw, 760px))); }
-  /* tamanho do telemóvel proporcional à largura do ecrã (e não à altura), para nunca tapar o texto e os botões */
-  .hero5 .h4-hand { --hh: min(118cqw, 760px); }
   .hero5 .h4-bg { top: -7svh; height: calc(100% + 7svh); }
-  /* em ecrãs pequenos o logótipo e o menu ficam por cima do conteúdo: a barra ganha fundo ao fazer scroll */
+  /* o logótipo e o menu ficam por cima do conteúdo ao fazer scroll: a barra ganha fundo */
   .hero5 .nav.is-scrolled { background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19, 26, 16, .08); }
 }
 
