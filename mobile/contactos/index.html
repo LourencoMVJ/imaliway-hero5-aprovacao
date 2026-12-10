@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pageTitle">Paytek · Contactos</title>
+<link rel="icon" type="image/png" href="../../assets/favicon/favicon-imali(white).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #100a0d; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #6DC135; text-decoration: none; }
+  a:hover { color: #8ed85a; }
+
+  .app {
+    position: relative; width: 100%; max-width: 480px; margin: 0 auto;
+    min-height: 100vh; background: #1c1118; overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,.4);
+  }
+
+  /* sticky header */
+  .app-header {
+    position: sticky; top: 0; z-index: 6;
+    background: rgba(19,10,10,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.06); border: none; color: rgba(255,255,255,.7);
+    font: 600 14px/1 'Inter', sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .icon-btn.call { background: rgba(82,168,40,.14); border: 1px solid rgba(82,168,40,.3); color: #8ed85a; font-size: 13px; }
+  .app-title { flex: 1; font: 700 14px/1 'Inter', sans-serif; color: #fff; }
+  .lang-toggle { width: auto; padding: 0 9px; font: 700 10.5px/1 'Inter', sans-serif; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+
+  /* hero */
+  .hero { position: relative; padding: 28px 20px 32px; background: linear-gradient(135deg,#0d0d0d 0%,#1b1e0b 50%,#234b0f 100%); overflow: hidden; }
+  .hero-blob { position: absolute; top: -20%; right: -20%; width: 200px; height: 200px; border-radius: 50%; background: #52A828; filter: blur(70px); opacity: .25; }
+  .breadcrumb { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; font: 500 11px/1 'Inter', sans-serif; color: rgba(255,255,255,.55); margin-bottom: 10px; }
+  .breadcrumb .cur { color: rgba(255,255,255,.9); font-weight: 600; }
+  .hero h1 { position: relative; z-index: 1; font: 700 24px/1.25 'Inter', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { position: relative; z-index: 1; font: 400 13.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0; }
+
+  /* body */
+  .contact-body { background: linear-gradient(150deg,#130a0a 0%,#1e2128 40%,#1c1118 100%); padding: 28px 20px 40px; }
+  .h2 { font: 700 17px/1.25 'Inter', sans-serif; color: #fff; margin: 0 0 16px; }
+  .h2.tight { margin-bottom: 4px; }
+  .sub { font: 400 12.5px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.55); margin: 0 0 14px; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 32px; }
+  .info-card { background: rgba(255,255,255,.03); border: 1px solid rgba(82,168,40,.28); border-radius: 12px; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
+  .info-ico { width: 32px; height: 32px; border-radius: 9px; background: rgba(82,168,40,.14); color: #52A828; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .info-label { font: 700 9px/1 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.5); }
+  .info-value { font: 600 11.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.85); }
+
+  .map-wrap { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); margin-bottom: 14px; height: 180px; background: #0d0d0d; }
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(.2) invert(.92) hue-rotate(180deg); }
+  .maps-link { display: block; text-align: center; font: 600 12.5px/1 'Inter', sans-serif; color: #8ed85a; background: rgba(82,168,40,.1); border: 1px solid rgba(82,168,40,.25); border-radius: 10px; padding: 11px; margin-bottom: 32px; }
+
+  /* form */
+  .form { display: flex; flex-direction: column; gap: 14px; }
+  .field-label { display: block; font: 700 10px/1 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+  .field { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 12px 13px; font: 400 13px/1 'Inter', sans-serif; color: #fff; box-sizing: border-box; }
+  select.field { line-height: 1.2; }
+  textarea.field { min-height: 120px; resize: vertical; line-height: 1.6; font-family: 'Inter', sans-serif; }
+  .field::placeholder { color: rgba(255,255,255,.35); }
+  .field.error { border-color: #ef4444; }
+  .field:focus { outline: none; border-color: #52A828; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-status { margin: 0; padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4; border: 1px solid transparent; }
+  .form-status[hidden] { display: none; }
+  .form-status.ok { background: rgba(0,200,150,.12); border-color: #00c896; color: #00c896; }
+  .form-status.err { background: rgba(239,68,68,.1); border-color: #ef4444; color: #f87171; }
+  .btn-submit:disabled { opacity: .7; cursor: default; }
+  .btn-submit { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: #52A828; color: #fff; border: none; border-radius: 8px; font: 700 14px/1 'Inter', sans-serif; cursor: pointer; }
+  .btn-submit.sent { background: #00c896; color: #000; opacity: .85; cursor: default; }
+
+  /* footer */
+  .app-footer { background: #080808; padding: 32px 20px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .app-footer .brand { font: 700 15px/1 'Inter', sans-serif; color: #fff; margin-bottom: 12px; }
+  .app-footer .brand b { color: #6DC135; font-weight: 800; }
+  .app-footer .tag { font: 400 12px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 16px; }
+  .app-footer .links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .app-footer .links a { font: 400 12.5px/1.5 'Inter', sans-serif; }
+  .app-footer .addr { font: 400 12.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0 0 4px; }
+  .app-footer .copy { font: 700 10.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.55); margin: 0 0 3px; }
+  .app-footer .reg { font: 400 10px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.4); margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="app-header">
+    <a class="icon-btn" href="../index.html" aria-label="Voltar">&#8249;</a>
+    <div class="app-title" data-i18n="appTitle">Fale connosco</div>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Mudar idioma / Change language"><span id="langCur">PT</span></button>
+    <a class="icon-btn call" href="tel:+258846002000" aria-label="Ligar">&#9742;</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-blob"></div>
+    <div class="breadcrumb"><span data-i18n="bcHome">Início</span><span>&#8250;</span><span class="cur" data-i18n="bcContacts">Contactos</span></div>
+    <h1 data-i18n="heroH1">Fale connosco</h1>
+    <p data-i18n="heroP">A nossa equipa está disponível para responder a todas as suas questões sobre os nossos serviços e plataformas.</p>
+  </section>
+
+  <section class="contact-body">
+    <h2 class="h2" data-i18n="infoH2">Informações</h2>
+    <div class="info-grid" id="infoGrid"></div>
+
+    <h2 class="h2 tight" data-i18n="mapH2">Localização</h2>
+    <p class="sub" data-i18n="mapSub">A nossa sede em Maputo, Moçambique</p>
+    <div class="map-wrap">
+      <iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Avenida%20Agostinho%20Neto%201962%20Maputo%20Mozambique&z=15&output=embed"></iframe>
+    </div>
+    <a class="maps-link" href="https://maps.google.com/maps?q=Avenida+Agostinho+Neto+1962+Maputo+Mozambique" target="_blank" rel="noopener" data-i18n-html="mapsLink">Ver no Google Maps &#8599;</a>
+
+    <h2 class="h2 tight" data-i18n="formH2">Envie-nos uma mensagem</h2>
+    <p class="sub" data-i18n="formSub">Preencha o formulário e entraremos em contacto em menos de 24 horas.</p>
+
+    <form class="form" id="contactForm" novalidate>
+      <div>
+        <label class="field-label" for="f-name" data-i18n="fldName">Nome completo</label>
+        <input class="field" id="f-name" name="name" placeholder="O seu nome" data-i18n-attr="placeholder:fldNamePh" autocomplete="name">
+      </div>
+      <div>
+        <label class="field-label" for="f-email" data-i18n="fldEmail">Email</label>
+        <input class="field" id="f-email" name="email" type="email" placeholder="email@exemplo.com" autocomplete="email">
+      </div>
+      <div>
+        <label class="field-label" for="f-country" data-i18n="fldCountry">País</label>
+        <select class="field" id="f-country" name="country">
+          <option value="" disabled selected data-i18n="fldCountryPh">País</option>
+          <option data-i18n="optMoz">Moçambique</option><option data-i18n="optZa">África do Sul</option><option data-i18n="optAo">Angola</option>
+          <option data-i18n="optNg">Nigéria</option><option data-i18n="optKe">Quénia</option><option data-i18n="optOther">Outro</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="f-province" data-i18n="fldProvince">Província</label>
+          <input class="field" id="f-province" name="province" placeholder="Província" data-i18n-attr="placeholder:fldProvincePh">
+        </div>
+        <div>
+          <label class="field-label" for="f-city" data-i18n="fldCity">Cidade</label>
+          <input class="field" id="f-city" name="city" placeholder="Cidade" data-i18n-attr="placeholder:fldCityPh">
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="f-phone" data-i18n="phoneLabel">Telefone</label>
+        <input class="field" id="f-phone" name="phone" type="tel" placeholder="(+258) 8X XXX XXXX">
+      </div>
+      <div>
+        <label class="field-label" for="f-subject" data-i18n="fldSubject">Assunto</label>
+        <select class="field" id="f-subject" name="subject">
+          <option value="" disabled selected data-i18n="fldSubjectPh">Seleccione um assunto</option>
+          <option value="plataformas" data-i18n="optPlatforms">Plataformas</option>
+          <option value="solucoes" data-i18n="optSolutions">Soluções e integrações</option>
+          <option value="parcerias" data-i18n="optPartnerships">Parcerias</option>
+          <option value="suporte" data-i18n="optSupport">Suporte técnico</option>
+          <option value="outro" data-i18n="optOther">Outro</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="f-message" data-i18n="fldMessage">Mensagem</label>
+        <textarea class="field" id="f-message" name="message" placeholder="Descreva a sua questão ou pedido..." data-i18n-attr="placeholder:fldMessagePh"></textarea>
+      </div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Não preencher <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
+      <button type="submit" class="btn-submit" id="submitBtn" data-i18n="submitBtn">Enviar mensagem</button>
+    </form>
+  </section>
+
+  <footer class="app-footer">
+    <div class="brand">iMali <b>Way</b></div>
+    <p class="tag" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+    <div class="links">
+      <a href="../../Termos%20e%20condico/termos.html" data-i18n="footerLegal1">Termos e Condições</a>
+      <a href="../../Termos%20e%20condico/privacidade.html" data-i18n="footerLegal2">Política de Privacidade</a>
+      <a href="../../Termos%20e%20condico/privacidade.html#seguranca" data-i18n="footerLegal3">Política de Segurança de Informação</a>
+    </div>
+    <p class="addr" data-i18n="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo</p>
+    <p class="addr" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</p>
+    <p class="addr" style="margin-bottom:20px;">Email: info@paytekafrica.com</p>
+    <p class="copy" data-i18n="footerCopy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+    <p class="reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── i18n (PT default / EN) ──
+  var LANG_KEY = 'imaliway-lang';
+  var T = {
+    pt: {
+      pageTitle: 'Paytek · Contactos', appTitle: 'Fale connosco',
+      bcHome: 'Início', bcContacts: 'Contactos',
+      heroH1: 'Fale connosco', heroP: 'A nossa equipa está disponível para responder a todas as suas questões sobre os nossos serviços e plataformas.',
+      infoH2: 'Informações', mapH2: 'Localização', mapSub: 'A nossa sede em Maputo, Moçambique',
+      mapsLink: 'Ver no Google Maps &#8599;',
+      formH2: 'Envie-nos uma mensagem', formSub: 'Preencha o formulário e entraremos em contacto em menos de 24 horas.',
+      fldName: 'Nome completo', fldNamePh: 'O seu nome', fldEmail: 'Email',
+      fldCountry: 'País', fldCountryPh: 'País',
+      optMoz: 'Moçambique', optZa: 'África do Sul', optAo: 'Angola', optNg: 'Nigéria', optKe: 'Quénia', optOther: 'Outro',
+      fldProvince: 'Província', fldProvincePh: 'Província', fldCity: 'Cidade', fldCityPh: 'Cidade',
+      phoneLabel: 'Telefone', fldSubject: 'Assunto', fldSubjectPh: 'Seleccione um assunto',
+      optPlatforms: 'Plataformas', optSolutions: 'Soluções e integrações', optPartnerships: 'Parcerias', optSupport: 'Suporte técnico',
+      fldMessage: 'Mensagem', fldMessagePh: 'Descreva a sua questão ou pedido...',
+      submitBtn: 'Enviar mensagem', submitSent: 'Mensagem enviada ✓',
+      submitSending: 'A enviar…',
+      okMsg: 'Recebemos a sua mensagem. Respondemos em menos de 24 horas.',
+      errValidation: 'Verifique os campos assinalados e tente novamente.',
+      errRate: 'Demasiados pedidos. Tente novamente mais tarde.',
+      errSend: 'Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por telefone.',
+      errNetwork: 'Sem ligação ao servidor. Verifique a sua internet e tente novamente.',
+      footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+      footerLegal1: 'Termos e Condições', footerLegal2: 'Política de Privacidade', footerLegal3: 'Política de Segurança de Informação',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo',
+      footerPhone: 'Telefone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique',
+      infoLabel1: 'Morada', infoValue1: 'Av. Agostinho Neto, no. 1962, 1º Andar, Porta 8, Maputo',
+      infoLabel2: 'Telefone', infoValue2: '(+258) 84 600 2000',
+      infoLabel3: 'Email', infoValue3: 'info@paytekafrica.com',
+      infoLabel4: 'Horário', infoValue4: 'Seg–Sex: 09h–17h · Sáb–Dom: Encerrado',
+    },
+    en: {
+      pageTitle: 'Paytek · Contact', appTitle: 'Get in touch',
+      bcHome: 'Home', bcContacts: 'Contact',
+      heroH1: 'Get in touch', heroP: 'Our team is available to answer any questions about our services and platforms.',
+      infoH2: 'Information', mapH2: 'Location', mapSub: 'Our head office in Maputo, Mozambique',
+      mapsLink: 'View on Google Maps &#8599;',
+      formH2: 'Send us a message', formSub: "Fill in the form and we'll get back to you within 24 hours.",
+      fldName: 'Full name', fldNamePh: 'Your name', fldEmail: 'Email',
+      fldCountry: 'Country', fldCountryPh: 'Country',
+      optMoz: 'Mozambique', optZa: 'South Africa', optAo: 'Angola', optNg: 'Nigeria', optKe: 'Kenya', optOther: 'Other',
+      fldProvince: 'Province', fldProvincePh: 'Province', fldCity: 'City', fldCityPh: 'City',
+      phoneLabel: 'Phone', fldSubject: 'Subject', fldSubjectPh: 'Select a subject',
+      optPlatforms: 'Platforms', optSolutions: 'Solutions and integrations', optPartnerships: 'Partnerships', optSupport: 'Technical support',
+      fldMessage: 'Message', fldMessagePh: 'Describe your question or request...',
+      submitBtn: 'Send message', submitSent: 'Message sent ✓',
+      submitSending: 'Sending…',
+      okMsg: 'We received your message. We reply within 24 hours.',
+      errValidation: 'Please check the highlighted fields and try again.',
+      errRate: 'Too many requests. Please try again later.',
+      errSend: 'We could not send your message. Please try again or contact us by phone.',
+      errNetwork: 'Cannot reach the server. Check your connection and try again.',
+      footerDesc: "Paytek's payment gateway.<br>Regulated by the Bank of Mozambique.",
+      footerLegal1: 'Terms and Conditions', footerLegal2: 'Privacy Policy', footerLegal3: 'Information Security Policy',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor, Door 8, Maputo',
+      footerPhone: 'Phone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Financial service regulated by the Bank of Mozambique',
+      infoLabel1: 'Address', infoValue1: 'Av. Agostinho Neto, No. 1962, 1st Floor, Door 8, Maputo',
+      infoLabel2: 'Phone', infoValue2: '(+258) 84 600 2000',
+      infoLabel3: 'Email', infoValue3: 'info@paytekafrica.com',
+      infoLabel4: 'Hours', infoValue4: 'Mon–Fri: 9am–5pm · Sat–Sun: Closed',
+    }
+  };
+  var currentLang = (function () {
+    try { var v = localStorage.getItem(LANG_KEY); return v === 'en' ? 'en' : 'pt'; } catch (e) { return 'pt'; }
+  })();
+  function t(key) { return T[currentLang][key]; }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderInfoCards() {
+    var infoCards = [
+      { icon: '⚲', label: t('infoLabel1'), value: t('infoValue1') },
+      { icon: '☎', label: t('infoLabel2'), value: t('infoValue2') },
+      { icon: '✉', label: t('infoLabel3'), value: t('infoValue3') },
+      { icon: '☔', label: t('infoLabel4'), value: t('infoValue4') },
+    ];
+    var grid = document.getElementById('infoGrid');
+    grid.innerHTML = '';
+    infoCards.forEach(function (c) {
+      var el = document.createElement('div');
+      el.className = 'info-card';
+      el.innerHTML = '<span class="info-ico">' + esc(c.icon) + '</span>' +
+        '<span class="info-label">' + esc(c.label) + '</span>' +
+        '<span class="info-value">' + esc(c.value) + '</span>';
+      grid.appendChild(el);
+    });
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.setAttribute('lang', currentLang);
+    document.querySelectorAll('[data-i18n]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n');
+      if (T[currentLang][key] !== undefined) elx.textContent = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n-html');
+      if (T[currentLang][key] !== undefined) elx.innerHTML = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (elx) {
+      elx.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var idx = pair.indexOf(':');
+        if (idx === -1) return;
+        var attr = pair.slice(0, idx).trim();
+        var key = pair.slice(idx + 1).trim();
+        if (T[currentLang][key] !== undefined) elx.setAttribute(attr, T[currentLang][key]);
+      });
+    });
+    var langCur = document.getElementById('langCur');
+    if (langCur) langCur.textContent = currentLang === 'en' ? 'EN' : 'PT';
+    renderInfoCards();
+  }
+
+  var langToggle = document.getElementById('langToggle');
+  langToggle && langToggle.addEventListener('click', function () {
+    currentLang = currentLang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    applyStaticI18n();
+  });
+
+  applyStaticI18n();
+
+  var form = document.getElementById('contactForm');
+  var btn = document.getElementById('submitBtn');
+  var required = ['name', 'email', 'subject', 'message'];
+  var resetTimer = null;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.classList.contains('sent')) return;
+
+    var invalid = false;
+    required.forEach(function (name) {
+      var input = form.elements[name];
+      var ok = input && input.value.trim() !== '';
+      input.classList.toggle('error', !ok);
+      if (!ok) invalid = true;
+    });
+    if (invalid) return;
+
+    sendMessage();
+  });
+
+  var statusEl = document.getElementById('formStatus');
+  var sending = false;
+
+  function showStatus(key, isErr) {
+    statusEl.textContent = t(key);
+    statusEl.className = 'form-status ' + (isErr ? 'err' : 'ok');
+    statusEl.hidden = false;
+  }
+
+  function sendMessage() {
+    if (sending) return;
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = t('submitSending');
+    statusEl.hidden = true;
+
+    var data = new FormData(form);
+    data.set('lang', currentLang);
+
+    fetch('../../contactV2/enviar.php', { method: 'POST', body: data })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; });
+      })
+      .then(function (r) {
+        if (r.res.ok && r.body.ok) {
+          form.reset();
+          btn.classList.add('sent');
+          btn.textContent = t('submitSent');
+          showStatus('okMsg', false);
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.classList.remove('sent');
+            btn.disabled = false;
+            sending = false;
+            btn.textContent = t('submitBtn');
+          }, 3500);
+          return;
+        }
+        Object.keys(r.body.fields || {}).forEach(function (n) {
+          var el = form.elements[n];
+          if (el && el.classList) el.classList.add('error');
+        });
+        showStatus(r.res.status === 422 ? 'errValidation' : r.res.status === 429 ? 'errRate' : 'errSend', true);
+        fail();
+      })
+      .catch(function () { showStatus('errNetwork', true); fail(); });
+  }
+
+  function fail() {
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = t('submitBtn');
+  }
+
+  // clear error state as the user types
+  form.addEventListener('input', function (e) {
+    if (e.target.classList) e.target.classList.remove('error');
+  });
+})();
+</script>
+</body>
+</html>

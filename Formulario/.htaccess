@@ -1,0 +1,4 @@
+# Impede o acesso web ao ficheiro de configuracao PHP desta pasta.
+<Files ".user.ini">
+    Require all denied
+</Files>

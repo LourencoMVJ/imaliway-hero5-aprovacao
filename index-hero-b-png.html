@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iMali Way | Hero B · moedas PNG</title>
+  <meta name="description" content="Aceite M-Pesa, e-Mola, mKesh, QR Code e Link de Pagamento com uma única API. Regulado pelo Banco de Moçambique."/>
+  <link rel="icon" type="image/png" href="assets/favicon/favicon-imali(white).png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/hero.css"/>
+  <link rel="stylesheet" href="assets/css/hero-b.css"/>
+  <script>
+    /* tema: ?theme=light|dark, senão o guardado, senão o do sistema */
+    (function () {
+      var t = new URLSearchParams(location.search).get('theme');
+      try { t = t || localStorage.getItem('imali-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+<a class="skip" href="#hero">Saltar para o conteúdo</a>
+
+<section class="hero hero-b" id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"><span class="glow"></span><span class="grain"></span></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="nav-logo" href="index-hero-b-png.html" aria-label="iMali Way">
+      <img class="logo-for-dark"  src="assets/designer/Logo MWay dark.png" alt="iMali Way" height="32">
+      <img class="logo-for-light" src="assets/designer/Logo MWay.png"      alt="iMali Way" height="32">
+    </a>
+    <nav class="nav-links" aria-label="Navegação">
+      <a href="#hero" class="is-active">Início</a>
+      <a href="#tarifario">Tarifário</a>
+      <a href="doc2/doc.html">Documentação</a>
+      <a href="contactV2/index.html">Contactos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Alternar tema claro/escuro">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="link-login" href="auth/index.html">Iniciar sessão</a>
+      <a class="btn btn-outline btn-sm" href="Formulario/index.html">Solicitar acesso</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu móvel" hidden>
+    <a href="#hero">Início</a>
+    <a href="#tarifario">Tarifário</a>
+    <a href="doc2/doc.html">Documentação</a>
+    <a href="contactV2/index.html">Contactos</a>
+    <a href="auth/index.html">Iniciar sessão</a>
+    <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+  </nav>
+
+  <div class="hero-grid">
+    <!-- TEXTO -->
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="line"><span class="line-in">Todos métodos</span></span>
+        <span class="line"><span class="line-in">de pagamento</span></span>
+        <span class="line"><span class="line-in">na palma da mão.</span></span>
+      </h1>
+      <p class="lead" data-reveal>
+        Gateway de pagamentos, concebida para todo o tipo de negócio. Aceite e optimize pagamentos
+        a nível nacional, online e presencial.
+      </p>
+      <div class="cta-row" data-reveal>
+        <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+        <a class="btn btn-outline" href="doc2/doc.html">Explorar documentação</a>
+      </div>
+    </div>
+
+    <!-- VISUAL: palco com pódio, telemóvel da app e ladrilhos de vidro em órbita 3D -->
+    <div class="hero-visual" aria-hidden="true">
+      <span class="stage-glow"></span>
+      <span class="pod back"></span><span class="pod front"></span>
+      <div class="phone" data-depth="20"><div class="phone-in"><span class="notch"></span>
+        <div class="scr">
+          <div class="scr-top"><span>iMali Way</span><i></i></div>
+          <div class="scr-title">Métodos de pagamento</div>
+          <div class="scr-qr"><img src="assets/designer/Payment methods/qr-code.svg" alt=""><div><b>QR Code</b><small>Pagar com a câmara</small></div></div>
+          <ul class="scr-list">
+            <li><i class="chip" style="--tint:#CC3C3C;--tint2:#6C9C3C"><img src="assets/designer/tile-icons/mpesa.png" alt=""></i>M-Pesa<em>›</em></li>
+            <li><i class="chip" style="--tint:#FC6C24;--tint2:#FF9A5A"><img src="assets/designer/tile-icons/emola.png" alt=""></i>e-Mola<em>›</em></li>
+            <li><i class="chip" style="--tint:#0C846C;--tint2:#FCCC0C"><img src="assets/designer/tile-icons/mkesh.png" alt=""></i>mKesh<em>›</em></li>
+            <li><i class="chip" style="--tint:#0C249C;--tint2:#4DB8F5"><img src="assets/designer/tile-icons/paypal.png" alt=""></i>PayPal<em>›</em></li>
+            <li><i class="chip" style="--tint:#0C3CCC;--tint2:#3A6BEA"><img src="assets/designer/tile-icons/visa.png" alt=""></i>Visa<em>›</em></li>
+          </ul>
+          <div class="scr-btn">Continuar</div>
+        </div>
+      </div></div>
+      <div class="deck" data-orbit="3d">
+        <div class="orb is-coin"><div class="tile-w t1" data-depth="46"><img class="coin" src="assets/designer/coins/mpesa.png" alt="M-Pesa" width="800" height="800"></div></div>
+        <div class="orb is-coin"><div class="tile-w t2" data-depth="38"><img class="coin" src="assets/designer/coins/emola.png" alt="e-Mola" width="800" height="800"></div></div>
+        <div class="orb is-coin"><div class="tile-w t3" data-depth="54"><img class="coin" src="assets/designer/coins/mkesh.png" alt="mKesh" width="800" height="800"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROVA -->
+  <div class="proof" data-reveal>
+    <ul class="certs" aria-label="Certificações e parceiros">
+      <li><img src="assets/certified section/Banco de Moçambique_white 1.png" alt="Banco de Moçambique"></li>
+      <li><img src="assets/certified section/INTIC-logo_branco 1.png" alt="INTIC"></li>
+      <li><img src="assets/certified section/SIMOrede.png" alt="SIMO Rede"></li>
+    </ul>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/js/hero.js"></script>
+<script>
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var d = document.documentElement;
+    var next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    d.dataset.theme = next;
+    try { localStorage.setItem('imali-theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

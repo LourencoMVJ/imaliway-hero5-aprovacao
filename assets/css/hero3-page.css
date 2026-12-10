@@ -1,0 +1,22 @@
+/* Hero 3 dentro da pagina completa (index-hero-3-pagina.html): navegacao fixa e seta de scroll. */
+html { scroll-behavior: smooth; }
+.hero3 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; padding: 0 var(--pad-x); transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
+.hero3 .nav.is-scrolled { background: rgba(246, 248, 243, .78); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(19, 26, 16, .08), 0 10px 30px rgba(30, 40, 25, .08); }
+.hero3 .mobile-menu { position: fixed; z-index: 61; }
+.hero3 .hero-grid { padding-top: var(--nav-h); }
+[id] { scroll-margin-top: 76px; }
+
+/* seta que chama o utilizador a descer (referencia: majesstour.vercel.app, .seta + keyframes mtdip) */
+.h3-seta { position: absolute; z-index: 8; left: 50%; bottom: calc(clamp(18px, 4svh, 44px) + 100lvh - 100dvh); translate: -50%;
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  color: #1d2a19; border: 1px solid rgba(29, 42, 25, .35); background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(30, 40, 25, .14);
+  animation: h3-dip 2.6s ease-in-out infinite; transition: color .2s, border-color .2s, background .2s; }
+.h3-seta:hover { color: var(--green-dark); border-color: var(--green); background: rgba(255, 255, 255, .85); }
+.h3-seta svg { display: block; }
+@keyframes h3-dip { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(7px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .h3-seta { animation: none; } html { scroll-behavior: auto; } }
+
+/* isolar a pílula de navegação de regras globais do main.css */
+.hero3 .nav-links { flex: 0 0 auto; width: auto; margin: 0; }
+.hero3 .nav-actions { flex: 0 0 auto; }

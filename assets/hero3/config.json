@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "bg": {
+    "src": "assets/hero3/bg.webp",
+    "focusX": 30,
+    "focusY": 50
+  },
+  "rocks": {
+    "visible": true,
+    "src": "assets/hero3/rocks.webp",
+    "widthCqw": 86,
+    "widthPx": -8,
+    "shiftCqw": -5.5,
+    "shiftPx": 103,
+    "downCqw": 4,
+    "downPx": -13,
+    "fadeLeft": 16,
+    "maxHeightCqh": 100
+  },
+  "phone": {
+    "src": "assets/hero3/phone.webp",
+    "logoSrc": "assets/designer/Logo MWay.png",
+    "logoWidth": 59,
+    "heightCqh": 63,
+    "maxWidthCqw": 68,
+    "anchor": "rocks",
+    "xPctRocks": 68,
+    "slabK": 0.0983,
+    "freeXPct": 75,
+    "freeBottomCqw": 4.5,
+    "dxPx": -89,
+    "dyPx": 4,
+    "shadow": 1
+  },
+  "card": {
+    "visible": false,
+    "src": "assets/hero3/card.webp",
+    "widthPh": 0.375,
+    "dxPw": 0.55,
+    "dxPx": -9,
+    "dyPh": -0.02,
+    "dyPx": 18,
+    "rotY": -3,
+    "rotZ": 0,
+    "perspective": 1390,
+    "shadow": 0.55
+  },
+  "coins": [],
+  "mobile": {
+    "rocks": {
+      "widthCqw": 130,
+      "widthPx": 0,
+      "shiftCqw": 12,
+      "shiftPx": 0,
+      "downCqw": 6,
+      "downPx": 0
+    },
+    "phone": {
+      "heightCqh": 34,
+      "maxWidthCqw": 60,
+      "dxPx": 0,
+      "dyPx": 0
+    }
+  }
+}

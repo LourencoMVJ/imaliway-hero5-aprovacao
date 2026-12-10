@@ -1,0 +1,21 @@
+/* Hero 5: a imagem do fundo (cartão branco com brilhos verdes) ocupa o ecrã todo; o branco fica por baixo. */
+.hero5 { background: #fff; }
+.hero5 .h4-bg { object-fit: cover; object-position: var(--h4-bg-pos, 50% 50%); }
+
+/* Navegação ao fazer scroll: sem faixa translúcida na zona não ocupada; ficam só a pílula dos links e os botões. */
+.hero5 .nav.is-scrolled { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* A barra fixa ocupa a largura toda: a zona vazia entre logótipo, links e botões não deve bloquear cliques nem seleção do que está por baixo. */
+.hero5 .nav { pointer-events: none; }
+.hero5 .nav > * { pointer-events: auto; }
+
+/* Página completa: o fundo desvanece em branco no fim do hero, para se misturar com a secção seguinte sem corte seco. A mão fica nítida. */
+.hero5:has(> .h3-seta) .h4-bg {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 62%, rgba(0,0,0,.78) 72%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.16) 92%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 62%, rgba(0,0,0,.78) 72%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.16) 92%, transparent 100%);
+}
+/* A mão também desvanece apenas nos últimos ~5% (abaixo do botão Pagar), para não ficar cortada a direito. */
+.hero5:has(> .h3-seta) .h4-stage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 95%, rgba(0,0,0,.5) 98%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 95%, rgba(0,0,0,.5) 98%, transparent 100%);
+}

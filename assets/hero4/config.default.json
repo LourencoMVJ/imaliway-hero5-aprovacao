@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "bg": {
+    "src": "assets/hero4/bg.webp",
+    "focusX": 50,
+    "focusY": 50
+  },
+  "hand": {
+    "visible": true,
+    "src": "assets/hero4/hand-phone.webp",
+    "heightCqh": 104,
+    "maxHeightCqw": 150,
+    "rightCqw": -3,
+    "bottomCqh": -17,
+    "dxPx": 0,
+    "dyPx": 0,
+    "shadow": 1
+  },
+  "screen": {
+    "logoSrc": "assets/designer/Logo MWay.png",
+    "logoWidth": 31,
+    "logoX": 41.07,
+    "logoY": 39.9,
+    "color": "#ffffff",
+    "mode": "logo",
+    "ck": {
+      "top": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      },
+      "shop": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      },
+      "amount": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      },
+      "heading": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      },
+      "m-mpesa": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "label": "M-Pesa",
+        "src": "assets/designer/method-tiles/mpesa.webp"
+      },
+      "m-emola": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "label": "e-Mola",
+        "src": "assets/designer/method-tiles/emola.webp"
+      },
+      "m-mkesh": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "label": "mKesh",
+        "src": "assets/designer/method-tiles/mkesh.webp"
+      },
+      "m-visa": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "label": "Cartão Visa",
+        "src": "assets/designer/tile-icons/visa.png"
+      },
+      "m-paypal": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "label": "PayPal",
+        "src": "assets/designer/tile-icons/paypal.png"
+      },
+      "pay": {
+        "visible": true,
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      }
+    }
+  },
+  "mobile": {
+    "hand": {
+      "heightCqh": 40,
+      "maxHeightCqw": 100,
+      "rightCqw": -10,
+      "bottomCqh": -12,
+      "dxPx": 0,
+      "dyPx": 0
+    }
+  }
+}

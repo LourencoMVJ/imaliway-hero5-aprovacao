@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+
+  <!-- (demo local: sem redireccionamento para /mobile) -->
+
+  <base href="/">
+  <link rel="icon" type="image/png" href="assets/favicon/favicon-imali(white).png"/>
+  <meta charset="UTF-8"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iMali Way | Hero 5 · página completa</title>
+  <meta name="description" content="Aceite M-Pesa, e-Mola, mKesh, QR Code e Link de Pagamento com uma única API. Regulado pelo Banco de Moçambique." data-i18n-attr="content:metaDesc"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+  <link rel="stylesheet" href="assets/css/hero3-scoped.css"/>
+  <link rel="stylesheet" href="assets/css/hero3-page.css"/>
+  <link rel="stylesheet" href="assets/css/hero4.css"/>
+  <link rel="stylesheet" href="assets/css/hero5.css"/>
+  <link rel="stylesheet" href="assets/css/dev-section.css"/>
+  <link rel="preload" as="image" href="assets/hero5/bg.webp" fetchpriority="high"/>
+
+  <style>
+   /* ══════════════════════════════════════════════════
+     INDEX 3 — OVERRIDES & NEW SECTIONS (Figma faithful)
+  ══════════════════════════════════════════════════ */
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100dvh;
+    padding: 60px 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before { display: none; }
+  .hero-grid-bg { display: none; }
+  .hero-glow    { display: none; }
+
+  /* ── Orb — vídeo circular com "iMali Way" overlaid ── */
+  .hero-inner3 {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0;
+    max-width: 720px; margin: 0 auto; padding: 0 24px;
+  }
+
+  .hero-orb {
+    position: relative;
+    width: clamp(704px, 99vw, 1079px);
+    height: clamp(704px, 99vw, 1079px);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .hero-orb-glow {
+    position: absolute; inset: -24px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(82,168,40,.32) 0%, rgba(82,168,40,.08) 50%, transparent 72%);
+  }
+  .hero-orb-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    pointer-events: none; user-select: none;
+    mask-image: radial-gradient(circle, black 58%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle, black 58%, transparent 80%);
+    filter: brightness(1.08) saturate(1.15);
+  }
+  .hero-orb-text {
+    position: relative; z-index: 2;
+    font-family: 'Inter', var(--font-head);
+    font-style: normal;
+    font-size: 128px;
+    font-weight: 700; line-height: 155px;
+    text-align: center;
+    background: linear-gradient(90deg, #6DC135 0%, #335B19 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  .hero-subtitle3 {
+    position: absolute; z-index: 2;
+    top: 58%; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 884px;
+    font-family: 'Inter', var(--font-body);
+    font-style: normal; font-weight: 500;
+    font-size: 36px; line-height: 44px; text-align: center;
+    color: #FFFFFF;
+  }
+  .hero-subtitle3 .hs-fade {
+    background: linear-gradient(to right, #fff 0%, #707456 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Trust bar — 3 itens separados por linha */
+  .hero-trust-bar {
+    display: flex;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 16px; overflow: hidden;
+    background: rgba(255,255,255,.04);
+    backdrop-filter: blur(10px);
+  }
+  .htb-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    border-right: 1px solid rgba(255,255,255,.1);
+  }
+  .htb-item:last-child { border-right: none; }
+  .htb-label {
+    font-family: var(--font-head); font-size: .58rem; font-weight: 700;
+    color: rgba(255,255,255,.38); text-transform: uppercase; letter-spacing: .09em;
+    white-space: nowrap; display: block;
+  }
+  .htb-logo { height: 30px; width: auto; object-fit: contain; display: block; }
+
+  /* ── SOLUTIONS (white) ── */
+  .solutions-section {
+    padding: 70px 0 0;
+    background: #fff;
+    position: relative;
+    overflow: visible;
+    border-radius: 24px 24px 0 0;
+    padding-left: 8%;   /* ou um valor fixo, ex: 80px */
+  padding-right: 2%;  /* reduz o espaço à direita se necessário */
+    
+    /* overflow: hidden;  /* Removido para não cortar o fundo que se estende além */
+    margin-bottom: 200px;
+  }
+  .solutions-hl {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800; text-align: center; color: #1A1A1A;
+    line-height: 1.2; margin-bottom: 40px;
+    text-align: center;
+    color: #1A1A1A;
+    
+    margin-bottom: 64px;
+  }
+  
+  .solutions-hl .sg { color: #6DC135; }
+
+  .solutions-grid {
+  display: grid;
+  /* Ligeiramente aumentado o lado do telefone vs versão anterior (era 1fr / 1.8fr) */
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: 32px;
+  align-items: flex-start; /* alinha pelo topo para o card-2 acima do dash ser consistente */
+  position: relative;
+  z-index: 1;
+}
+
+  /* Wave bg — imagem completa, sem corte */
+  .solutions-wave-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .solutions-wave-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Phone side — imagem absoluta à esquerda do celular */
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .side-card-svg {
+    position: absolute;
+    left: -144px;
+    top: 20%;
+    width: 288px;
+    z-index: 3;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.1));
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+  .side-card-svg:hover {
+    transform: translateX(-4px);
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.15));
+  }
+
+  /* ── Dashboard mockup ── */
+  .dash-col {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    overflow: visible;
+  }
+
+  .above-dash-svg {
+    position: absolute;
+    top: 30px;
+    left: -20px;
+    width: clamp(259px, 31.7%, 374px);
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+  .above-dash-svg:hover {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,0.2));
+  }
+
+  /* Sombra do telemóvel (mantida) */
+  .shadow-phone-svg {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.02);
+    border-radius: 32px;
+  }
+  .shadow-phone-svg:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 40px -12px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+
+  /* Dashboard SVG */
+  .shadow-dashboard-svg {
+    display: block;
+    width: 140%;
+    max-width: 1186px;
+    height: auto;
+    border-radius: 13px;
+    box-shadow:
+      0 24px 64px rgba(0,0,0,0.18),
+      0  8px 24px rgba(0,0,0,0.10);
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: -6%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .shadow-dashboard-svg:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 32px 72px rgba(0,0,0,0.22),
+      0 12px 28px rgba(0,0,0,0.12);
+  }
+
+  /* ── METHODS SVG GRID ── */
+  .methods-svg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .method-svg-card {
+    width: 100%; height: auto; display: block;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.02);
+  }
+  .method-svg-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px -12px rgba(82,168,40,0.25), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+
+  /* ── SANDBOX SVG CARDS ── */
+  .sandbox-svg-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 44px;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sandbox-svg-card {
+    width: 100%; height: auto; display: block;
+    border-radius: 20px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sandbox-svg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px rgba(82,168,40,.2);
+  }
+
+  /* ── METHODS WHITE ── */
+  .methods-white-section {
+    padding: 240px 0 60px;
+    background: #fff;
+  }
+  @media (min-width: 1441px) {
+    .side-card-svg { left: -200px; }
+  }
+  @media (max-width: 1440px) {
+    .methods-white-section { padding-top: 120px; }
+    .solutions-section {
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+  }
+  .methods-white-hl {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800; text-align: center; color: #1A1A1A;
+    line-height: 1.2; margin-bottom: 40px;
+  }
+  .methods-white-hl .mg { color: #6DC135; }
+
+  .methods-choose-hl {
+    font-family: var(--font-head);
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 700; text-align: center; color: #1A1A1A;
+    margin-bottom: 24px;
+  }
+  .methods-choose-hl .mg { color: #6DC135; }
+
+  /* ── DASHBOARD SHOWCASE outer (fundo branco) ── */
+  .dash-showcase-outer {
+    background: #FFFFFF;
+    padding: 60px 24px;
+  }
+
+  /* ── DASHBOARD SHOWCASE (gradient) ── */
+  .dash-showcase {
+    padding: 80px 0;
+    position: relative; overflow: hidden;
+    border-radius: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  .dash-showcase-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: url('assets/designer/BG/magnific_a-diagonal-gradient-of-so_Te7MvHHVNR.png');
+    background-size: cover; background-position: center;
+  }
+  .dash-showcase-inner {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center;
+  }
+  .dash-showcase-wrap {
+    position: relative;
+    width: 100%;
+    padding: 0;
+  }
+  .dsc-callout {
+    position: absolute;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #e8e8e8;
+    border-radius: 12px; padding: 12px 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.1);
+    max-width: 175px; font-size: .74rem; color: #444; line-height: 1.55;
+    z-index: 3;
+  }
+  .dsc-callout .dc-lbl {
+    font-family: var(--font-head); font-size: .66rem; font-weight: 800;
+    color: #52A828; display: block; margin-bottom: 4px;
+  }
+  .dsc-callout.tl { top: 10%; left: 0; }
+  .dsc-callout.tr { top: 8%; right: 0; }
+  .dsc-callout.bl { bottom: 22%; left: 0; }
+  .dsc-callout.br { bottom: 16%; right: 0; }
+
+  /* ── SANDBOX STEPS (dark) ── */
+  .sandbox-steps {
+    padding: 80px 0;
+    background: #0C0C0C;
+  }
+  .sandbox-steps-hl {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800; text-align: center; color: #fff;
+    line-height: 1.25; margin-bottom: 52px;
+  }
+  .sandbox-steps-hl .sg { color: #6DC135; }
+  .sandbox-steps-cta { text-align: center; }
+
+  /* ── STEPPER OUTER (fundo escuro de contraste) ── */
+  .stepper-outer {
+    background: #111111;
+    padding: 60px 24px;
+  }
+
+  /* ── STEPPER WHITE ── */
+  .stepper-white {
+    padding: 80px 0;
+    border-radius: 32px;
+    overflow: hidden;
+    background-color: #fff;
+    background-image: url('assets/designer/BG/Como Funciona BG.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .stepper-white .section-h { color: #1A1A1A; }
+  .stepper-white .section-p { color: #555; }
+
+  /* ── step-tabs: texto escuro sobre fundo claro ── */
+  .stepper-white .step-tab:hover { background: rgba(82,168,40,.08); }
+  .stepper-white .step-num { background: #f0f0f0; color: #555; border-color: #ddd; }
+  .stepper-white .step-tab.active .step-num { background: #52A828; color: #fff; border-color: transparent; }
+  .stepper-white .step-tab.active .step-lbl { color: #52A828; }
+  .stepper-white .step-lbl { color: #555; }
+  .stepper-white .step-conn { background: #ddd; }
+
+  /* ── panel-screen: mockup dark ── */
+  .stepper-white .panel-screen {
+    --screen-bg:    #1A1A1A;
+    --screen-bar:   #252525;
+    --screen-border:rgba(255,255,255,.1);
+    --screen-input: #242424;
+    --screen-text:  rgba(255,255,255,.85);
+    --bg-page:      #0D0D0D;
+    --bg-input:     #242424;
+    --border:       rgba(255,255,255,.09);
+    --text-muted:   rgba(255,255,255,.35);
+    --text-secondary: rgba(255,255,255,.6);
+  }
+
+  /* ── panel-info: texto escuro sobre fundo claro ── */
+  .stepper-white .panel-title { color: #1A1A1A; }
+  .stepper-white .panel-desc { color: #555; }
+  .stepper-white .panel-list li { color: #555; }
+  .stepper-white .panel-list li::before { background: #52A828; }
+  .stepper-white .panel-badge { background: rgba(82,168,40,.1); color: #52A828; border-color: rgba(82,168,40,.2); }
+  .stepper-white .sp { background: #ddd; }
+  .stepper-white .sp.active { background: #52A828; width: 22px; }
+  .stepper-white .btn-step-prev { color: #888; border-color: #ddd; background: transparent; }
+  .stepper-white .btn-step-prev:hover:not(:disabled) { background: #f5f5f5; }
+
+  /* ── PRICING OUTER (fundo escuro de contraste) ── */
+  .pricing-outer {
+    background: #111111;
+    padding: 60px 24px;
+  }
+
+  /* ── PRICING WHITE ── */
+  .pricing-white {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 80px 0;
+  }
+  .pricing-eyebrow {
+    display: block;
+    text-align: center;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+  .pricing-white .section-h { color: #1A1A1A; }
+  .pricing-white .section-p { color: #555; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .pricing-card {
+    background: #0C0C0C;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    padding: 36px 32px;
+  }
+  .pricing-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--green-light) 0%, var(--green) 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(109,193,53,.35);
+  }
+  .pricing-icon svg { width: 22px; height: 22px; stroke: #fff; }
+  .pricing-card-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 16px 0 0; }
+
+  /* Fee card */
+   /* ── PRICING WHITE (MELHORADO) ── */
+  .pricing-outer {
+    background: #080808; /* Fundo externo mais profundo */
+    padding: 60px 24px;
+  }
+
+  .pricing-white {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 80px 0;
+    /* Sombra premium ao redor do bloco branco */
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .pricing-card {
+    background: #141416; /* Cinza escuro elegante */
+    border: 1px solid #28282b;
+    border-radius: 24px;
+    padding: 40px 36px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    border-color: rgba(109,193,53,0.15);
+  }
+
+  .pricing-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(109,193,53,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: none;
+    backdrop-filter: blur(4px);
+  }
+  .pricing-icon svg { width: 24px; height: 24px; stroke: #6DC135; }
+
+  .pricing-card-title { font-size: 1.2rem; font-weight: 800; color: #fff; margin: 16px 0 0; }
+
+  /* Toggle C2B/B2C - Estilo 'Segmented Control' */
+  .pricing-flow-toggle {
+    display: flex;
+    background: #0a0a0c;
+    border: 1px solid #252528;
+    border-radius: 100px;
+    padding: 4px;
+    margin: 24px 0 20px;
+    gap: 4px;
+  }
+  .pricing-flow-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 16px;
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.5);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pricing-flow-btn:hover { color: #fff; }
+  .pricing-flow-btn.active {
+    background: #202025;
+    color: #6DC135;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* Destaque do Valor da Taxa */
+  .pricing-fee-value {
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #6DC135 0%, #9be65c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .pricing-fee-sub {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,.5);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
+  .pricing-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .pricing-check-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.9rem; color: rgba(255,255,255,.85);
+  }
+  .pricing-check-list li::before {
+    content: '';
+    width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%;
+    background: #6DC135;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    mask-size: 10px; -webkit-mask-size: 10px;
+    mask-position: center; -webkit-mask-position: center;
+    mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+  }
+
+  /* --- CALCULADORA --- */
+  .pricing-calc-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .pricing-calc-header .pricing-card-title { margin: 0; font-size: 1.1rem; }
+  .pricing-calc-sub { margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,.5); }
+
+  .pricing-label {
+    display: block; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); margin: 0 0 10px;
+  }
+  
+  /* Slider e Input de Valor */
+  .pricing-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 4px;
+    background: linear-gradient(to right, #6DC135 var(--fill,20%), rgba(255,255,255,.15) var(--fill,20%));
+    outline: none; margin-bottom: 8px; cursor: pointer;
+  }
+  .pricing-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #6DC135;
+    box-shadow: 0 0 20px rgba(109,193,53,.3); /* Glow suave */
+    cursor: pointer;
+  }
+  .pricing-slider::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 4px solid #6DC135; cursor: pointer;
+  }
+  
+  .pricing-amount-input {
+    width: 100%; background: #0c0c0e; border: 1px solid #252528;
+    border-radius: 12px; padding: 14px 16px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 1.1rem; font-weight: 600; color: #fff;
+    margin-bottom: 28px; letter-spacing: 0.5px;
+  }
+  .pricing-amount-input:focus {
+    outline: none; border-color: #6DC135;
+    box-shadow: 0 0 0 4px rgba(109,193,53,.1);
+  }
+  /* ── ENVOLTÓRIO ÚNICO (Efeito Flutuante) ── */
+.floating-merged-wrapper {
+  background: #111111;            /* Mantém o fundo escuro externo */
+  padding: 60px 24px;             /* Espaço interno único para dar o respiro */
+              
+  display: flex;
+  flex-direction: column;
+  margin: 60px 0 0 0;                 /* Margem externa se quiser */
+}
+
+/* ── STEPPER (Topo da peça única) ── */
+.stepper-white {
+  padding: 80px 0 0 0;            /* Remove o padding inferior para encostar */
+  padding-bottom: 100px;                     /* Remove o padding inferior para encostar */
+  border-radius: 32px 32px 0 0;   /* Arredonda só o topo (cima) */
+  background: #ffffff;
+  box-shadow: none;               /* Remove sombra individual */
+}
+
+/* ── PRICING (Base da peça única) ── */
+.pricing-white {
+  padding: 100px 0 80px 0;            /* Remove o padding superior para encostar */
+  border-radius: 0 0 32px 32px;   /* Arredonda só a base (baixo) */
+  background: #ffffff;
+  box-shadow: none;               /* Remove sombra individual */
+}
+
+  /* Botões de Método */
+  .pricing-method-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 28px; }
+  .pricing-method {
+    background: #0c0c0e; border: 1px solid #252528;
+    border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    cursor: pointer; transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .pricing-method span { font-size: 0.7rem; color: rgba(255,255,255,.5); font-weight: 500; }
+  .pricing-method strong { font-size: 0.9rem; color: #fff; font-weight: 600; }
+  .pricing-method:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .pricing-method.active {
+    background: rgba(109,193,53,.08);
+    border-color: #6DC135;
+    box-shadow: 0 0 20px rgba(109,193,53,.05);
+  }
+  .pricing-method.active strong { color: #6DC135; }
+
+  /* Resultado da Calculadora */
+  .pricing-result {
+    background: #0c0c0e; border: 1px solid #252528;
+    border-radius: 16px; padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .pricing-result-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.9rem; color: rgba(255,255,255,.6);
+  }
+  .pricing-result-row strong {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    color: #fff; font-weight: 600; font-size: 0.95rem;
+  }
+  
+  .pricing-result-total {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 16px; margin-top: 4px;
+    font-size: 1rem; color: rgba(255,255,255,.9);
+    font-weight: 600;
+  }
+  .pricing-result-total strong {
+    color: #6DC135;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .pricing-footnote {
+    text-align: center; font-size: 0.8rem;
+    color: rgba(0,0,0,0.6); /* Nota do rodapé em cinza escuro porque o fundo do white card é branco */
+    max-width: 680px; margin: 40px auto 0;
+    line-height: 1.7; font-weight: 400;
+  }
+
+  @media (max-width: 860px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-white { padding: 48px 0; border-radius: 24px; }
+    .pricing-card { padding: 30px 24px; }
+    .pricing-method-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── INLINE FOOTER ── */
+  .footer3 {
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer3-top {
+    max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+  }
+  .footer3-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer3-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-size: 1.18rem;
+    font-weight: 400; color: #fff;
+    text-decoration: none;
+  }
+  .footer3-logo strong { font-weight: 900; }
+  .footer3-logo em { font-style: normal; font-weight: 700; color: #6DC135; }
+  .footer3-desc { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.7; }
+  .footer3-socials { display: flex; gap: 8px; }
+  .footer3-soc {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.10); color: rgba(255,255,255,.75);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .footer3-soc:hover { background: #52A828; color: #fff; }
+  .footer3-col { display: flex; flex-direction: column; gap: 10px; }
+  .footer3-col-h {
+    font-family: var(--font-head); font-size: .6rem; font-weight: 800;
+    color: rgba(255,255,255,.55); letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .footer3-lnk {
+    font-size: .83rem; color: rgba(255,255,255,.75);
+    transition: color .15s; text-decoration: none;
+  }
+  .footer3-lnk:hover { color: #6DC135; }
+  .footer3-bottom {
+    border-top: 1px solid rgba(255,255,255,.05);
+    padding: 18px 24px;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .footer3-copy {
+    font-family: var(--font-head); font-size: .6rem;
+    font-weight: 700; color: rgba(255,255,255,.55); letter-spacing: .04em;
+  }
+  .footer3-reg { font-size: .58rem; color: rgba(255,255,255,.45); letter-spacing: .03em; }
+
+  /* ── CERTIFIED SECTION ── */
+  /* ── CERTIFIED SECTION ── */
+.certified-section {
+  padding: 80px 0 120px 0; /* Ajuste de padding */
+  background: #0a0a0a; /* Fundo um pouco mais suave que preto puro */
+  text-align: center;
+  overflow: hidden;
+}
+
+.certified-hl {
+  font-family: 'Inter', var(--font-head);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 115%;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.certified-hl .cg { color: #6DC135; }
+
+.certified-shield-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 48px;
+}
+
+.certified-shield-img {
+  width: clamp(280px, 45vw, 450px);
+  height: auto;
+  display: block;
+  /* CORRIGIDO: Agora com brilho azul/ciano */
+  filter: drop-shadow(0 0 40px rgba(0, 255, 255, 0.25)) drop-shadow(0 0 80px rgba(64, 224, 208, 0.15));
+}
+
+.certified-badge {
+  position: absolute;
+  top: -10px;
+  right: -15px;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,.5));
+  z-index: 2;
+}
+
+/* NOVO: Estilos da linha de cartões */
+/* ── LINHA DOS CARTÕES (SOBREPOSIÇÃO) ── */
+.certified-cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 60px;
+  
+  /* SOBREPOSIÇÃO: Puxa os cartões para cima do escudo */
+  margin-top: -80px; /* Ajuste este valor (-30px a -50px) para controlar o quanto quer sobrepor */
+  position: relative;
+  z-index: 10; /* Garante que os cartões fiquem acima da camada do escudo */
+}
+
+.certified-card {
+  /* Substitua o background sólido (#1e1e1e) por isto: */
+  background: rgba(255, 255, 255, 0.04); /* Fundo branco 4% translúcido */
+  backdrop-filter: blur(12px); /* Desfoca a luz do escudo que está atrás do cartão */
+  -webkit-backdrop-filter: blur(12px); /* Suporte para Safari */
+  
+  border: 1px solid rgba(255, 255, 255, 0.12); /* Borda de vidro suave */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4); /* Sombra robusta para dar profundidade */
+  
+  border-radius: 12px;
+  padding: 28px 20px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certified-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08); /* Fica um pouco mais claro ao passar o mouse */
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+}
+
+.certified-card img {
+  height: 40px; /* Ajuste conforme o tamanho real dos seus logos */
+  max-width: 120px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.certified-card p {
+  font-family: 'Inter', var(--font-body);
+  font-size: 13px;
+  color: #d1d1d1;
+  line-height: 140%;
+  margin: 0;
+}
+
+/* CORRIGIDO: Texto do rodapé branco sólido, sem degradê */
+.certified-desc {
+  font-family: 'Inter', var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Responsividade para os cartões em telas pequenas */
+@media (max-width: 768px) {
+  .certified-cards-row { gap: 16px; }
+  .certified-card { width: 100%; max-width: 300px; }
+  .certified-desc { font-size: 16px; padding: 0 16px; }
+}
+  .certified-section {
+    padding: 100px 0;
+    background: #000;
+    text-align: center;
+  }
+  .certified-hl {
+    font-family: 'Inter', var(--font-head);
+    font-style: normal;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 115%;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .certified-hl .cg { color: #6DC135; }
+  .certified-shield-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .certified-shield-img {
+    width: clamp(312px, 45.6vw, 456px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 60px rgba(82,168,40,.18));
+  }
+  .certified-badge {
+    position: absolute;
+    top: -10px;
+    right: -18px;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.5));
+  }
+  .certified-desc {
+    font-family: 'Inter', var(--font-body);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 115%;
+    max-width: 883px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(90deg, #FFFFFF 36.06%, #6DC135 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  /* Aumenta as imagens do 1º e 2º cartão (Sandbox e Banco de Moçambique) */
+.certified-card:nth-child(1) img{
+  height: 70px; /* Aumentei de 40px para 70px */
+}
+
+.certified-card:nth-child(2) img {
+  height: 70px; /* Aumentei de 40px para 70px */
+}
+
+/* Opcional: Ajusta a margem inferior para compensar o aumento */
+.certified-card:nth-child(1) img,
+.certified-card:nth-child(2) img {
+  margin-bottom: 12px; /* Antes estava 16px, agora um pouco menor para não desalinhar o texto */
+}
+/* Aumenta o espaço abaixo da imagem no 3º cartão (SIMOrede) */
+.certified-card:nth-child(3) img {
+  margin-bottom: 40px !important; /* Aumenta a margem padrão (16px) para 32px */
+}
+
+ .question .hll  {
+    background: linear-gradient(90deg, #d8fde8 0%, #33dd66 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 4px rgba(50,200,90,.45));
+  }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1200px) {
+    .side-card-svg {
+      left: -230px;
+      width: 230px;
+    }
+  }
+  @media (max-width: 960px) {
+    .solutions-grid { grid-template-columns: 1fr; }
+    .phone-col { display: flex; }
+    .side-card-svg {
+      position: relative;
+      left: auto;
+      top: auto;
+      margin-bottom: 20px;
+      order: -1;
+      width: 200px;
+    }
+    .dash-showcase-wrap { padding: 0 20px; }
+    .dsc-callout { display: none; }
+    .footer3-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 1440px) {
+    .shadow-dashboard-svg {
+      width: 120%;
+      max-width: 900px;
+      margin-right: -4%;
+    }
+  }
+  @media (max-width: 1024px) {
+    .shadow-dashboard-svg {
+      width: 110%;
+      max-width: 720px;
+      margin-right: -2%;
+    }
+  }
+  @media (max-width: 900px) {
+    .shadow-dashboard-svg {
+      width: 100%;
+      max-width: 100%;
+      margin-top: 32px;
+      margin-right: 0;
+      border-radius: 10px;
+    }
+    .above-dash-svg {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: clamp(140px, 40%, 200px);
+      transform: none;
+      margin: 0;
+    }
+  }
+  @media (max-width: 768px) {
+    .methods-svg-grid { grid-template-columns: 1fr 1fr; }
+    .sandbox-svg-cards { grid-template-columns: 1fr; }
+    .hero-trust-bar { flex-direction: column; }
+    .htb-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .htb-item:last-child { border-bottom: none; }
+    .footer3-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) {
+    .methods-svg-grid { grid-template-columns: 1fr; }
+    .sandbox-svg-cards { grid-template-columns: 1fr; }
+    .footer3-top { grid-template-columns: 1fr; }
+  }
+  
+  </style>
+</head>
+<body>
+
+<main>
+
+<section class="hero3 hero4 hero5" id="hero" data-config="assets/hero5/config.json" aria-labelledby="hero-title">
+  <!-- duas camadas separadas: fundo (moldura lima + cartão branco) e mão com telemóvel (ecrã com o logo MWay) -->
+  <div class="h4-stage" aria-hidden="true">
+    <img class="h4-bg" src="assets/hero5/bg.webp" alt="" width="1672" height="941" fetchpriority="high">
+    <div class="h4-hand">
+      <img class="h4-hand-img" src="assets/hero4/hand-phone.webp" alt="" width="900" height="1324">
+      <div class="h4-screen"><img class="h4-logo" src="assets/designer/Logo MWay.png" alt="" width="657" height="225">
+        <div class="h4-checkout" hidden>
+          <div class="ck-top" data-ck="top"><b>&lsaquo;</b><img src="assets/designer/Logo MWay.png" alt="" width="657" height="225"><em></em></div>
+          <div class="ck-shop" data-ck="shop"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9l1.5-5h13L20 9v1.2a2.5 2.5 0 01-1 2V20H5v-7.8a2.5 2.5 0 01-1-2zM9 14v3h6v-3z"/></svg></i><div><b>Pagar checkout</b><small>Loja de Electrónicos, Lda.</small></div></div>
+          <div class="ck-amount" data-ck="amount"><small>Valor a pagar</small><b>******* MZN</b></div>
+          <p class="ck-h" data-ck="heading">Escolha o método de pagamento</p>
+          <ul class="ck-list">
+            <li data-ck="m-mpesa"><i class="lg"><img src="assets/designer/method-tiles/mpesa.webp" alt=""></i><span>M-Pesa</span><u></u></li>
+            <li data-ck="m-emola"><i class="lg"><img src="assets/designer/method-tiles/emola.webp" alt=""></i><span>e-Mola</span><u></u></li>
+            <li data-ck="m-mkesh"><i class="lg"><img src="assets/designer/method-tiles/mkesh.webp" alt=""></i><span>mKesh</span><u></u></li>
+            <li data-ck="m-visa"><i class="lg chip" style="--a:#0C3CCC;--b:#3A6BEA"><img src="assets/designer/tile-icons/visa.png" alt=""></i><span>Cartão Visa</span><u></u></li>
+            <li data-ck="m-paypal"><i class="lg chip" style="--a:#0C249C;--b:#4DB8F5"><img src="assets/designer/tile-icons/paypal.png" alt=""></i><span>PayPal</span><u></u></li>
+          </ul>
+          <div class="ck-pay" data-ck="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Pagar ******* MZN</div>
+        </div></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="nav-logo" href="#hero" aria-label="iMali Way">
+      <img class="logo-for-light" src="assets/designer/Logo MWay.png" alt="iMali Way" height="32">
+    </a>
+    <nav class="nav-links" aria-label="Navegação">
+      <a href="#hero" class="is-active">Início</a>
+      <a href="#tarifario">Tarifário</a>
+      <a href="doc2/doc.html">Documentação</a>
+      <a href="contactV2/index.html">Contactos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" type="button" aria-label="Idioma: Português">PT</button>
+      <a class="btn btn-solid btn-sm" href="Formulario/index.html">Solicitar acesso</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu móvel" hidden>
+    <a href="#hero">Início</a>
+    <a href="#tarifario">Tarifário</a>
+    <a href="doc2/doc.html">Documentação</a>
+    <a href="contactV2/index.html">Contactos</a>
+    <a href="auth/index.html">Iniciar sessão</a>
+    <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="line"><span class="line-in">Todos métodos</span></span>
+        <span class="line"><span class="line-in">de pagamento</span></span>
+        <span class="line"><span class="line-in">na palma da mão.</span></span>
+      </h1>
+      <p class="lead">
+        Gateway de pagamentos, concebida para todo o tipo de negócio. Aceite e optimize pagamentos
+        a nível nacional, online e presencial.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+        <a class="btn btn-outline" href="doc2/doc.html">Explorar documentação</a>
+      </div>
+    </div>
+  </div>
+  <a class="h3-seta" href="#metodos" aria-label="Ver mais, descer para os métodos de pagamento"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<!-- ══════════════════════════════════════════
+   METHODS — white, logo cards (ordem alterada + sombras)
+══════════════════════════════════════════ -->
+<section class="methods-white-section" id="metodos">
+  <div class="container">
+    <h2 class="methods-white-hl reveal" data-i18n-html="methodsH2">
+      <span class="mg">Todos métodos de pagamento</span><br>na palma da mão.
+    </h2>
+    <div class="methods-svg-grid reveal">
+      <img src="assets/designer/cards/ASSETS/eMola.svg"     alt="e-Mola"           class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/MPesa.svg"     alt="M-Pesa"           class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/mKesh.svg"     alt="mKesh"            class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/PayPal.svg"    alt="PayPal"           class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/Visa.svg"      alt="Visa/Mastercard"  class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/Google n Apple.svg" alt="Google Pay &amp; Apple Pay" class="method-svg-card">
+    </div>
+
+    <h3 class="methods-choose-hl reveal" data-i18n-html="methodsH3">
+      <span class="mg">Escolha</span> como o seu cliente paga.
+    </h3>
+    <div class="methods-svg-grid reveal">
+      <img src="assets/designer/cards/ASSETS/QRcode.svg"   alt="Via QR Code" data-i18n-attr="alt:altQr" class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/Ent Ref.svg"  alt="Por Entidade e Referência" data-i18n-attr="alt:altEntRef" class="method-svg-card">
+      <img src="assets/designer/cards/ASSETS/Link.svg"     alt="Via Link" data-i18n-attr="alt:altLink" class="method-svg-card">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   SOLUTIONS — white, phone + dashboard, wave
+   COM CARD-1.SVG AO LADO DO CELULAR E CARD 2.SVG ACIMA DO DASHBOARD
+══════════════════════════════════════════ -->
+<section class="solutions-section" id="solucoes">
+  <div class="solutions-wave-bg" aria-hidden="true">
+    <img src="assets/designer/cards/ASSETS/Clip path group.png" alt="">
+  </div>
+
+  <div class="container">
+    <h2 class="solutions-hl" data-i18n-html="solutionsH2">
+      <span class="sg">Soluções flexíveis</span> para todos os modelos<br>de negócio.
+    </h2>
+
+    <div class="solutions-grid">
+
+      <!-- Phone mockup — com Card-1.svg ao lado esquerdo -->
+      <div class="phone-col">
+        <img src="assets/designer/cards/ASSETS/Card-1.svg"
+             alt="Desenhado para funcionar individualmente ou em conjunto"
+             data-i18n-attr="alt:altCard1"
+             class="side-card-svg">
+        <img src="assets/designer/cards/ASSETS/smartphone.svg"
+             alt="iMali Way App"
+             class="shadow-phone-svg"
+             style="width:100%;max-width:271px;height:auto;display:block;margin:0 auto;">
+      </div>
+
+      <!-- Dashboard mockup — com Card 2.svg acima -->
+      <div class="dash-col">
+        <img src="assets/designer/cards/ASSETS/Card 2.svg"
+             alt="Expanda o seu negócio com um conjunto de ferramentas de pagamento"
+             data-i18n-attr="alt:altCard2"
+             class="above-dash-svg">
+        <img src="assets/designer/cards/ASSETS/Dahboard.svg"
+             alt="Dashboard iMali Way"
+             class="shadow-dashboard-svg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   DASHBOARD SHOWCASE — dark outer + floating card
+══════════════════════════════════════════ -->
+<section class="dash-showcase-outer">
+<section class="dash-showcase" id="dashboard">
+  <div class="dash-showcase-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="dash-showcase-inner">
+      <div class="dash-showcase-wrap">
+       <img src="assets/designer/dashboard e info.png" alt="Dashboard iMali Way" style="width:100%;height:auto;display:block;border-radius:16px;filter:drop-shadow(0px 4px 4px rgba(0,0,0,0.25));">
+      </div>
+    </div>
+  </div>
+</section><!-- /.dash-showcase -->
+</section><!-- /.dash-showcase-outer -->
+
+
+<!-- ══════════════════════════════════════════
+   INTEGRATION — dark, terminal
+══════════════════════════════════════════ -->
+<section class="dev-section" id="developers" aria-labelledby="dev-h3">
+  <div class="container dev-inner">
+    <div class="dev-content reveal">
+      <h2 class="section-h left" id="dev-h3" data-i18n-html="devH2">
+        Integração em<br><span class="hero-accent">minutos</span>
+      </h2>
+      <p class="dev-lead">Integre os principais métodos de pagamento nacionais através de uma única API, com ferramentas preparadas para simplificar o desenvolvimento.</p>
+      <div class="dev-pillars">
+        <div class="dev-pillar" role="button" tabindex="0" aria-pressed="true">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div><h4 data-i18n="devPillar1Title">SDKS MODERNOS</h4><p data-i18n="devPillar1Desc">Bibliotecas prontas para Node.js, Python, PHP e Go.</p></div>
+        </div>
+        <div class="dev-pillar" role="button" tabindex="0" aria-pressed="false">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div><h4 data-i18n="devPillar2Title">WEBHOOKS ROBUSTOS</h4><p data-i18n="devPillar2Desc">Notificações em tempo real com retry automático em caso de falha.</p></div>
+        </div>
+        <div class="dev-pillar" role="button" tabindex="0" aria-pressed="false">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div><h4 data-i18n="devPillar3Title">SANDBOX GRATUITO</h4><p data-i18n="devPillar3Desc">Ambiente de testes completo com espelhamento de produção.</p></div>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="doc2/doc.html" class="btn btn-primary btn-lg">
+          <span data-i18n="devCtaDocs">Explorar documentação</span>
+          </a>
+        <a href="#" class="btn btn-ghost btn-lg" data-i18n="sandbox">Sandbox</a>
+      </div>
+    </div>
+    <figure class="dev-term-wrap reveal" style="animation-delay:.15s">
+      <div class="dev-terminal">
+        <div class="term-header">
+          <span class="term-dot" style="background:#ff5f57"></span>
+          <span class="term-dot" style="background:#ffbd2e"></span>
+          <span class="term-dot" style="background:#28c840"></span>
+          <span class="term-sep" aria-hidden="true"></span>
+          <span class="term-title">Terminal</span>
+          <div class="term-tabs" role="tablist" aria-label="Linguagem do exemplo">
+          <button class="term-tab" role="tab" id="tab-curl" aria-controls="tp-curl" aria-selected="true" tabindex="0" type="button">curl</button>
+          <button class="term-tab" role="tab" id="tab-node" aria-controls="tp-node" aria-selected="false" tabindex="-1" type="button">Node.js</button>
+          <button class="term-tab" role="tab" id="tab-python" aria-controls="tp-python" aria-selected="false" tabindex="-1" type="button">Python</button>
+          <button class="term-tab" role="tab" id="tab-php" aria-controls="tp-php" aria-selected="false" tabindex="-1" type="button">PHP</button>
+          </div>
+        </div>
+        <div class="term-body">
+          <button class="term-copy" type="button" aria-label="Copiar o código do pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Copiar</span></button>
+        <div class="term-panel" role="tabpanel" id="tp-curl" aria-labelledby="tab-curl">
+          <div class="term-req"><pre><code><span class="t-cmd">curl</span> <span class="t-url">https://api.imaliway.co.mz/v1/payments</span> \
+  <span class="t-flag">-H</span> <span class="t-str">"Authorization: Bearer sk_live_..."</span> \
+  <span class="t-flag">-d</span> <span class="t-str">'</span><span class="t-obj">{</span>
+    <span class="t-key">"amount"</span><span class="t-obj">:</span>   <span class="t-num">2500.00</span><span class="t-obj">,</span>
+    <span class="t-key">"currency"</span><span class="t-obj">:</span> <span class="t-str">"MZN"</span><span class="t-obj">,</span>
+    <span class="t-key">"method"</span><span class="t-obj">:</span>   <span class="t-str">"mpesa"</span><span class="t-obj">,</span>
+    <span class="t-key">"customer"</span><span class="t-obj">:</span> <span class="t-obj">{</span>
+      <span class="t-key">"msisdn"</span><span class="t-obj">:</span> <span class="t-str">"841234567"</span><span class="t-obj">,</span>
+      <span class="t-key">"name"</span><span class="t-obj">:</span>   <span class="t-str">"Arnaldo Nuvei"</span>
+    <span class="t-obj">},</span>
+    <span class="t-key">"reference"</span><span class="t-obj">:</span> <span class="t-str">"ORDER_123"</span>
+  <span class="t-obj">}'</span></code></pre></div>
+          <div class="term-resp"><pre><code><span class="t-comment"># Response: 200 OK</span>
+<span class="t-res">payment_id: txn_3MzS1U2eZvKY1s2</span>
+<span class="t-res">status: "pending_customer_action"</span></code></pre></div>
+        </div>
+        <div class="term-panel" role="tabpanel" id="tp-node" aria-labelledby="tab-node" hidden>
+          <div class="term-req"><pre><code><span class="t-cmd">const</span> res = <span class="t-cmd">await</span> fetch(<span class="t-str">"https://api.imaliway.co.mz/v1/payments"</span>, {
+  method: <span class="t-str">"POST"</span>,
+  headers: {
+    <span class="t-str">"Authorization"</span>: <span class="t-str">"Bearer sk_live_..."</span>,
+    <span class="t-str">"Content-Type"</span>: <span class="t-str">"application/json"</span>
+  },
+  body: JSON.stringify({
+    amount: <span class="t-num">2500.00</span>,
+    currency: <span class="t-str">"MZN"</span>,
+    method: <span class="t-str">"mpesa"</span>,
+    customer: { msisdn: <span class="t-str">"841234567"</span>, name: <span class="t-str">"Arnaldo Nuvei"</span> },
+    reference: <span class="t-str">"ORDER_123"</span>
+  })
+});</code></pre></div>
+          <div class="term-resp"><pre><code><span class="t-comment"># Response: 200 OK</span>
+<span class="t-res">payment_id: txn_3MzS1U2eZvKY1s2</span>
+<span class="t-res">status: "pending_customer_action"</span></code></pre></div>
+        </div>
+        <div class="term-panel" role="tabpanel" id="tp-python" aria-labelledby="tab-python" hidden>
+          <div class="term-req"><pre><code><span class="t-cmd">import</span> requests
+
+res = requests.post(
+    <span class="t-str">"https://api.imaliway.co.mz/v1/payments"</span>,
+    headers={<span class="t-str">"Authorization"</span>: <span class="t-str">"Bearer sk_live_..."</span>},
+    json={
+        <span class="t-str">"amount"</span>: <span class="t-num">2500.00</span>,
+        <span class="t-str">"currency"</span>: <span class="t-str">"MZN"</span>,
+        <span class="t-str">"method"</span>: <span class="t-str">"mpesa"</span>,
+        <span class="t-str">"customer"</span>: {<span class="t-str">"msisdn"</span>: <span class="t-str">"841234567"</span>, <span class="t-str">"name"</span>: <span class="t-str">"Arnaldo Nuvei"</span>},
+        <span class="t-str">"reference"</span>: <span class="t-str">"ORDER_123"</span>,
+    },
+)</code></pre></div>
+          <div class="term-resp"><pre><code><span class="t-comment"># Response: 200 OK</span>
+<span class="t-res">payment_id: txn_3MzS1U2eZvKY1s2</span>
+<span class="t-res">status: "pending_customer_action"</span></code></pre></div>
+        </div>
+        <div class="term-panel" role="tabpanel" id="tp-php" aria-labelledby="tab-php" hidden>
+          <div class="term-req"><pre><code>$ch = <span class="t-cmd">curl_init</span>(<span class="t-str">"https://api.imaliway.co.mz/v1/payments"</span>);
+<span class="t-cmd">curl_setopt_array</span>($ch, [
+  CURLOPT_RETURNTRANSFER =&gt; <span class="t-num">true</span>,
+  CURLOPT_HTTPHEADER =&gt; [
+    <span class="t-str">"Authorization: Bearer sk_live_..."</span>,
+    <span class="t-str">"Content-Type: application/json"</span>,
+  ],
+  CURLOPT_POSTFIELDS =&gt; <span class="t-cmd">json_encode</span>([
+    <span class="t-str">"amount"</span> =&gt; <span class="t-num">2500.00</span>,
+    <span class="t-str">"currency"</span> =&gt; <span class="t-str">"MZN"</span>,
+    <span class="t-str">"method"</span> =&gt; <span class="t-str">"mpesa"</span>,
+    <span class="t-str">"customer"</span> =&gt; [<span class="t-str">"msisdn"</span> =&gt; <span class="t-str">"841234567"</span>, <span class="t-str">"name"</span> =&gt; <span class="t-str">"Arnaldo Nuvei"</span>],
+    <span class="t-str">"reference"</span> =&gt; <span class="t-str">"ORDER_123"</span>,
+  ]),
+]);</code></pre></div>
+          <div class="term-resp"><pre><code><span class="t-comment"># Response: 200 OK</span>
+<span class="t-res">payment_id: txn_3MzS1U2eZvKY1s2</span>
+<span class="t-res">status: "pending_customer_action"</span></code></pre></div>
+        </div>
+        </div>
+      </div>
+      <figcaption class="term-note">Exemplo ilustrativo de um pedido de pagamento. Os valores são de demonstração.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="floating-merged-wrapper">
+
+  <!-- ══════════════════════════════════════════
+     STEPPER — white
+  ══════════════════════════════════════════ -->
+  <section class="stepper-white" id="como-funciona" aria-labelledby="stepper-h3">
+    <div class="container">
+      <h2 class="section-h center reveal" id="stepper-h3" data-i18n-html="stepperH2">
+        <span style="color:#6DC135;">Como integrar</span> o iMali Way
+      </h2>
+      <p class="section-p center reveal" style="color:#555;" data-i18n="stepperSub">
+        Cria uma conta em menos de 3 minutos
+      </p>
+      <div class="step-tabs reveal" role="tablist">
+        <button class="step-tab active" data-step="1" role="tab" aria-selected="true" aria-controls="panel-1"><span class="step-num">1</span><span class="step-lbl" data-i18n="step1">Passo 1</span></button>
+        <span class="step-conn" aria-hidden="true"></span>
+        <button class="step-tab" data-step="2" role="tab" aria-selected="false" aria-controls="panel-2"><span class="step-num">2</span><span class="step-lbl" data-i18n="step2">Passo 2</span></button>
+        <span class="step-conn" aria-hidden="true"></span>
+        <button class="step-tab" data-step="3" role="tab" aria-selected="false" aria-controls="panel-3"><span class="step-num">3</span><span class="step-lbl" data-i18n="step3">Passo 3</span></button>
+        <span class="step-conn" aria-hidden="true"></span>
+        <button class="step-tab" data-step="4" role="tab" aria-selected="false" aria-controls="panel-4"><span class="step-num">4</span><span class="step-lbl" data-i18n="step4">Passo 4</span></button>
+        <span class="step-conn" aria-hidden="true"></span>
+        <button class="step-tab" data-step="5" role="tab" aria-selected="false" aria-controls="panel-5"><span class="step-num">5</span><span class="step-lbl" data-i18n="step5">Passo 5</span></button>
+      </div>
+      <div class="step-panels">
+        <!-- Painéis do stepper (conteúdo original) mantidos -->
+        <div class="step-panel active" id="panel-1" role="tabpanel">
+          <div class="panel-screen">
+            <div class="screen-bar">
+              <span class="sbar-dot" style="background:#ff5f57"></span>
+              <span class="sbar-dot" style="background:#ffbd2e"></span>
+              <span class="sbar-dot" style="background:#28c840"></span>
+              <span class="sbar-url">app.imaliway.co.mz/signup</span>
+            </div>
+            <div class="screen-body">
+              <h3 class="screen-title" data-i18n="p1ScreenTitle">Criar conta</h3>
+              <input class="screen-input" placeholder="Nome completo" data-i18n-attr="placeholder:p1Ph1" readonly tabindex="-1"/>
+              <input class="screen-input" placeholder="Email" readonly tabindex="-1"/>
+              <input class="screen-input" placeholder="Telefone" data-i18n-attr="placeholder:p1Ph3" readonly tabindex="-1"/>
+              <input class="screen-input" placeholder="Nome da empresa" data-i18n-attr="placeholder:p1Ph4" readonly tabindex="-1"/>
+              <div class="screen-btn" data-i18n="p1ScreenBtn">Criar conta →</div>
+              <p class="screen-note" data-i18n="p1ScreenNote">Grátis · Sem cartão de crédito</p>
+            </div>
+          </div>
+          <div class="panel-info">
+            <span class="panel-badge" data-i18n="p1Badge">Passo 1 de 5</span>
+            <h3 class="panel-title" data-i18n="p1Title">Cria a tua conta iMali Business</h3>
+            <p class="panel-desc" data-i18n="p1Desc">Regista-te em menos de 2 minutos. Sem cartão de crédito, sem burocracia. Acesso imediato ao sandbox.</p>
+            <ul class="panel-list" data-i18n-html="p1List"><li>Email e número de telefone</li><li>Confirmação automática</li><li>Dashboard completo disponível</li></ul>
+            <div class="panel-nav"><button class="btn-step-prev" disabled data-i18n="prevBtn">← Anterior</button><button class="btn-step-next" data-next="2" data-i18n="nextBtn">Próximo →</button></div>
+            <div class="step-progress"><span class="sp active"></span><span class="sp"></span><span class="sp"></span><span class="sp"></span><span class="sp"></span></div>
+          </div>
+        </div>
+        <div class="step-panel" id="panel-2" role="tabpanel">
+          <div class="panel-screen"><div class="screen-bar"><span class="sbar-dot" style="background:#ff5f57"></span><span class="sbar-dot" style="background:#ffbd2e"></span><span class="sbar-dot" style="background:#28c840"></span><span class="sbar-url">app.imaliway.co.mz/verificacao</span></div><div class="screen-body"><h3 class="screen-title" data-i18n="p2ScreenTitle">Verificação KYC</h3><div class="kyc-item kyc-done"><span class="kyc-n">✓</span><div><strong data-i18n="p2Kyc1Title">Dados pessoais</strong><small data-i18n="p2Kyc1Sub">Concluído</small></div></div><div class="kyc-item kyc-active"><span class="kyc-n">2</span><div><strong data-i18n="p2Kyc2Title">Documento de identificação</strong><small data-i18n="p2Kyc2Sub">Em curso...</small></div></div><div class="kyc-item kyc-pending"><span class="kyc-n">3</span><div><strong data-i18n="p2Kyc3Title">Selfie de verificação</strong><small data-i18n="p2Kyc3Sub">Pendente</small></div></div><div class="screen-btn" style="margin-top:12px" data-i18n="p2ScreenBtn">Submeter documentos →</div></div></div>
+          <div class="panel-info"><span class="panel-badge" data-i18n="p2Badge">Passo 2 de 5</span><h3 class="panel-title" data-i18n="p2Title">Verificação da identidade</h3><p class="panel-desc" data-i18n="p2Desc">Processo KYC simplificado e digital. Submete o teu BI ou passaporte e uma selfie. Aprovação em menos de 24h.</p><ul class="panel-list" data-i18n-html="p2List"><li>Submissão de documentos 100% digital</li><li>Aprovação em menos de 24h</li><li>Dois níveis: básico e avançado</li></ul><div class="panel-nav"><button class="btn-step-prev" data-prev="1" data-i18n="prevBtn">← Anterior</button><button class="btn-step-next" data-next="3" data-i18n="nextBtn">Próximo →</button></div><div class="step-progress"><span class="sp"></span><span class="sp active"></span><span class="sp"></span><span class="sp"></span><span class="sp"></span></div></div>
+        </div>
+        <div class="step-panel" id="panel-3" role="tabpanel">
+          <div class="panel-screen"><div class="screen-bar"><span class="sbar-dot" style="background:#ff5f57"></span><span class="sbar-dot" style="background:#ffbd2e"></span><span class="sbar-dot" style="background:#28c840"></span><span class="sbar-url">app.imaliway.co.mz/dashboard/api</span></div><div class="screen-body"><h3 class="screen-title" data-i18n="p3ScreenTitle">As tuas credenciais</h3><div class="apikey-box"><div class="apikey-row"><span class="apikey-label">API Key (Live)</span><span class="env-badge env-live">LIVE</span></div><div class="apikey-val">im_live_sk_••••••••••••••••</div><div class="apikey-btns"><button class="apikey-btn" tabindex="-1" data-i18n="copyBtn">Copiar</button><button class="apikey-btn" tabindex="-1" data-i18n="showBtn">Mostrar</button></div></div><div class="apikey-box" style="margin-top:8px"><div class="apikey-row"><span class="apikey-label">API Key (Sandbox)</span><span class="env-badge env-sandbox">SANDBOX</span></div><div class="apikey-val">im_test_sk_••••••••••••••</div><div class="apikey-btns"><button class="apikey-btn" tabindex="-1" data-i18n="copyBtn">Copiar</button><button class="apikey-btn" tabindex="-1" data-i18n="showBtn">Mostrar</button></div></div></div></div>
+          <div class="panel-info"><span class="panel-badge" data-i18n="p3Badge">Passo 3 de 5</span><h3 class="panel-title" data-i18n="p3Title">Obtém as tuas API Keys</h3><p class="panel-desc" data-i18n="p3Desc">Encontras as tuas chaves no dashboard. Chave separada para sandbox e produção. Troca com uma linha de código.</p><ul class="panel-list" data-i18n-html="p3List"><li>Chaves separadas: sandbox e produção</li><li>Rotação de chaves com um clique</li><li>Webhook URL configurável</li></ul><div class="panel-nav"><button class="btn-step-prev" data-prev="2" data-i18n="prevBtn">← Anterior</button><button class="btn-step-next" data-next="4" data-i18n="nextBtn">Próximo →</button></div><div class="step-progress"><span class="sp"></span><span class="sp"></span><span class="sp active"></span><span class="sp"></span><span class="sp"></span></div></div>
+        </div>
+        <div class="step-panel" id="panel-4" role="tabpanel">
+          <div class="panel-screen"><div class="screen-bar"><span class="sbar-dot" style="background:#ff5f57"></span><span class="sbar-dot" style="background:#ffbd2e"></span><span class="sbar-dot" style="background:#28c840"></span><span class="sbar-url">docs.imaliway.co.mz/sandbox</span></div><div class="screen-body"><h3 class="screen-title" data-i18n="p4ScreenTitle">Testar pagamento</h3><div class="sandbox-row"><div><label class="sb-label" data-i18n="p4Number">Número</label><div class="screen-input">258 84 000 0000</div></div><div><label class="sb-label" data-i18n="p4Amount">Valor (MZN)</label><div class="screen-input">500.00</div></div></div><label class="sb-label" style="margin-top:8px;display:block" data-i18n="p4Method">Método</label><div class="screen-input">M-Pesa ▾</div><div class="screen-btn" style="margin-top:10px" data-i18n="p4ScreenBtn">Simular push →</div><div class="sb-response"><span class="sb-comment" data-i18n="p4Comment">// Response</span><br><span class="sb-key">"status"</span><span class="sb-colon">: </span><span class="sb-str">"pending_customer"</span><br><span class="sb-ok" data-i18n="p4PushSent">✓ Push enviado</span></div></div></div>
+          <div class="panel-info"><span class="panel-badge" data-i18n="p4Badge">Passo 4 de 5</span><h3 class="panel-title" data-i18n="p4Title">Testa no ambiente sandbox</h3><p class="panel-desc" data-i18n="p4Desc">Simula pagamentos reais sem movimentar dinheiro. Testa todos os métodos, cenários de erro e webhooks antes de ir a produção.</p><ul class="panel-list" data-i18n-html="p4List"><li>Push payments simulados em tempo real</li><li>Todos os métodos disponíveis no sandbox</li><li>Logs detalhados para debugging</li></ul><div class="panel-nav"><button class="btn-step-prev" data-prev="3" data-i18n="prevBtn">← Anterior</button><button class="btn-step-next" data-next="5" data-i18n="nextBtn">Próximo →</button></div><div class="step-progress"><span class="sp"></span><span class="sp"></span><span class="sp"></span><span class="sp active"></span><span class="sp"></span></div></div>
+        </div>
+        <div class="step-panel" id="panel-5" role="tabpanel">
+          <div class="panel-screen"><div class="screen-bar"><span class="sbar-dot" style="background:#ff5f57"></span><span class="sbar-dot" style="background:#ffbd2e"></span><span class="sbar-dot" style="background:#28c840"></span><span class="sbar-url">app.imaliway.co.mz/dashboard</span></div><div class="screen-body"><div class="live-row"><span class="live-badge">● LIVE</span><span class="live-sub" data-i18n="p5LiveSub">Produção activa</span></div><div class="live-txns"><div class="live-txn"><span class="txn-m" style="background:#E8F5E9;color:#1B5E20">M</span><div class="txn-info"><strong>PAY-00892</strong> · M-Pesa<br><small data-i18n="p5TxnNow">agora mesmo</small></div><span class="txn-val">+2.450 MT</span></div><div class="live-txn"><span class="txn-m" style="background:#E3F2FD;color:#0D47A1">K</span><div class="txn-info"><strong>PAY-00891</strong> · Mkesh<br><small data-i18n="p5Txn2min">há 2 min</small></div><span class="txn-val">+12.000 MT</span></div><div class="live-txn"><span class="txn-m" style="background:#FFF3E0;color:#BF360C">E</span><div class="txn-info"><strong>PAY-00890</strong> · e-Mola<br><small data-i18n="p5Txn5min">há 5 min</small></div><span class="txn-val">+500 MT</span></div></div></div></div>
+          <div class="panel-info"><span class="panel-badge panel-badge-ok" data-i18n="p5Badge">🎉 Pronto!</span><h3 class="panel-title" data-i18n="p5Title">Em produção. A receber.</h3><p class="panel-desc" data-i18n="p5Desc">Troca a chave sandbox pela chave live — só isso. Os pagamentos chegam em tempo real à tua conta iMali.</p><ul class="panel-list" data-i18n-html="p5List"><li>Troca de ambiente com uma linha de código</li><li>Dashboard em tempo real</li><li>Saques automáticos configuráveis</li></ul><div class="panel-nav"><button class="btn-step-prev" data-prev="4" data-i18n="prevBtn">← Anterior</button><a href="Formulario/index.html" class="btn btn-primary" style="height:38px;font-size:.82rem;padding:0 18px" data-i18n="access">Solicitar acesso →</a></div><div class="step-progress"><span class="sp"></span><span class="sp"></span><span class="sp"></span><span class="sp"></span><span class="sp active"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /.stepper-white -->
+
+  <!-- ══════════════════════════════════════════
+     PRICING — white
+  ══════════════════════════════════════════ -->
+  <section class="pricing-white" id="tarifario" aria-labelledby="pricing-h3">
+    <div class="container">
+      <h2 class="section-h center reveal" id="pricing-h3" data-i18n-html="pricingH2"><span style="color:#6DC135;">Tarifário</span> simples e transparente</h2>
+      <p class="section-p center reveal" data-i18n="pricingSub">Sem mensalidades, sem custos adicionais.</p>
+
+      <div class="pricing-grid reveal">
+
+        <!-- LEFT — flat fee card -->
+        <div class="pricing-card">
+          <div class="pricing-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <h3 class="pricing-card-title" data-i18n="pricingCardTitle">Taxa por Transacção</h3>
+
+          <div class="pricing-flow-toggle" role="tablist" aria-label="Tipo de fluxo">
+            <button type="button" class="pricing-flow-btn active" data-flow="c2b" data-min="1.5" data-max="4.5" role="tab" aria-selected="true">C2B</button>
+            <button type="button" class="pricing-flow-btn" data-flow="b2c" data-min="1" data-max="2.5" role="tab" aria-selected="false">B2C</button>
+          </div>
+
+          <div class="pricing-fee-value" id="pcFeeValue">1,5% – 4,5%</div>
+          <p class="pricing-fee-sub" id="pcFeeSub">por transacção (C2B) </p>
+
+          <ul class="pricing-check-list" data-i18n-html="pricingCheckList">
+            <li>Sem taxa de adesão</li>
+            <li>Sem volume mínimo</li>
+            <li>Todos os métodos de pagamento incluídos</li>
+            <li>Relatórios em tempo real incluídos</li>
+            <li>Suporte dedicado</li>
+          </ul>
+        </div>
+
+        <!-- RIGHT — interactive calculator -->
+        <div class="pricing-card">
+          <div class="pricing-calc-header">
+            <div class="pricing-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            </div>
+            <div>
+              <h3 class="pricing-card-title" data-i18n="pricingCalcTitle">Calculadora de Taxas</h3>
+              <p class="pricing-calc-sub" data-i18n="pricingCalcSub">Veja exactamente quanto vai receber</p>
+            </div>
+          </div>
+
+          <label class="pricing-label" for="pcAmount" data-i18n="pricingAmountLabel">Valor da Transacção (MZN)</label>
+          <input type="range" id="pcSlider" class="pricing-slider" min="50" max="200000" step="50" value="1000">
+          <div class="pricing-slider-scale"><span>50 MT</span><span>200 000 MT</span></div>
+          <input type="number" id="pcAmount" class="pricing-amount-input" value="1000" min="50" max="200000">
+
+          <label class="pricing-label" data-i18n="pricingMethodLabel">Método de Pagamento</label>
+          <div class="pricing-method-grid" id="pcMethods">
+            <button class="pricing-method active" data-method="mpesa" data-settle-pt="Imediato" data-settle-en="Instant" data-settle="Imediato">
+              <span>M-Pesa</span><strong>3,0%</strong>
+            </button>
+            <button class="pricing-method" data-method="emola" data-settle-pt="Imediato" data-settle-en="Instant" data-settle="Imediato">
+              <span>e-Mola</span><strong>3,0%</strong>
+            </button>
+            <button class="pricing-method" data-method="mkesh" data-settle-pt="D+2" data-settle-en="D+2" data-settle="D+2">
+              <span>mKesh</span><strong>3,0%</strong>
+            </button>
+            <button class="pricing-method" data-method="visa" data-settle-pt="D+2" data-settle-en="D+2" data-settle="D+2">
+              <span>Visa / Mastercard</span><strong>--</strong>
+            </button>
+          </div>
+
+          <div class="pricing-result">
+            <div class="pricing-result-row"><span id="pcFeeLabel">Taxa da transacção (3,0%)</span><strong id="pcFee">30,00 MT</strong></div>
+            <div class="pricing-result-row"><span data-i18n="pricingSettleLabel">Liquidação</span><strong id="pcSettle">Imediato</strong></div>
+            <div class="pricing-result-row pricing-result-total"><span data-i18n="pricingNetLabel">Valor líquido a receber</span><strong id="pcNet">970,00 MT</strong></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section><!-- /.pricing-white -->
+
+</div><!-- /.floating-merged-wrapper -->
+
+
+
+
+
+
+<!-- ══════════════════════════════════════════
+   CERTIFIED — dark, shield, licensed
+══════════════════════════════════════════ -->
+<section class="certified-section" id="licenciada">
+  <div class="container">
+    <h2 class="certified-hl reveal" data-i18n-html="certifiedH2">
+      <span class="cg">Uma solução licenciada,</span><br>
+      Um negócio seguro.
+    </h2>
+    
+    <div class="certified-shield-wrap reveal">
+      <!-- Imagem do Escudo central -->
+      <img src="assets/certified section/Shield.png"
+           alt="Solução licenciada"
+           data-i18n-attr="alt:altShield"
+           class="certified-shield-img">
+      
+      <!-- Ícone de verificado azul (Agora DENTRO do wrap!) -->
+      <img src="assets/certified section/Verified.png"
+           alt="Verificado"
+           data-i18n-attr="alt:altVerified"
+           class="certified-badge">
+    </div>
+
+    <!-- Linha dos 4 Cartões -->
+    <div class="certified-cards-row reveal">
+      <div class="certified-card">
+        <img src="assets/certified section/SANDBOX BM_white 1.png" alt="SandBox">
+        <p data-i18n="cert1">1ª Fintech Aprovada no SandBox Regulatório do Banco de Moçambique</p>
+      </div>
+      <div class="certified-card">
+        <img src="assets/certified section/Banco de Moçambique_white 1.png" alt="Banco de Moçambique">
+        <p data-i18n="cert2">1ª Fintech licenciada pelo Banco de Moçambique</p>
+      </div>
+      <div class="certified-card">
+        <img src="assets/certified section/SIMOrede.png" alt="SIMOrede">
+        <p data-i18n="cert3">1ª Fintech com ligação direta à SIMOrede</p>
+      </div>
+      <div class="certified-card">
+        <img src="assets/certified section/INTIC-logo_branco 1.png" alt="INTIC">
+        <p data-i18n="cert4">1ª Fintech licenciada pelo INTIC como Operadora de Serviços de Pagamentos Digitais</p>
+      </div>
+    </div>
+
+    <p class="certified-desc reveal" data-i18n="certifiedDesc">
+      O iMali Way é uma solução da PAYTEK, empresa aprovada pelo SandBox Regulatório, licenciada pelo Banco de Moçambique e pelo INTIC, com ligação direta à SIMOrede. Garanta uma solução segura para o seu negócio com o iMali Way.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ -->
+<section class="faq-section" id="faq" aria-labelledby="faq-h3">
+  <div class="container">
+    <h2 class="section-h center reveal faq-hl" id="faq-h3" data-i18n="faqH2">Dúvidas Frequentes</h2>
+    <p class="section-p center reveal" data-i18n="faqSub">Tudo o que precisas saber para começar a transaccionar hoje.</p>
+    <div class="faq-grid reveal">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ1">Os pagamentos e dados dos meus clientes estão seguros?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA1">Sim. O iMali Way utiliza encriptação TLS em todas as transmissões, tokenização de dados sensíveis e cumpre os padrões de segurança PCI DSS. Sendo uma solução regulada pelo Banco de Moçambique e com ligação directa à SIMOrede, todas as transacções são auditadas e protegidas.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ2">Preciso de ter um site ou app para usar o iMali Way? <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA2">Não. Embora a API e os SDKs permitam integração em sites e aplicações, também pode cobrar através de Link de Pagamento ou QR Code — sem precisar de qualquer desenvolvimento técnico. Ideal para pequenos negócios, vendas nas redes sociais ou cobranças presenciais.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ3">Quais são os custos e taxas envolvidos?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA3">O iMali Way cobra uma taxa por transacção, sem custos de adesão ou mensalidades fixas. As taxas variam conforme o método de pagamento (M-Pesa, e-Mola, cartão, etc.) e o volume mensal. Consulte o tarifário ou fale com a equipa comercial para uma proposta personalizada.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ4">Quanto tempo demora a integração técnica?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA4">Com os SDKs disponíveis (Node.js, Python, PHP e Go) e a documentação completa, a integração básica pode ser feita em menos de um dia. O sandbox gratuito permite testar todos os fluxos antes de ir para produção, sem riscos.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ5">Posso aceitar pagamentos de clientes que não têm conta bancária?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA5">Sim. O iMali Way suporta M-Pesa, e-Mola e mKesh — carteiras móveis que não exigem conta bancária. Além disso, oferece pagamento via QR Code, Link de Pagamento e Entidade/Referência, cobrindo praticamente todos os perfis de cliente em Moçambique.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" data-i18n-html="faqQ6">Posso receber pagamentos internacionais? <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden data-i18n="faqA6">Sim. Além dos métodos locais, o iMali Way suporta Visa, Mastercard, PayPal, Google Pay e Apple Pay, permitindo que clientes de qualquer parte do mundo paguem pelos seus produtos ou serviços. As transacções internacionais são convertidas automaticamente para MZN.</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+</main>
+
+<!-- ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer3" aria-label="Rodapé">
+  <div class="footer3-top">
+    <div class="footer3-brand">
+      <a href="#" class="footer3-logo" onclick="return false;">
+        <img src="assets/designer/Logo MWay dark.png" alt="iMali Way" style="height:28px;width:auto;display:block;">
+      </a>
+      <p class="footer3-desc" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+      <div class="footer3-socials">
+        <a href="https://www.facebook.com/imalimoz/" class="footer3-soc" aria-label="Facebook" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="https://mz.linkedin.com/company/imalimoz" class="footer3-soc" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com/imalimoz?igsh=MWN1ZGxvNDI2a2FlcQ==" class="footer3-soc" aria-label="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://wa.me/258846002000" class="footer3-soc" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+      </div>
+    </div>
+    <!-- PRODUTO — oculto (MVP) -->
+    <div class="footer3-col" style="display:none"><div class="footer3-col-h">PRODUTO</div><a href="#" class="footer3-lnk" onclick="return false;">Métodos de Pagamento</a><a href="#" class="footer3-lnk" onclick="return false;">Soluções</a><a href="#" class="footer3-lnk" onclick="return false;">Sandbox</a><a href="#" class="footer3-lnk" onclick="return false;">Como Funciona</a></div>
+    <!-- DEVELOPERS — oculto (MVP) -->
+    <div class="footer3-col" style="display:none"><div class="footer3-col-h">DEVELOPERS</div><a href="#" class="footer3-lnk" onclick="return false;">Documentação</a><a href="#" class="footer3-lnk" onclick="return false;">API Reference</a><a href="#" class="footer3-lnk" onclick="return false;">SDKs</a><a href="#" class="footer3-lnk" onclick="return false;">Webhooks</a></div>
+    <!-- LEGAL -->
+    <div class="footer3-col">
+      <div class="footer3-col-h">LEGAL</div>
+      <a href="Termos%20e%20condico/termos.html" class="footer3-lnk" data-i18n-html="footerLegal1">Termos e Condições</a>
+      <a href="Termos%20e%20condico/privacidade.html" class="footer3-lnk" data-i18n-html="footerLegal2">Política de Privacidade</a>
+      <a href="Termos%20e%20condico/privacidade.html#seguranca" class="footer3-lnk" data-i18n-html="footerLegal3">Política de Segurança de Informação</a>
+    </div>
+    <!-- CONTACTE-NOS -->
+    <div class="footer3-col">
+      <div class="footer3-col-h" data-i18n="footerContactH">CONTACTE-NOS</div>
+      <span class="footer3-lnk" data-i18n-html="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo</span>
+      <a href="#" class="footer3-lnk" onclick="return false;" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</a>
+      <a href="#" class="footer3-lnk" onclick="return false;">Email: info@paytekafrica.com</a>
+    </div>
+    </div>
+  </div>
+  <div class="footer3-bottom">
+    <p class="footer3-copy" data-i18n="footerCopy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+    <p class="footer3-reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+  </div>
+</footer>
+
+<script>
+window.I18N_STRINGS = {
+  pt: {
+    pageTitle: 'iMali Way|Gateway de Pagamentos',
+    metaDesc: 'Aceite M-Pesa, e-Mola, mKesh, QR Code e Link de Pagamento com uma única API. Regulado pelo Banco de Moçambique.',
+
+    heroSubtitle: 'Gateway de pagamentos, concebida para <span class="hs-fade">todo o</span> tipo de negócio. Aceite e optimize <span class="hs-fade">pagamentos a</span> nível nacional, online e presencial.',
+
+    methodsH2: '<span class="mg">Todos métodos de pagamento</span><br>na palma da mão.',
+    methodsH3: '<span class="mg">Escolha</span> como o seu cliente paga.',
+    altQr: 'Via QR Code',
+    altEntRef: 'Por Entidade e Referência',
+    altLink: 'Via Link',
+
+    solutionsH2: '<span class="sg">Soluções flexíveis</span> para todos os modelos<br>de negócio.',
+    altCard1: 'Desenhado para funcionar individualmente ou em conjunto',
+    altCard2: 'Expanda o seu negócio com um conjunto de ferramentas de pagamento',
+
+    devH2: 'Integração em<br><span class="hero-accent">minutos</span>',
+    devPillar1Title: 'SDKS MODERNOS',
+    devPillar1Desc: 'Bibliotecas prontas para Node.js, Python, PHP e Go.',
+    devPillar2Title: 'WEBHOOKS ROBUSTOS',
+    devPillar2Desc: 'Notificações em tempo real com retry automático em caso de falha.',
+    devPillar3Title: 'SANDBOX GRATUITO',
+    devPillar3Desc: 'Ambiente de testes completo com espelhamento de produção.',
+    devCtaDocs: 'Explorar documentação',
+    sandbox: 'Sandbox',
+    termComment: '# Response: 200 OK',
+
+    stepperH2: '<span style="color:#6DC135;">Como integrar</span> o iMali Way',
+    stepperSub: 'Cria uma conta em menos de 3 minutos',
+    step1: 'Passo 1', step2: 'Passo 2', step3: 'Passo 3', step4: 'Passo 4', step5: 'Passo 5',
+    prevBtn: '← Anterior',
+    nextBtn: 'Próximo →',
+    copyBtn: 'Copiar',
+    showBtn: 'Mostrar',
+    access: 'Solicitar acesso →',
+
+    p1ScreenTitle: 'Criar conta',
+    p1Ph1: 'Nome completo',
+    p1Ph3: 'Telefone',
+    p1Ph4: 'Nome da empresa',
+    p1ScreenBtn: 'Criar conta →',
+    p1ScreenNote: 'Grátis · Sem cartão de crédito',
+    p1Badge: 'Passo 1 de 5',
+    p1Title: 'Cria a tua conta iMali Business',
+    p1Desc: 'Regista-te em menos de 2 minutos. Sem cartão de crédito, sem burocracia. Acesso imediato ao sandbox.',
+    p1List: '<li>Email e número de telefone</li><li>Confirmação automática</li><li>Dashboard completo disponível</li>',
+
+    p2ScreenTitle: 'Verificação KYC',
+    p2Kyc1Title: 'Dados pessoais', p2Kyc1Sub: 'Concluído',
+    p2Kyc2Title: 'Documento de identificação', p2Kyc2Sub: 'Em curso...',
+    p2Kyc3Title: 'Selfie de verificação', p2Kyc3Sub: 'Pendente',
+    p2ScreenBtn: 'Submeter documentos →',
+    p2Badge: 'Passo 2 de 5',
+    p2Title: 'Verificação da identidade',
+    p2Desc: 'Processo KYC simplificado e digital. Submete o teu BI ou passaporte e uma selfie. Aprovação em menos de 24h.',
+    p2List: '<li>Submissão de documentos 100% digital</li><li>Aprovação em menos de 24h</li><li>Dois níveis: básico e avançado</li>',
+
+    p3ScreenTitle: 'As tuas credenciais',
+    p3Badge: 'Passo 3 de 5',
+    p3Title: 'Obtém as tuas API Keys',
+    p3Desc: 'Encontras as tuas chaves no dashboard. Chave separada para sandbox e produção. Troca com uma linha de código.',
+    p3List: '<li>Chaves separadas: sandbox e produção</li><li>Rotação de chaves com um clique</li><li>Webhook URL configurável</li>',
+
+    p4ScreenTitle: 'Testar pagamento',
+    p4Number: 'Número', p4Amount: 'Valor (MZN)', p4Method: 'Método',
+    p4ScreenBtn: 'Simular push →',
+    p4Comment: '// Response',
+    p4PushSent: '✓ Push enviado',
+    p4Badge: 'Passo 4 de 5',
+    p4Title: 'Testa no ambiente sandbox',
+    p4Desc: 'Simula pagamentos reais sem movimentar dinheiro. Testa todos os métodos, cenários de erro e webhooks antes de ir a produção.',
+    p4List: '<li>Push payments simulados em tempo real</li><li>Todos os métodos disponíveis no sandbox</li><li>Logs detalhados para debugging</li>',
+
+    p5LiveSub: 'Produção activa',
+    p5TxnNow: 'agora mesmo', p5Txn2min: 'há 2 min', p5Txn5min: 'há 5 min',
+    p5Badge: '🎉 Pronto!',
+    p5Title: 'Em produção. A receber.',
+    p5Desc: 'Troca a chave sandbox pela chave live — só isso. Os pagamentos chegam em tempo real à tua conta iMali.',
+    p5List: '<li>Troca de ambiente com uma linha de código</li><li>Dashboard em tempo real</li><li>Saques automáticos configuráveis</li>',
+
+    pricingH2: '<span style="color:#6DC135;">Tarifário</span> simples e transparente',
+    pricingSub: 'Sem mensalidades, sem custos adicionais.',
+    pricingCardTitle: 'Taxa por Transacção',
+    pricingCheckList: '<li>Sem taxa de adesão</li><li>Sem volume mínimo</li><li>Todos os métodos de pagamento incluídos</li><li>Relatórios em tempo real incluídos</li><li>Suporte dedicado</li>',
+    pricingCalcTitle: 'Calculadora de Taxas',
+    pricingCalcSub: 'Veja exactamente quanto vai receber',
+    pricingAmountLabel: 'Valor da Transacção (MZN)',
+    pricingMethodLabel: 'Método de Pagamento',
+    pricingSettleLabel: 'Liquidação',
+    pricingNetLabel: 'Valor líquido a receber',
+
+    certifiedH2: '<span class="cg">Uma solução licenciada,</span><br>Um negócio seguro.',
+    altShield: 'Solução licenciada',
+    altVerified: 'Verificado',
+    cert1: '1ª Fintech Aprovada no SandBox Regulatório do Banco de Moçambique',
+    cert2: '1ª Fintech licenciada pelo Banco de Moçambique',
+    cert3: '1ª Fintech com ligação direta à SIMOrede',
+    cert4: '1ª Fintech licenciada pelo INTIC como Operadora de Serviços de Pagamentos Digitais',
+    certifiedDesc: 'O iMali Way é uma solução da PAYTEK, empresa aprovada pelo SandBox Regulatório, licenciada pelo Banco de Moçambique e pelo INTIC, com ligação direta à SIMOrede. Garanta uma solução segura para o seu negócio com o iMali Way.',
+
+    faqH2: 'Dúvidas Frequentes',
+    faqSub: 'Tudo o que precisas saber para começar a transaccionar hoje.',
+    faqQ1: 'Os pagamentos e dados dos meus clientes estão seguros?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA1: 'Sim. O iMali Way utiliza encriptação TLS em todas as transmissões, tokenização de dados sensíveis e cumpre os padrões de segurança PCI DSS. Sendo uma solução regulada pelo Banco de Moçambique e com ligação directa à SIMOrede, todas as transacções são auditadas e protegidas.',
+    faqQ2: 'Preciso de ter um site ou app para usar o iMali Way? <span class="faq-icon" aria-hidden="true">+</span>',
+    faqA2: 'Não. Embora a API e os SDKs permitam integração em sites e aplicações, também pode cobrar através de Link de Pagamento ou QR Code — sem precisar de qualquer desenvolvimento técnico. Ideal para pequenos negócios, vendas nas redes sociais ou cobranças presenciais.',
+    faqQ3: 'Quais são os custos e taxas envolvidos?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA3: 'O iMali Way cobra uma taxa por transacção, sem custos de adesão ou mensalidades fixas. As taxas variam conforme o método de pagamento (M-Pesa, e-Mola, cartão, etc.) e o volume mensal. Consulte o tarifário ou fale com a equipa comercial para uma proposta personalizada.',
+    faqQ4: 'Quanto tempo demora a integração técnica?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA4: 'Com os SDKs disponíveis (Node.js, Python, PHP e Go) e a documentação completa, a integração básica pode ser feita em menos de um dia. O sandbox gratuito permite testar todos os fluxos antes de ir para produção, sem riscos.',
+    faqQ5: 'Posso aceitar pagamentos de clientes que não têm conta bancária?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA5: 'Sim. O iMali Way suporta M-Pesa, e-Mola e mKesh — carteiras móveis que não exigem conta bancária. Além disso, oferece pagamento via QR Code, Link de Pagamento e Entidade/Referência, cobrindo praticamente todos os perfis de cliente em Moçambique.',
+    faqQ6: 'Posso receber pagamentos internacionais? <span class="faq-icon" aria-hidden="true">+</span>',
+    faqA6: 'Sim. Além dos métodos locais, o iMali Way suporta Visa, Mastercard, PayPal, Google Pay e Apple Pay, permitindo que clientes de qualquer parte do mundo paguem pelos seus produtos ou serviços. As transacções internacionais são convertidas automaticamente para MZN.',
+
+    footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+    footerLegal1: 'Termos e Condições',
+    footerLegal2: 'Política de Privacidade',
+    footerLegal3: 'Política de Segurança de Informação',
+    footerContactH: 'CONTACTE-NOS',
+    footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo',
+    footerPhone: 'Telefone: (+258) 84 600 2000',
+    footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+    footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique'
+  },
+  en: {
+    pageTitle: 'iMali Way | Payment Gateway',
+    metaDesc: 'Accept M-Pesa, e-Mola, mKesh, QR Code and Payment Links through a single API. Regulated by the Bank of Mozambique.',
+
+    heroSubtitle: 'A payment gateway built for <span class="hs-fade">every type</span> of business. Accept and optimise <span class="hs-fade">payments</span> nationwide, online and in person.',
+
+    methodsH2: '<span class="mg">Every payment method</span><br>in the palm of your hand.',
+    methodsH3: '<span class="mg">Choose</span> how your customer pays.',
+    altQr: 'Via QR Code',
+    altEntRef: 'Via Entity and Reference',
+    altLink: 'Via Link',
+
+    solutionsH2: '<span class="sg">Flexible solutions</span> for every business<br>model.',
+    altCard1: 'Designed to work standalone or together',
+    altCard2: 'Grow your business with a full set of payment tools',
+
+    devH2: 'Integrate in<br><span class="hero-accent">minutes</span>',
+    devPillar1Title: 'MODERN SDKS',
+    devPillar1Desc: 'Ready-to-use libraries for Node.js, Python, PHP and Go.',
+    devPillar2Title: 'ROBUST WEBHOOKS',
+    devPillar2Desc: 'Real-time notifications with automatic retry on failure.',
+    devPillar3Title: 'FREE SANDBOX',
+    devPillar3Desc: 'A full test environment that mirrors production.',
+    devCtaDocs: 'Explore documentation',
+    sandbox: 'Sandbox',
+    termComment: '# Response: 200 OK',
+
+    stepperH2: '<span style="color:#6DC135;">How to integrate</span> iMali Way',
+    stepperSub: 'Create an account in under 3 minutes',
+    step1: 'Step 1', step2: 'Step 2', step3: 'Step 3', step4: 'Step 4', step5: 'Step 5',
+    prevBtn: '← Previous',
+    nextBtn: 'Next →',
+    copyBtn: 'Copy',
+    showBtn: 'Show',
+    access: 'Request access →',
+
+    p1ScreenTitle: 'Create account',
+    p1Ph1: 'Full name',
+    p1Ph3: 'Phone',
+    p1Ph4: 'Company name',
+    p1ScreenBtn: 'Create account →',
+    p1ScreenNote: 'Free · No credit card',
+    p1Badge: 'Step 1 of 5',
+    p1Title: 'Create your iMali Business account',
+    p1Desc: 'Sign up in under 2 minutes. No credit card, no red tape. Immediate access to the sandbox.',
+    p1List: '<li>Email and phone number</li><li>Automatic confirmation</li><li>Full dashboard available</li>',
+
+    p2ScreenTitle: 'KYC verification',
+    p2Kyc1Title: 'Personal details', p2Kyc1Sub: 'Completed',
+    p2Kyc2Title: 'ID document', p2Kyc2Sub: 'In progress...',
+    p2Kyc3Title: 'Verification selfie', p2Kyc3Sub: 'Pending',
+    p2ScreenBtn: 'Submit documents →',
+    p2Badge: 'Step 2 of 5',
+    p2Title: 'Identity verification',
+    p2Desc: 'A simplified, fully digital KYC process. Submit your ID or passport and a selfie. Approval in under 24h.',
+    p2List: '<li>100% digital document submission</li><li>Approval in under 24h</li><li>Two tiers: basic and advanced</li>',
+
+    p3ScreenTitle: 'Your credentials',
+    p3Badge: 'Step 3 of 5',
+    p3Title: 'Get your API keys',
+    p3Desc: 'Find your keys in the dashboard. Separate keys for sandbox and production. Switch with a single line of code.',
+    p3List: '<li>Separate keys: sandbox and production</li><li>One-click key rotation</li><li>Configurable webhook URL</li>',
+
+    p4ScreenTitle: 'Test a payment',
+    p4Number: 'Number', p4Amount: 'Amount (MZN)', p4Method: 'Method',
+    p4ScreenBtn: 'Simulate push →',
+    p4Comment: '// Response',
+    p4PushSent: '✓ Push sent',
+    p4Badge: 'Step 4 of 5',
+    p4Title: 'Test in the sandbox environment',
+    p4Desc: 'Simulate real payments without moving money. Test every method, error scenario and webhook before going live.',
+    p4List: '<li>Real-time simulated push payments</li><li>Every method available in sandbox</li><li>Detailed logs for debugging</li>',
+
+    p5LiveSub: 'Production active',
+    p5TxnNow: 'just now', p5Txn2min: '2 min ago', p5Txn5min: '5 min ago',
+    p5Badge: '🎉 All set!',
+    p5Title: 'Live in production. Getting paid.',
+    p5Desc: 'Swap the sandbox key for the live key — that\'s it. Payments land in your iMali account in real time.',
+    p5List: '<li>Switch environments with one line of code</li><li>Real-time dashboard</li><li>Configurable automatic payouts</li>',
+
+    pricingH2: '<span style="color:#6DC135;">Pricing</span> simple and transparent',
+    pricingSub: 'No monthly fees, no extra costs.',
+    pricingCardTitle: 'Fee per Transaction',
+    pricingCheckList: '<li>No onboarding fee</li><li>No minimum volume</li><li>Every payment method included</li><li>Real-time reporting included</li><li>Dedicated support</li>',
+    pricingCalcTitle: 'Fee Calculator',
+    pricingCalcSub: 'See exactly how much you\'ll receive',
+    pricingAmountLabel: 'Transaction Amount (MZN)',
+    pricingMethodLabel: 'Payment Method',
+    pricingSettleLabel: 'Settlement',
+    pricingNetLabel: 'Net amount received',
+
+    certifiedH2: '<span class="cg">A licensed solution,</span><br>A secure business.',
+    altShield: 'Licensed solution',
+    altVerified: 'Verified',
+    cert1: '1st Fintech approved in the Bank of Mozambique\'s Regulatory Sandbox',
+    cert2: '1st Fintech licensed by the Bank of Mozambique',
+    cert3: '1st Fintech with a direct connection to SIMOrede',
+    cert4: '1st Fintech licensed by INTIC as a Digital Payment Services Operator',
+    certifiedDesc: 'iMali Way is a PAYTEK solution, a company approved in the Regulatory Sandbox, licensed by the Bank of Mozambique and by INTIC, with a direct connection to SIMOrede. Get a secure solution for your business with iMali Way.',
+
+    faqH2: 'Frequently Asked Questions',
+    faqSub: 'Everything you need to know to start transacting today.',
+    faqQ1: 'Are my customers\' payments and data secure?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA1: 'Yes. iMali Way uses TLS encryption on all transmissions, tokenises sensitive data and complies with PCI DSS security standards. As a solution regulated by the Bank of Mozambique with a direct connection to SIMOrede, every transaction is audited and protected.',
+    faqQ2: 'Do I need a website or app to use iMali Way? <span class="faq-icon" aria-hidden="true">+</span>',
+    faqA2: 'No. While the API and SDKs allow integration into websites and apps, you can also charge through a Payment Link or QR Code — with no technical development required. Ideal for small businesses, social-media sales or in-person charges.',
+    faqQ3: 'What costs and fees are involved?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA3: 'iMali Way charges a fee per transaction, with no onboarding cost or fixed monthly fees. Fees vary by payment method (M-Pesa, e-Mola, card, etc.) and monthly volume. Check the pricing page or talk to our sales team for a custom proposal.',
+    faqQ4: 'How long does the technical integration take?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA4: 'With the available SDKs (Node.js, Python, PHP and Go) and complete documentation, a basic integration can be done in under a day. The free sandbox lets you test every flow before going to production, risk-free.',
+    faqQ5: 'Can I accept payments from customers without a bank account?<span class="faq-icon" aria-hidden="true">+</span>',
+    faqA5: 'Yes. iMali Way supports M-Pesa, e-Mola and mKesh — mobile wallets that don\'t require a bank account. It also offers payment via QR Code, Payment Link and Entity/Reference, covering practically every customer profile in Mozambique.',
+    faqQ6: 'Can I receive international payments? <span class="faq-icon" aria-hidden="true">+</span>',
+    faqA6: 'Yes. Besides local methods, iMali Way supports Visa, Mastercard, PayPal, Google Pay and Apple Pay, letting customers anywhere in the world pay for your products or services. International transactions are automatically converted to MZN.',
+
+    footerDesc: 'Paytek\'s payment gateway.<br>Regulated by the Bank of Mozambique.',
+    footerLegal1: 'Terms and Conditions',
+    footerLegal2: 'Privacy Policy',
+    footerLegal3: 'Information Security Policy',
+    footerContactH: 'CONTACT US',
+    footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor,<br>Door 8, Maputo',
+    footerPhone: 'Phone: (+258) 84 600 2000',
+    footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+    footerReg: 'Financial service regulated by the Bank of Mozambique'
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/js/hero4.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dev-section.js"></script>
+<script src="assets/js/i18n.js"></script>
+</body>
+</html>

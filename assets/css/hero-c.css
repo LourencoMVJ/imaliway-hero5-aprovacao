@@ -1,0 +1,66 @@
+/* Propostas C e D: telemóveis reais (iPhone Air na mão, Pixel 10 Pro Fold em perspectiva)
+   e moedas redesenhadas com os logos dos métodos. Carrega depois de hero.css e hero-b.css. */
+
+/* ---------- moedas com logo ---------- */
+.coin-set .orb.is-coin { width: min(21%, 138px); }
+.coin-set .tile-w { --r: 0deg; }          /* moedas direitas: a etiqueta lê-se sem inclinação */
+.coin-set .pod.back { display: none; }
+.coin2 {
+  --c1: #ff5a5a; --c2: #b00000; --edge: #6a0000;
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 4cqw;
+  width: 100%; aspect-ratio: 1; box-sizing: border-box; padding-bottom: 9%; border-radius: 50%; container-type: inline-size; color: #fff;
+  background: conic-gradient(from 215deg, rgba(255,255,255,.85), var(--c1) 18%, var(--c2) 52%, var(--c1) 82%, rgba(255,255,255,.85));
+  box-shadow:
+    0 4px 0 var(--edge), 0 8px 0 color-mix(in srgb, var(--edge) 78%, #000),
+    0 24px 30px rgba(0,0,0,.42), 0 0 38px color-mix(in srgb, var(--c1) 30%, transparent);
+  animation: float 7s ease-in-out infinite;
+}
+.coin2::before {            /* face em relevo */
+  content: ""; position: absolute; inset: 7.5%; border-radius: 50%;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,0) 44%),
+    radial-gradient(circle at 32% 26%, var(--c1), var(--c2) 82%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34), inset 0 -9px 16px rgba(0,0,0,.26), inset 0 7px 12px rgba(255,255,255,.2);
+}
+.coin2::after {             /* aro gravado */
+  content: ""; position: absolute; inset: 14.5%; border-radius: 50%;
+  border: 1.5px dashed rgba(255,255,255,.42);
+}
+.coin2 img { position: relative; z-index: 1; width: 38cqw; height: 38cqw; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.coin2 b { position: relative; z-index: 1; font-size: 11.5cqw; font-weight: 800; letter-spacing: .01em; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.c-mpesa  { --c1: #ff5a52; --c2: #a80d0d; --edge: #650606; }
+.c-emola  { --c1: #ffa24f; --c2: #e0500a; --edge: #7e2d02; }
+.c-mkesh  { --c1: #22c9a0; --c2: #07574a; --edge: #033a30; }
+.c-visa   { --c1: #5b88ff; --c2: #0b2a9a; --edge: #061b66; }
+.c-paypal { --c1: #43b0f4; --c2: #0b3c94; --edge: #062a69; }
+@media (prefers-reduced-motion: reduce) { .coin2 { animation: none; } }
+
+/* ---------- ecrã da app (partilhado) ---------- */
+.screen-ui { position: absolute; container-type: inline-size; overflow: hidden; }
+.screen-ui .scr { border-radius: 0; padding-top: 15%; }
+
+/* ---------- C: iPhone Air na mão ---------- */
+.dev { position: absolute; z-index: 2; left: 0; right: 0; margin: 0 auto; }
+.dev-in { position: absolute; inset: 0; animation: dev-float 8s ease-in-out infinite; }
+.dev-in > img { position: absolute; display: block; height: auto; pointer-events: none; }
+@keyframes dev-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .dev-in { animation: none; } }
+
+.dev-air { top: -4%; height: 112%; aspect-ratio: 2144 / 3890; }
+.dev-air .air-frame { left: 0; top: 0; width: 63.9%; filter: drop-shadow(0 30px 38px rgba(0,0,0,.45)); }
+.dev-air .screen-ui { left: 2.52%; top: 1.13%; width: 58.8%; height: 70.5%;
+  -webkit-mask: url("../designer/devices/air-mask.webp") center / 100% 100% no-repeat; mask: url("../designer/devices/air-mask.webp") center / 100% 100% no-repeat; }
+.dev-air .air-hand  { left: 28.27%; top: 66.2%; width: 71.7%;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.dev-air .air-thumb { left: 32.2%; top: 63.1%; width: 24.7%; }
+
+/* ---------- D: Pixel 10 Pro Fold em perspectiva ---------- */
+.dev-pixel { top: 0; height: 100%; aspect-ratio: 1371 / 3435; }
+.dev-pixel .px-frame { left: 0; top: 0; width: 100%; filter: drop-shadow(-26px 34px 40px rgba(0,0,0,.45)); }
+.dev-pixel .px-screen { position: absolute; left: 3.72%; top: 3.76%; width: 81.4%; height: 95.3%; overflow: hidden;
+  -webkit-mask: url("../designer/devices/pixel-mask.webp") center / 100% 100% no-repeat; mask: url("../designer/devices/pixel-mask.webp") center / 100% 100% no-repeat; }
+.px-stage { position: absolute; left: 0; top: 0; width: 1116px; height: 3275px; transform-origin: 0 0; }
+.px-ui { position: absolute; left: 0; top: 0; width: 390px; height: 1024px; transform-origin: 0 0; container-type: inline-size; overflow: hidden; }
+.px-ui .scr { border-radius: 0; padding-top: 17%; }
+
+@media (max-width: 900px) { .dev-air, .dev-pixel { height: 100%; } }

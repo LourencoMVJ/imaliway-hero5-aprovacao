@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pageTitle">Paytek · Pedido de Acesso</title>
+<link rel="icon" type="image/png" href="../../assets/favicon/favicon-imali(white).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #070c06; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #6DC135; text-decoration: none; }
+  a:hover { color: #8ed85a; }
+
+  .app {
+    position: relative; width: 100%; max-width: 480px; margin: 0 auto;
+    min-height: 100vh; background: #0a1108; overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,.4);
+  }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 6;
+    background: rgba(10,17,8,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.06); border: none; color: rgba(255,255,255,.7);
+    font: 600 14px/1 'Inter', sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .app-title { flex: 1; font: 700 14px/1 'Inter', sans-serif; color: #fff; }
+  .lang-toggle { width: auto; padding: 0 9px; font: 700 10.5px/1 'Inter', sans-serif; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+
+  .hero { position: relative; padding: 28px 20px 32px; background: linear-gradient(135deg,#0d0d0d 0%,#10190b 50%,#163b0d 100%); overflow: hidden; }
+  .hero-blob { position: absolute; top: -20%; right: -20%; width: 200px; height: 200px; border-radius: 50%; background: #6DC135; filter: blur(70px); opacity: .25; }
+  .breadcrumb { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; font: 500 11px/1 'Inter', sans-serif; color: rgba(255,255,255,.55); margin-bottom: 10px; }
+  .breadcrumb .cur { color: rgba(255,255,255,.9); font-weight: 600; }
+  .hero h1 { position: relative; z-index: 1; font: 700 22px/1.28 'Inter', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { position: relative; z-index: 1; font: 400 13.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0; }
+
+  .form-section { background: linear-gradient(150deg,#0a1108 0%,#10151b 40%,#0d1712 100%); padding: 28px 20px 40px; }
+  .h2 { font: 700 17px/1.25 'Inter', sans-serif; color: #fff; margin: 0 0 4px; }
+  .sub { font: 400 12.5px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 22px; }
+
+  .form { display: flex; flex-direction: column; gap: 14px; }
+  .section-label { font: 800 10.5px/1 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #6DC135; padding-bottom: 8px; border-bottom: 1px solid rgba(109,193,53,.18); margin-top: 4px; }
+  .section-label.gap { margin-top: 10px; }
+  .field-label { display: block; font: 700 10px/1 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+  .field { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 11px 13px; font: 400 13px/1 'Inter', sans-serif; color: #fff; box-sizing: border-box; }
+  select.field { line-height: 1.2; }
+  textarea.field { min-height: 96px; resize: vertical; line-height: 1.6; font-family: 'Inter', sans-serif; }
+  .field::placeholder { color: rgba(255,255,255,.35); }
+  .field.error { border-color: #ef4444; }
+  .field:focus { outline: none; border-color: #52A828; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .ramo-group { display: grid; grid-template-columns: 1fr; gap: 9px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 14px; }
+  .ramo-group.error { border-color: #ef4444; }
+  .ramo-opt { display: flex; align-items: flex-start; gap: 8px; font: 400 12.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.8); cursor: pointer; }
+  .ramo-opt input { width: 16px; height: 16px; margin-top: 1px; flex-shrink: 0; accent-color: #52A828; }
+
+  .consent { display: flex; align-items: flex-start; gap: 9px; padding-top: 6px; }
+  .consent input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #52A828; }
+  .consent span { font: 400 12.5px/1.55 'Inter', sans-serif; color: rgba(255,255,255,.65); }
+  .consent.error span { color: #ef4444; }
+
+  .btn-submit { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: #52A828; color: #fff; border: none; border-radius: 8px; font: 700 14px/1 'Inter', sans-serif; cursor: pointer; margin-top: 6px; }
+  .doc-hint { margin: 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.55); }
+  input[type=file].field { padding: 9px 11px; cursor: pointer; }
+  input[type=file].field::file-selector-button { margin-right: 10px; padding: 6px 12px; border: 0; border-radius: 6px; background: #52A828; color: #fff; font: 600 12px 'Inter', sans-serif; cursor: pointer; }
+  .docs-sheet { width: 100%; max-width: 100%; margin: auto 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 16px 16px 0 0; background: #131a14; color: #fff; box-sizing: border-box; max-height: 92vh; overflow-y: auto; }
+  .docs-sheet::backdrop { background: rgba(0,0,0,.65); }
+  .docs-sheet > div + div, .docs-sheet > p + div { margin-top: 12px; }
+  .docs-sheet__title { font: 800 15px/1.3 'Inter', sans-serif; margin-bottom: 6px; }
+  .docs-sheet__actions { display: flex; gap: 10px; margin-top: 16px; }
+  .docs-sheet__actions .btn-submit { flex: 1; }
+  .btn-ghost { padding: 0 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: transparent; color: rgba(255,255,255,.85); font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+  .btn-ghost:disabled { opacity: .5; }
+  .form-status { margin: 0; padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4; border: 1px solid transparent; }
+  .form-status[hidden] { display: none; }
+  .form-status.ok { background: rgba(0,200,150,.12); border-color: #00c896; color: #00c896; }
+  .form-status.err { background: rgba(239,68,68,.1); border-color: #ef4444; color: #f87171; }
+  .btn-submit:disabled { opacity: .7; cursor: default; }
+  .btn-submit.sent { background: #00c896; color: #000; opacity: .85; cursor: default; }
+
+  .hidden { display: none !important; }
+
+  .app-footer { background: #080808; padding: 32px 20px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .app-footer .brand { font: 700 15px/1 'Inter', sans-serif; color: #fff; margin-bottom: 12px; }
+  .app-footer .brand b { color: #6DC135; font-weight: 800; }
+  .app-footer .tag { font: 400 12px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 16px; }
+  .app-footer .links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .app-footer .links a { font: 400 12.5px/1.5 'Inter', sans-serif; }
+  .app-footer .addr { font: 400 12.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0 0 4px; }
+  .app-footer .copy { font: 700 10.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.55); margin: 0 0 3px; }
+  .app-footer .reg { font: 400 10px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.4); margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="app-header">
+    <a class="icon-btn" href="../index.html" aria-label="Voltar">&#8249;</a>
+    <div class="app-title" data-i18n="appTitle">Pedido de Acesso</div>
+    <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Mudar idioma / Change language"><span id="langCur">PT</span></button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-blob"></div>
+    <div class="breadcrumb"><span data-i18n="bcHome">Início</span><span>&#8250;</span><span class="cur" data-i18n="appTitle">Pedido de Acesso</span></div>
+    <h1 data-i18n="heroH1">Comece a aceitar pagamentos hoje</h1>
+    <p data-i18n="heroP">Preencha o formulário e a nossa equipa entra em contacto em até 24 horas para activar o seu acesso à iMali Way.</p>
+  </header>
+
+  <section class="form-section">
+    <h2 class="h2" data-i18n="formH2">Formulário para solicitar acesso</h2>
+    <p class="sub" data-i18n="formSub">Todos os campos marcados com "*" são obrigatórios.</p>
+
+    <form class="form" id="accessForm" novalidate>
+
+      <div class="section-label" data-i18n="sec1">Dados da empresa</div>
+
+      <div><label class="field-label" for="empresa" data-i18n="fldCompany">Nome da empresa *</label><input class="field" id="empresa" name="empresa" placeholder="Nome do negócio" data-i18n-attr="placeholder:fldCompanyPh"></div>
+      <div><label class="field-label" for="nuit" data-i18n="fldNuit">NUIT</label><input class="field" id="nuit" name="nuit" placeholder="Nº de contribuinte" data-i18n-attr="placeholder:fldNuitPh"></div>
+      <div>
+        <label class="field-label" for="pais" data-i18n="fldCountry">País *</label>
+        <select class="field" id="pais" name="pais">
+          <option value="" disabled selected data-i18n="fldCountryPh">País</option>
+          <option data-i18n="optMoz">Moçambique</option><option data-i18n="optZa">África do Sul</option><option data-i18n="optAo">Angola</option>
+          <option data-i18n="optNg">Nigéria</option><option data-i18n="optKe">Quénia</option><option data-i18n="optOther">Outro</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-label" for="provincia" data-i18n="fldProvince">Província *</label><input class="field" id="provincia" name="provincia" placeholder="Província" data-i18n-attr="placeholder:fldProvincePh"></div>
+        <div><label class="field-label" for="cidade" data-i18n="fldCity">Cidade *</label><input class="field" id="cidade" name="cidade" placeholder="Cidade" data-i18n-attr="placeholder:fldCityPh"></div>
+      </div>
+      <div><label class="field-label" for="endereco" data-i18n="fldAddress">Endereço físico *</label><input class="field" id="endereco" name="endereco" placeholder="Endereço da empresa" data-i18n-attr="placeholder:fldAddressPh"></div>
+      <div><label class="field-label" for="telefoneEmpresa" data-i18n="fldCompanyPhone">Telefone da empresa *</label><input class="field" id="telefoneEmpresa" name="telefoneEmpresa" type="tel" placeholder="(+258) 8X XXX XXXX"></div>
+      <div><label class="field-label" for="site" data-i18n="fldSite">Website</label><input class="field" id="site" name="site" placeholder="https:// ou @perfil" data-i18n-attr="placeholder:fldSitePh"></div>
+
+      <div class="section-label gap" data-i18n="sec2">Pessoa de contacto</div>
+
+      <div><label class="field-label" for="pessoaContacto" data-i18n="fldContactPerson">Pessoa de contacto *</label><input class="field" id="pessoaContacto" name="pessoaContacto" placeholder="Nome do responsável" data-i18n-attr="placeholder:fldContactPersonPh"></div>
+      <div><label class="field-label" for="telemovelContacto" data-i18n="fldContactPhone">Telemóvel de contacto *</label><input class="field" id="telemovelContacto" name="telemovelContacto" type="tel" placeholder="(+258) 8X XXX XXXX"></div>
+      <div><label class="field-label" for="emailContacto" data-i18n="fldContactEmail">Email de contacto *</label><input class="field" id="emailContacto" name="emailContacto" type="email" placeholder="email@empresa.co.mz"></div>
+
+      <div class="section-label gap" data-i18n="sec3">Produto / serviço e ramo de actividade</div>
+
+      <div><label class="field-label" for="descricao" data-i18n="fldDesc">Breve descrição do produto ou serviço *</label><textarea class="field" id="descricao" name="descricao" placeholder="Descreva o produto ou serviço..." data-i18n-attr="placeholder:fldDescPh"></textarea></div>
+
+      <div>
+        <label class="field-label" style="display:block;margin-bottom:8px;" data-i18n="fldRamo">Ramo de actividade *</label>
+        <div class="ramo-group" id="ramoGroup"></div>
+        <div class="hidden" id="ramoOutrosWrap" style="margin-top:12px;">
+          <label class="field-label" for="ramoOutros" data-i18n="fldRamoOutros">Especifique o ramo de actividade *</label>
+          <input class="field" id="ramoOutros" name="ramoOutros" placeholder="Qual é o ramo de actividade?" data-i18n-attr="placeholder:fldRamoOutrosPh">
+        </div>
+      </div>
+
+      <label class="consent" id="consentWrap">
+        <input type="checkbox" id="consent" name="consent">
+        <span data-i18n-html="consentLabel">Aceito os <a href="../../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Termos e Condições</a> e a <a href="../../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da Paytek. *</span>
+      </label>
+
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Não preencher <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="h-captcha" data-sitekey="__HCAPTCHA_SITE_KEY__" style="margin:12px 0"></div>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
+      <button type="submit" class="btn-submit" id="submitBtn" data-i18n="submitBtn">Solicitar Acesso</button>
+      <dialog class="docs-sheet" id="docsSheet" aria-labelledby="docsTitle">
+        <div class="docs-sheet__title" id="docsTitle" data-i18n="sec4">Documentos necessários</div>
+        <p class="doc-hint" data-i18n="docHint">Todos os documentos são obrigatórios. Formatos aceites: PDF, JPG ou PNG, até 3 MB cada.</p>
+        <div><label class="field-label" for="docConstituicao" data-i18n="docConstituicao">Publicação da constituição da empresa *</label><input class="field" type="file" id="docConstituicao" name="docConstituicao" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></div>
+        <div><label class="field-label" for="docCertidao" data-i18n="docCertidao">Certidão comercial *</label><input class="field" type="file" id="docCertidao" name="docCertidao" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></div>
+        <div><label class="field-label" for="docNuit" data-i18n="docNuit">NUIT da empresa *</label><input class="field" type="file" id="docNuit" name="docNuit" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></div>
+        <div><label class="field-label" for="docIdentificacao" data-i18n="docIdentificacao">Documento de identificação do responsável da empresa *</label><input class="field" type="file" id="docIdentificacao" name="docIdentificacao" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></div>
+        <p class="form-status" id="docsStatus" role="alert" hidden></p>
+        <div class="docs-sheet__actions">
+          <button type="button" class="btn-ghost" id="docsCancel" data-i18n="docsCancel">Cancelar</button>
+          <button type="button" class="btn-submit" id="docsConfirm" data-i18n="docsConfirm">Enviar pedido</button>
+        </div>
+      </dialog>
+    </form>
+  </section>
+
+  <footer class="app-footer">
+    <div class="brand">iMali <b>Way</b></div>
+    <p class="tag" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+    <div class="links">
+      <a href="../../Termos%20e%20condico/termos.html" data-i18n="footerLegal1">Termos e Condições</a>
+      <a href="../../Termos%20e%20condico/privacidade.html" data-i18n="footerLegal2">Política de Privacidade</a>
+      <a href="../../Termos%20e%20condico/privacidade.html#seguranca" data-i18n="footerLegal3">Política de Segurança de Informação</a>
+    </div>
+    <p class="addr" data-i18n="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo</p>
+    <p class="addr" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</p>
+    <p class="addr" style="margin-bottom:20px;">Email: info@paytekafrica.com</p>
+    <p class="copy" data-i18n="footerCopy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+    <p class="reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+  </footer>
+</div>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script>
+(function () {
+  'use strict';
+
+  // ── i18n (PT default / EN) ──
+  var LANG_KEY = 'imaliway-lang';
+  var T = {
+    pt: {
+      pageTitle: 'Paytek · Pedido de Acesso', appTitle: 'Pedido de Acesso', bcHome: 'Início',
+      heroH1: 'Comece a aceitar pagamentos hoje',
+      heroP: 'Preencha o formulário e a nossa equipa entra em contacto em até 24 horas para activar o seu acesso à iMali Way.',
+      formH2: 'Formulário para solicitar acesso', formSub: 'Todos os campos marcados com "*" são obrigatórios.',
+      sec1: 'Dados da empresa',
+      fldCompany: 'Nome da empresa *', fldCompanyPh: 'Nome do negócio',
+      fldNuit: 'NUIT', fldNuitPh: 'Nº de contribuinte',
+      fldCountry: 'País *', fldCountryPh: 'País',
+      optMoz: 'Moçambique', optZa: 'África do Sul', optAo: 'Angola', optNg: 'Nigéria', optKe: 'Quénia', optOther: 'Outro',
+      fldProvince: 'Província *', fldProvincePh: 'Província', fldCity: 'Cidade *', fldCityPh: 'Cidade',
+      fldAddress: 'Endereço físico *', fldAddressPh: 'Endereço da empresa',
+      fldCompanyPhone: 'Telefone da empresa *', fldSite: 'Website', fldSitePh: 'https:// ou @perfil',
+      sec2: 'Pessoa de contacto',
+      fldContactPerson: 'Pessoa de contacto *', fldContactPersonPh: 'Nome do responsável',
+      fldContactPhone: 'Telemóvel de contacto *', fldContactEmail: 'Email de contacto *',
+      sec3: 'Produto / serviço e ramo de actividade',
+      fldDesc: 'Breve descrição do produto ou serviço *', fldDescPh: 'Descreva o produto ou serviço...',
+      fldRamo: 'Ramo de actividade *',
+      fldRamoOutros: 'Especifique o ramo de actividade *', fldRamoOutrosPh: 'Qual é o ramo de actividade?',
+      consentLabel: 'Aceito os <a href="../../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Termos e Condições</a> e a <a href="../../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da Paytek. *',
+      submitBtn: 'Solicitar Acesso', submitSent: 'Pedido enviado ✓', submitSending: 'A enviar…',
+      okMsg: 'Recebemos o seu pedido. A nossa equipa entra em contacto em até 24 horas.',
+      errValidation: 'Verifique os campos assinalados e tente novamente.',
+      errRate: 'Demasiados pedidos. Tente novamente dentro de uma hora.',
+      errCaptcha: 'Confirme que não é um robô e tente novamente.',
+      errSend: 'Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone.',
+      errNetwork: 'Sem ligação ao servidor. Verifique a sua internet e tente novamente.',
+      footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+      footerLegal1: 'Termos e Condições', footerLegal2: 'Política de Privacidade', footerLegal3: 'Política de Segurança de Informação',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo',
+      footerPhone: 'Telefone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique',
+      ramo1: 'Loja online', ramo2: 'Alimentação e bebidas', ramo3: 'Transportes',
+      ramo4: 'Sites comércio electrónico vários produtos', ramo5: 'Serviços públicos', ramo6: 'Saúde', ramoGw: 'Gateway de pagamentos', ramo7: 'Outros',
+      sec4: 'Documentos necessários',
+      docHint: 'Todos os documentos são obrigatórios. Formatos aceites: PDF, JPG ou PNG, até 3 MB cada.',
+      docConstituicao: 'Publicação da constituição da empresa *',
+      docCertidao: 'Certidão comercial *',
+      docNuit: 'NUIT da empresa *',
+      docIdentificacao: 'Documento de identificação do responsável da empresa *',
+      docsConfirm: 'Enviar pedido', docsCancel: 'Cancelar',
+      errDocs: 'Anexe os 4 documentos obrigatórios (PDF, JPG ou PNG, até 3 MB cada).',
+      errDocType: 'Formato inválido. Use PDF, JPG ou PNG.',
+      errDocSize: 'O ficheiro excede 3 MB.',
+    },
+    en: {
+      pageTitle: 'Paytek · Request Access', appTitle: 'Request Access', bcHome: 'Home',
+      heroH1: 'Start accepting payments today',
+      heroP: 'Fill in the form and our team will get in touch within 24 hours to activate your iMali Way access.',
+      formH2: 'Request access form', formSub: 'All fields marked with "*" are required.',
+      sec1: 'Company details',
+      fldCompany: 'Company name *', fldCompanyPh: 'Business name',
+      fldNuit: 'Tax ID (NUIT)', fldNuitPh: 'Taxpayer number',
+      fldCountry: 'Country *', fldCountryPh: 'Country',
+      optMoz: 'Mozambique', optZa: 'South Africa', optAo: 'Angola', optNg: 'Nigeria', optKe: 'Kenya', optOther: 'Other',
+      fldProvince: 'Province *', fldProvincePh: 'Province', fldCity: 'City *', fldCityPh: 'City',
+      fldAddress: 'Physical address *', fldAddressPh: 'Company address',
+      fldCompanyPhone: 'Company phone *', fldSite: 'Website', fldSitePh: 'https:// or @handle',
+      sec2: 'Contact person',
+      fldContactPerson: 'Contact person *', fldContactPersonPh: "Manager's name",
+      fldContactPhone: 'Contact mobile number *', fldContactEmail: 'Contact email *',
+      sec3: 'Product / service and business sector',
+      fldDesc: 'Brief description of the product or service *', fldDescPh: 'Describe the product or service...',
+      fldRamo: 'Business sector *',
+      fldRamoOutros: 'Specify the business sector *', fldRamoOutrosPh: 'What is the business sector?',
+      consentLabel: 'I accept Paytek\'s <a href="../../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="../../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Privacy Policy</a>. *',
+      submitBtn: 'Request Access', submitSent: 'Request sent ✓', submitSending: 'Sending…',
+      okMsg: 'We received your request. Our team will contact you within 24 hours.',
+      errValidation: 'Please check the highlighted fields and try again.',
+      errRate: 'Too many requests. Please try again in an hour.',
+      errCaptcha: 'Please confirm you are not a robot and try again.',
+      errSend: 'We could not send your request. Please try again or contact us by phone.',
+      errNetwork: 'Cannot reach the server. Check your connection and try again.',
+      footerDesc: "Paytek's payment gateway.<br>Regulated by the Bank of Mozambique.",
+      footerLegal1: 'Terms and Conditions', footerLegal2: 'Privacy Policy', footerLegal3: 'Information Security Policy',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor, Door 8, Maputo',
+      footerPhone: 'Phone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Financial service regulated by the Bank of Mozambique',
+      ramo1: 'Online store', ramo2: 'Food and beverages', ramo3: 'Transport',
+      ramo4: 'Multi-product e-commerce sites', ramo5: 'Public services', ramo6: 'Health', ramoGw: 'Payment gateway', ramo7: 'Other',
+      sec4: 'Required documents',
+      docHint: 'All documents are mandatory. Accepted formats: PDF, JPG or PNG, up to 3 MB each.',
+      docConstituicao: 'Company incorporation notice (publication) *',
+      docCertidao: 'Commercial registry certificate *',
+      docNuit: 'Company tax ID (NUIT) document *',
+      docIdentificacao: 'ID document of the company representative *',
+      docsConfirm: 'Submit request', docsCancel: 'Cancel',
+      errDocs: 'Attach the 4 required documents (PDF, JPG or PNG, up to 3 MB each).',
+      errDocType: 'Invalid format. Use PDF, JPG or PNG.',
+      errDocSize: 'The file exceeds 3 MB.',
+    }
+  };
+  var currentLang = (function () {
+    try { var v = localStorage.getItem(LANG_KEY); return v === 'en' ? 'en' : 'pt'; } catch (e) { return 'pt'; }
+  })();
+  function t(key) { return T[currentLang][key]; }
+
+  // Ramo values stay in Portuguese (they're submitted to the backend) — only
+  // the visible label is translated, matching the desktop Formulario page.
+  var ramoOptions = [
+    { value: 'Loja online', labelKey: 'ramo1' },
+    { value: 'Alimentação e bebidas', labelKey: 'ramo2' },
+    { value: 'Transportes', labelKey: 'ramo3' },
+    { value: 'Sites comércio electrónico vários produtos', labelKey: 'ramo4' },
+    { value: 'Serviços públicos', labelKey: 'ramo5' },
+    { value: 'Saúde', labelKey: 'ramo6' },
+    { value: 'Gateway de pagamentos', labelKey: 'ramoGw' },
+    { value: 'Outros', labelKey: 'ramo7' },
+  ];
+  var requiredKeys = ['empresa', 'pais', 'provincia', 'cidade', 'endereco', 'telefoneEmpresa', 'pessoaContacto', 'telemovelContacto', 'emailContacto', 'descricao'];
+  var docKeys = ['docConstituicao', 'docCertidao', 'docNuit', 'docIdentificacao'];
+  var MAX_DOC_BYTES = 3 * 1024 * 1024;
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  var form = document.getElementById('accessForm');
+  var btn = document.getElementById('submitBtn');
+  var ramoGroup = document.getElementById('ramoGroup');
+  var ramoOutrosWrap = document.getElementById('ramoOutrosWrap');
+  var ramoOutros = document.getElementById('ramoOutros');
+  var consentWrap = document.getElementById('consentWrap');
+  var resetTimer = null;
+
+  // build radio options
+  function renderRamoOptions() {
+    var checked = selectedRamo();
+    ramoGroup.innerHTML = '';
+    ramoOptions.forEach(function (opt) {
+      var lab = document.createElement('label');
+      lab.className = 'ramo-opt';
+      lab.innerHTML = '<input type="radio" name="ramo" value="' + esc(opt.value) + '"' + (opt.value === checked ? ' checked' : '') + '>' + esc(t(opt.labelKey));
+      ramoGroup.appendChild(lab);
+    });
+  }
+
+  function selectedRamo() {
+    var r = form.querySelector('input[name="ramo"]:checked');
+    return r ? r.value : '';
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.setAttribute('lang', currentLang);
+    document.querySelectorAll('[data-i18n]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n');
+      if (T[currentLang][key] !== undefined) elx.textContent = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n-html');
+      if (T[currentLang][key] !== undefined) elx.innerHTML = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (elx) {
+      elx.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var idx = pair.indexOf(':');
+        if (idx === -1) return;
+        var attr = pair.slice(0, idx).trim();
+        var key = pair.slice(idx + 1).trim();
+        if (T[currentLang][key] !== undefined) elx.setAttribute(attr, T[currentLang][key]);
+      });
+    });
+    var langCur = document.getElementById('langCur');
+    if (langCur) langCur.textContent = currentLang === 'en' ? 'EN' : 'PT';
+    renderRamoOptions();
+    if (!btn.classList.contains('sent')) btn.textContent = t('submitBtn');
+  }
+
+  var langToggle = document.getElementById('langToggle');
+  langToggle && langToggle.addEventListener('click', function () {
+    currentLang = currentLang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    applyStaticI18n();
+  });
+
+  applyStaticI18n();
+
+  // toggle the "Outros" field
+  ramoGroup.addEventListener('change', function () {
+    var isOutros = selectedRamo() === 'Outros';
+    ramoOutrosWrap.classList.toggle('hidden', !isOutros);
+    if (!isOutros) ramoOutros.value = '';
+    ramoGroup.classList.remove('error');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.classList.contains('sent')) return;
+
+    var invalid = false;
+    requiredKeys.forEach(function (name) {
+      var input = form.elements[name];
+      var ok = input && input.value.trim() !== '';
+      input.classList.toggle('error', !ok);
+      if (!ok) invalid = true;
+    });
+
+    var ramo = selectedRamo();
+    var ramoBad = !ramo;
+    ramoGroup.classList.toggle('error', ramoBad);
+    if (ramoBad) invalid = true;
+
+    if (ramo === 'Outros') {
+      var outrosBad = ramoOutros.value.trim() === '';
+      ramoOutros.classList.toggle('error', outrosBad);
+      if (outrosBad) invalid = true;
+    }
+
+    var consent = document.getElementById('consent');
+    var consentBad = !consent.checked;
+    consentWrap.classList.toggle('error', consentBad);
+    if (consentBad) invalid = true;
+
+    if (invalid) return;
+
+    if (!captchaToken()) { showStatus('errCaptcha', true); return; }
+
+    // Dados ok: pede os documentos num modal; o envio sai de lá
+    openSheet();
+  });
+
+  var statusEl = document.getElementById('formStatus');
+  var sending = false;
+
+  function showStatus(key, isErr, el) {
+    el = el || statusEl;
+    el.textContent = t(key);
+    el.className = 'form-status ' + (isErr ? 'err' : 'ok');
+    el.hidden = false;
+  }
+
+  var sheet = document.getElementById('docsSheet');
+  var docsStatus = document.getElementById('docsStatus');
+  var docsConfirm = document.getElementById('docsConfirm');
+  var docsCancel = document.getElementById('docsCancel');
+
+  function openSheet() {
+    docsStatus.hidden = true;
+    if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+  }
+
+  function closeSheet() {
+    if (typeof sheet.close === 'function') sheet.close(); else sheet.removeAttribute('open');
+  }
+
+  // Devolve a chave de erro do primeiro problema nos documentos, ou '' se tudo ok
+  function validateDocs() {
+    var errKey = '';
+    docKeys.forEach(function (name) {
+      var input = form.elements[name];
+      var file = input.files && input.files[0];
+      var bad = '';
+      if (!file) bad = 'errDocs';
+      else if (!/\.(pdf|jpe?g|png)$/i.test(file.name)) bad = 'errDocType';
+      else if (file.size > MAX_DOC_BYTES) bad = 'errDocSize';
+      input.classList.toggle('error', !!bad);
+      if (bad && !errKey) errKey = bad;
+    });
+    return errKey;
+  }
+
+  docsConfirm.addEventListener('click', function () {
+    var errKey = validateDocs();
+    if (errKey) { showStatus(errKey, true, docsStatus); return; }
+    sendRequest();
+  });
+  docsCancel.addEventListener('click', closeSheet);
+
+  function setBusy(busy) {
+    docsConfirm.disabled = busy;
+    docsCancel.disabled = busy;
+    docsConfirm.textContent = t(busy ? 'submitSending' : 'docsConfirm');
+  }
+
+  function captchaToken() {
+    return window.hcaptcha && hcaptcha.getResponse ? hcaptcha.getResponse() : '';
+  }
+
+  // O token do hCaptcha só serve uma vez: depois de cada tentativa pede-se de novo.
+  function resetCaptcha() {
+    if (window.hcaptcha && hcaptcha.reset) hcaptcha.reset();
+  }
+
+  function collectPayload() {
+    var data = new FormData(form);
+    data.set('consent', document.getElementById('consent').checked ? 'true' : 'false');
+    data.set('lang', currentLang);
+    return data;
+  }
+
+  function sendRequest() {
+    if (sending) return;
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = t('submitSending');
+    statusEl.hidden = true;
+    docsStatus.hidden = true;
+    setBusy(true);
+
+    fetch('../../Formulario/enviar.php', {
+      method: 'POST',
+      body: collectPayload()
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; });
+    }).then(function (r) {
+      resetCaptcha();
+      if (r.res.ok && r.body.ok) {
+        closeSheet();
+        setBusy(false);
+        btn.classList.add('sent');
+        btn.textContent = t('submitSent');
+        showStatus('okMsg', false);
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          form.reset();
+          btn.classList.remove('sent');
+          btn.disabled = false;
+          sending = false;
+          btn.textContent = t('submitBtn');
+          ramoOutrosWrap.classList.add('hidden');
+          renderRamoOptions();
+        }, 3500);
+        return;
+      }
+      var keys = Object.keys(r.body.fields || {});
+      keys.forEach(function (n) {
+        var el = form.elements[n];
+        if (el && el.classList) el.classList.add('error');
+      });
+      var onlyDocs = keys.length > 0 && keys.every(function (k) { return docKeys.indexOf(k) !== -1; });
+      var errKey = r.res.status === 422 ? (onlyDocs ? 'errDocs' : 'errValidation')
+        : r.res.status === 413 ? 'errDocSize' : r.res.status === 429 ? 'errRate' : r.res.status === 403 ? 'errCaptcha' : 'errSend';
+      // Erros nos campos do formulário: fecha o modal para os mostrar; os restantes ficam no modal
+      if ((r.res.status === 422 && !onlyDocs) || r.res.status === 403) { closeSheet(); showStatus(errKey, true); }
+      else showStatus(errKey, true, docsStatus);
+      fail();
+    }).catch(function () {
+      resetCaptcha();
+      showStatus('errNetwork', true, docsStatus);
+      fail();
+    });
+  }
+
+  function fail() {
+    setBusy(false);
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = t('submitBtn');
+  }
+
+  form.addEventListener('input', function (e) {
+    if (e.target.classList) e.target.classList.remove('error');
+  });
+})();
+</script>
+</body>
+</html>

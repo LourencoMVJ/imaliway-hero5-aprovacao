@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+  <!-- MWay · fundo integracao_api · arco do canto superior direito. Verde #4BAF36 a 8%, borda a 18%, filete branco. Decorativo. -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4BAF36" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#4BAF36" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#33D146" stop-opacity=".10"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 262 C150 244 262 160 390 100 S586 8 640 -8 L640 360 L0 360 Z" fill="url(#f)"/>
+  <path d="M0 262 C150 244 262 160 390 100 S586 8 640 -8" fill="none" stroke="#4BAF36" stroke-opacity=".18" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <path d="M0 276 C152 258 266 176 392 118 S588 28 640 12" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</svg>

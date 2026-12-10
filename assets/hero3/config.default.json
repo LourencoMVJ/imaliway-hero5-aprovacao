@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "bg": { "src": "assets/hero3/bg.webp", "focusX": 30, "focusY": 50 },
+  "rocks": {
+    "visible": true, "src": "assets/hero3/rocks.webp",
+    "widthCqw": 86, "widthPx": -8, "shiftCqw": 3, "shiftPx": 5, "downCqw": 4, "downPx": -3,
+    "fadeLeft": 16, "maxHeightCqh": 58
+  },
+  "phone": {
+    "src": "assets/hero3/phone.webp", "logoSrc": "assets/designer/Logo MWay.png", "logoWidth": 59,
+    "heightCqh": 50, "maxWidthCqw": 68,
+    "anchor": "rocks", "xPctRocks": 68, "slabK": 0.0983, "freeXPct": 75, "freeBottomCqw": 4.5,
+    "dxPx": -3, "dyPx": -3, "shadow": 1
+  },
+  "card": {
+    "visible": true, "src": "assets/hero3/card.webp",
+    "widthPh": 0.4, "dxPw": 0.55, "dxPx": 3, "dyPh": -0.02, "dyPx": 0,
+    "rotY": -24, "rotZ": -1.5, "perspective": 900, "shadow": 1
+  },
+  "coins": [
+    { "id": "emola", "label": "e-Mola", "visible": true, "src": "assets/designer/coins-svg/emola-hero.webp",
+      "sizePh": 0.27, "mode": "orbit", "z": "auto", "opacity": 1, "rotate": 0, "flip": false, "shadow": 1,
+      "backBlur": 0, "backOpacity": 1, "depthMin": 0.82, "depthMax": 1.1,
+      "orbit": { "rx": 1.18, "ry": 0.10, "h": 0.30, "speed": 15, "phase": 205 },
+      "place": { "ref": "phone", "x": 1.4, "y": 0.3 }, "float": { "amp": 0.02, "period": 6 } },
+    { "id": "mkesh", "label": "mKesh", "visible": true, "src": "assets/designer/coins-svg/mkesh-hero.webp",
+      "sizePh": 0.21, "mode": "orbit", "z": "auto", "opacity": 1, "rotate": 0, "flip": false, "shadow": 1,
+      "backBlur": 0, "backOpacity": 1, "depthMin": 0.82, "depthMax": 1.1,
+      "orbit": { "rx": 1.12, "ry": 0.075, "h": 0.62, "speed": -21, "phase": 30 },
+      "place": { "ref": "phone", "x": 1.3, "y": 0.62 }, "float": { "amp": 0.02, "period": 7 } },
+    { "id": "mpesa", "label": "M-Pesa", "visible": true, "src": "assets/designer/coins-svg/mpesa-hero.webp",
+      "sizePh": 0.30, "mode": "orbit", "z": "auto", "opacity": 1, "rotate": 0, "flip": false, "shadow": 1,
+      "backBlur": 0, "backOpacity": 1, "depthMin": 0.82, "depthMax": 1.1,
+      "orbit": { "rx": 1.28, "ry": 0.12, "h": 0.14, "speed": 12, "phase": 110 },
+      "place": { "ref": "phone", "x": -1.3, "y": 0.14 }, "float": { "amp": 0.02, "period": 8 } }
+  ],
+  "mobile": {
+    "rocks": { "widthCqw": 130, "widthPx": 0, "shiftCqw": 12, "shiftPx": 0, "downCqw": 6, "downPx": 0 },
+    "phone": { "heightCqh": 34, "maxWidthCqw": 60, "dxPx": 0, "dyPx": 0 }
+  }
+}

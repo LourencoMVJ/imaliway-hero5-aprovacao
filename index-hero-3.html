@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iMali Way | Hero 3</title>
+  <meta name="description" content="Aceite M-Pesa, e-Mola, mKesh, QR Code e Link de Pagamento com uma única API. Regulado pelo Banco de Moçambique."/>
+  <link rel="icon" type="image/png" href="assets/favicon/favicon-imali(white).png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/hero.css"/>
+  <link rel="stylesheet" href="assets/css/hero3.css"/>
+  <link rel="preload" as="image" href="assets/hero3/bg.webp" fetchpriority="high"/>
+</head>
+<body>
+<a class="skip" href="#hero">Saltar para o conteúdo</a>
+
+<section class="hero hero3" id="hero" aria-labelledby="hero-title">
+  <!-- três camadas separadas: fundo, rochas e telemóvel (com o logo no ecrã) -->
+  <div class="h3-stage" aria-hidden="true">
+    <img class="h3-bg" src="assets/hero3/bg.webp" alt="" width="1672" height="941" fetchpriority="high">
+    <img class="h3-rocks" src="assets/hero3/rocks.webp" alt="" width="2172" height="724">
+    <div class="h3-card"><img class="h3-card-img" src="assets/hero3/card.webp" alt="" width="720" height="430"></div>
+    <div class="h3-phone">
+      <div class="h3-phone-in">
+        <img class="h3-phone-img" src="assets/hero3/phone.webp" alt="" width="480" height="967">
+        <div class="h3-screen"><img class="h3-logo" src="assets/designer/Logo MWay.png" alt="" width="657" height="225"></div>
+      </div>
+    </div>
+    <!-- moedas: orbitam o telemóvel em alturas e profundidades diferentes (hero3.js) -->
+    <!-- moedas: criadas por hero3.js a partir de assets/hero3/config.json (editor: hero3-editor.html) -->
+    <div class="h3-coins"></div>
+  </div>
+
+  <header class="nav">
+    <a class="nav-logo" href="index-hero-3.html" aria-label="iMali Way">
+      <img class="logo-for-light" src="assets/designer/Logo MWay.png" alt="iMali Way" height="32">
+    </a>
+    <nav class="nav-links" aria-label="Navegação">
+      <a href="#hero" class="is-active">Início</a>
+      <a href="#tarifario">Tarifário</a>
+      <a href="doc2/doc.html">Documentação</a>
+      <a href="contactV2/index.html">Contactos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" type="button" aria-label="Idioma: Português">PT</button>
+      <a class="btn btn-solid btn-sm" href="Formulario/index.html">Solicitar acesso</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu móvel" hidden>
+    <a href="#hero">Início</a>
+    <a href="#tarifario">Tarifário</a>
+    <a href="doc2/doc.html">Documentação</a>
+    <a href="contactV2/index.html">Contactos</a>
+    <a href="auth/index.html">Iniciar sessão</a>
+    <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="line"><span class="line-in">Todos métodos</span></span>
+        <span class="line"><span class="line-in">de pagamento</span></span>
+        <span class="line"><span class="line-in">na palma da mão.</span></span>
+      </h1>
+      <p class="lead">
+        Gateway de pagamentos, concebida para todo o tipo de negócio. Aceite e optimize pagamentos
+        a nível nacional, online e presencial.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="Formulario/index.html">Solicitar acesso</a>
+        <a class="btn btn-outline" href="doc2/doc.html">Explorar documentação</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/js/hero3.js"></script>
+</body>
+</html>

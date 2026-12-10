@@ -1,0 +1,478 @@
+{
+  "tipo": "design-system-configuration",
+  "nome": "MWay / iMali Way — Sistema visual de fundos",
+  "versao": "1.0.0",
+  "idioma": "pt-MZ",
+  "finalidade": "Guia reutilizável para IAs e developers criarem backgrounds consistentes em secções do website, sem integrar o conteúdo da secção no fundo.",
+  "nota_sobre_cores": "Valores HEX propostos a partir das referências visuais partilhadas; não constituem um manual oficial de identidade da marca. Substituir pelos tokens oficiais, caso existam.",
+  "assinatura_visual": {
+    "conceito": "Fintech premium, clara, minimalista, acessível, fluida e tecnológica.",
+    "palavras_chave": [
+      "leve",
+      "limpo",
+      "profundidade subtil",
+      "ondas orgânicas",
+      "verde da marca",
+      "espaço negativo"
+    ],
+    "nao_confundir_com": [
+      "fundo neon cyberpunk",
+      "gradiente arco-íris",
+      "visual de gaming",
+      "fundo escuro de toda a página",
+      "gráficos financeiros decorativos repetidos"
+    ]
+  },
+  "tokens": {
+    "cores": {
+      "base_branco": "#FAFBFA",
+      "base_gelo": "#F4F6F5",
+      "base_cinza_suave": "#EBEEF0",
+      "verde_primario": "#4BAF36",
+      "verde_vivo": "#33D146",
+      "verde_suave": "#CFF5D3",
+      "verde_menta": "#E6F7EA",
+      "verde_profundo": "#18472A",
+      "texto_escuro": "#152019",
+      "pontos_verdes": "#42BB53",
+      "linha_branca": "#FFFFFF"
+    },
+    "opacidades": {
+      "onda_preenchimento": [
+        0.08,
+        0.22
+      ],
+      "linha_curva": [
+        0.25,
+        0.68
+      ],
+      "pontos_halftone": [
+        0.12,
+        0.32
+      ],
+      "halo_ambiental": [
+        0.06,
+        0.18
+      ]
+    },
+    "sombras_e_luz": {
+      "iluminacao": "softbox de estúdio, sem reflexos especulares agressivos",
+      "glow_verde": "radial-gradient() muito difuso com verde suave e transparência progressiva",
+      "blur_glow_css": "clamp(35px, 6vw, 110px)",
+      "evitar": "sombras negras duras e brilho verde forte atrás de texto"
+    },
+    "proporcoes": {
+      "gradiente_base": "70-90% do fundo deve permanecer neutro e claro",
+      "areas_coloridas": "10-30%, distribuídas em ondas e glows subtis",
+      "ruido": "ausente ou quase imperceptível",
+      "contornos": "linhas finas, suaves e sem excesso"
+    }
+  },
+  "camadas": [
+    {
+      "z": 0,
+      "id": "base",
+      "renderizacao": "CSS",
+      "descricao": "Gradiente linear frio quase branco, sem textura dominante."
+    },
+    {
+      "z": 1,
+      "id": "halos",
+      "renderizacao": "CSS radial-gradient",
+      "descricao": "Um ou dois halos esverdeados discretos, afastados dos blocos de texto."
+    },
+    {
+      "z": 2,
+      "id": "ondas",
+      "renderizacao": "SVG",
+      "descricao": "2 ou 3 superfícies translúcidas com curvas Bézier, ritmo orgânico e diagonais suaves."
+    },
+    {
+      "z": 3,
+      "id": "acentos",
+      "renderizacao": "SVG",
+      "descricao": "Uma borda verde fina e um filete branco translúcido acompanhando as ondas."
+    },
+    {
+      "z": 4,
+      "id": "halftone",
+      "renderizacao": "SVG pattern",
+      "descricao": "Pontos discretos que diminuem em tamanho/opacidade em direcção ao centro."
+    },
+    {
+      "z": 5,
+      "id": "conteudo",
+      "renderizacao": "HTML/CSS e assets separados",
+      "descricao": "Textos, botões, rochas, iPhone, moedas e cartão NÃO devem ser rasterizados no ficheiro do fundo."
+    }
+  ],
+  "regras_globais": {
+    "formato_preferido": "CSS + SVG inline ou ficheiro SVG próprio; AVIF/WebP apenas para fotografias ou texturas realistas.",
+    "dimensao_de_design": {
+      "largura": 1440,
+      "altura": 900,
+      "unidade": "viewBox SVG"
+    },
+    "contraste": "Texto escuro sobre zona clara; reservar áreas livres para títulos, descrições e CTAs.",
+    "diferenciacao_de_seccoes": "Manter paleta e formas; variar a localização do glow, direcção e amplitude da onda, e intensidade dos pontos.",
+    "regra_de_repeticao": "Não repetir a mesma composição exacta em secções adjacentes; usar alternância entre secções quase neutras e secções com ondas discretas.",
+    "objectos_proibidos_no_background": [
+      "iPhone",
+      "cartão",
+      "moedas",
+      "rochas",
+      "ícones",
+      "texto",
+      "logótipo",
+      "botões",
+      "terminal de código"
+    ],
+    "excepcao": "As rochas são um asset separado da hero, acima do fundo e atrás do mockup, não fazem parte do background reutilizável.",
+    "proibicoes": [
+      "fundos totalmente escuros sem necessidade",
+      "glows neon intensos",
+      "ruído digital pesado",
+      "linhas sobre o texto",
+      "gradientes saturados em toda a largura",
+      "sombras pesadas",
+      "padrões de pontos em todos os cantos"
+    ]
+  },
+  "variantes": {
+    "hero_principal": {
+      "objectivo": "Destacar o título à esquerda e o mockup 3D à direita, com a mesma linguagem da hero aprovada.",
+      "densidade_visual": "média",
+      "fundo_css": "linear-gradient(120deg, #FAFBFA 0%, #F4F6F5 45%, #EAF7ED 100%)",
+      "halos": [
+        {
+          "centro_pct": [
+            77,
+            52
+          ],
+          "raio_pct": 40,
+          "cor": "#CFF5D3",
+          "opacidade": 0.13
+        }
+      ],
+      "ondas": {
+        "tipo": "ribbons orgânicos sobrepostos",
+        "quantidade": 2,
+        "trajectoria": "entra pelo canto inferior esquerdo, sobe pelo centro e sai pela parte superior direita",
+        "cor": "#33D146",
+        "opacidade": 0.13,
+        "borda": {
+          "cor": "#33D146",
+          "opacidade": 0.65,
+          "espessura_svg": 3
+        },
+        "filete_secundario": {
+          "cor": "#FFFFFF",
+          "opacidade": 0.6,
+          "espessura_svg": 2
+        }
+      },
+      "halftone": [
+        {
+          "canto": "superior_esquerdo",
+          "largura_pct": 14,
+          "altura_pct": 18,
+          "opacidade": 0.18,
+          "tamanho_ponto_px": [
+            1,
+            3
+          ]
+        },
+        {
+          "canto": "inferior_direito",
+          "largura_pct": 18,
+          "altura_pct": 15,
+          "opacidade": 0.24,
+          "tamanho_ponto_px": [
+            1,
+            4
+          ]
+        }
+      ],
+      "zonas_livres": [
+        {
+          "finalidade": "título, subtítulo e CTAs",
+          "x_pct": [
+            3,
+            45
+          ],
+          "y_pct": [
+            22,
+            78
+          ]
+        }
+      ],
+      "assets_independentes": [
+        "rochas panorâmicas na parte inferior",
+        "iPhone frontal",
+        "moedas M-Pesa/e-Mola/mKesh",
+        "cartão empresarial"
+      ],
+      "prompt_para_ia": "Gerar APENAS o fundo de uma hero fintech premium horizontal: branco-gelo com nuances cinza muito claras, duas ondas verdes menta translúcidas em subida diagonal de baixo à esquerda para cima à direita, filetes finos verde e branco, pontos halftone esbatidos nos cantos superior esquerdo e inferior direito, halo esverdeado suave do lado direito; deixar a metade esquerda quase limpa. Nenhum texto ou objecto."
+    },
+    "integracao_api": {
+      "objectivo": "Secção técnica com cartões claros à esquerda e um terminal escuro à direita; fundo subtil para não competir com o código.",
+      "densidade_visual": "baixa",
+      "fundo_css": "linear-gradient(115deg, #FAFBFA 0%, #F5F8F6 62%, #F0F7F1 100%)",
+      "halos": [
+        {
+          "centro_pct": [
+            75,
+            50
+          ],
+          "raio_pct": 32,
+          "cor": "#BDEEC9",
+          "opacidade": 0.14
+        },
+        {
+          "centro_pct": [
+            15,
+            80
+          ],
+          "raio_pct": 22,
+          "cor": "#D7F4DC",
+          "opacidade": 0.08
+        }
+      ],
+      "ondas": {
+        "tipo": "2 arcos decorativos de borda, pouco intrusivos",
+        "posicoes": [
+          "canto superior direito",
+          "canto inferior esquerdo"
+        ],
+        "cor": "#4BAF36",
+        "opacidade": 0.08,
+        "borda_opacidade": 0.18
+      },
+      "halftone": [],
+      "zonas_livres": [
+        {
+          "finalidade": "título e 3 cartões",
+          "x_pct": [
+            4,
+            43
+          ],
+          "y_pct": [
+            15,
+            85
+          ]
+        },
+        {
+          "finalidade": "terminal/código",
+          "x_pct": [
+            47,
+            95
+          ],
+          "y_pct": [
+            12,
+            88
+          ]
+        }
+      ],
+      "prompt_para_ia": "Gerar APENAS um fundo quase branco para secção de integração de API da iMali Way: branco suave, ténue gradiente cinza-menta, glow verde muito difuso na zona direita atrás do futuro terminal, curvas finas discretas nas extremidades superior direita e inferior esquerda; grande quantidade de espaço negativo e nenhuma textura concorrente. Sem terminal, cartões, texto nem logótipos."
+    },
+    "beneficios_e_funcionalidades": {
+      "objectivo": "Suportar grelhas de cartões e ícones com fundo quase neutro.",
+      "densidade_visual": "muito baixa",
+      "fundo_css": "linear-gradient(180deg, #FFFFFF 0%, #F6F9F7 100%)",
+      "halos": [
+        {
+          "centro_pct": [
+            88,
+            15
+          ],
+          "raio_pct": 22,
+          "cor": "#E6F7EA",
+          "opacidade": 0.1
+        }
+      ],
+      "ondas": {
+        "tipo": "uma única curva de contorno encostada à borda inferior",
+        "cor": "#4BAF36",
+        "opacidade": 0.07
+      },
+      "halftone": [],
+      "zonas_livres": [
+        {
+          "finalidade": "grelha de benefícios",
+          "x_pct": [
+            5,
+            95
+          ],
+          "y_pct": [
+            15,
+            85
+          ]
+        }
+      ],
+      "prompt_para_ia": "Fundo branco muito limpo com leve gradação de verde menta e uma curva orgânica quase invisível no rodapé; deve funcionar atrás de cartões e ícones. Sem qualquer objecto ou texto."
+    },
+    "tarifarios": {
+      "objectivo": "Máxima legibilidade para tabelas e cartões de preços.",
+      "densidade_visual": "mínima",
+      "fundo_css": "#FAFBFA",
+      "halos": [],
+      "ondas": {
+        "tipo": "sem ondas no centro; pequeno arco opcional fora das tabelas",
+        "cor": "#4BAF36",
+        "opacidade": 0.05
+      },
+      "halftone": [],
+      "zonas_livres": [
+        {
+          "finalidade": "preços/tabelas",
+          "x_pct": [
+            4,
+            96
+          ],
+          "y_pct": [
+            10,
+            92
+          ]
+        }
+      ],
+      "prompt_para_ia": "Fundo praticamente branco, neutro e muito limpo para secção de preços, com apenas uma nuance verde pálida numa extremidade, sem ornamentos por trás das tabelas."
+    },
+    "faq": {
+      "objectivo": "Leitura confortável de perguntas e respostas expansíveis.",
+      "densidade_visual": "muito baixa",
+      "fundo_css": "linear-gradient(180deg, #F6F9F7 0%, #FFFFFF 100%)",
+      "halos": [
+        {
+          "centro_pct": [
+            10,
+            92
+          ],
+          "raio_pct": 23,
+          "cor": "#E6F7EA",
+          "opacidade": 0.1
+        }
+      ],
+      "ondas": {
+        "tipo": "onda discreta só na parte inferior",
+        "cor": "#4BAF36",
+        "opacidade": 0.07
+      },
+      "halftone": [],
+      "zonas_livres": [
+        {
+          "finalidade": "accordion",
+          "x_pct": [
+            10,
+            90
+          ],
+          "y_pct": [
+            15,
+            90
+          ]
+        }
+      ],
+      "prompt_para_ia": "Fundo off-white levemente esverdeado com gradiente extremamente subtil e pequeno detalhe orgânico apenas no rodapé, preservando legibilidade de FAQs."
+    },
+    "cta_final": {
+      "objectivo": "Encerramento memorável, mantendo linguagem clara e contraste para o botão de conversão.",
+      "densidade_visual": "média-baixa",
+      "fundo_css": "linear-gradient(135deg, #F8FCF9 0%, #E8F7EB 100%)",
+      "halos": [
+        {
+          "centro_pct": [
+            50,
+            50
+          ],
+          "raio_pct": 45,
+          "cor": "#CFF5D3",
+          "opacidade": 0.15
+        }
+      ],
+      "ondas": {
+        "tipo": "uma grande curva translúcida encostada ao rodapé e às margens",
+        "cor": "#4BAF36",
+        "opacidade": 0.13,
+        "borda_opacidade": 0.25
+      },
+      "halftone": [
+        {
+          "canto": "inferior_direito",
+          "largura_pct": 14,
+          "altura_pct": 16,
+          "opacidade": 0.15,
+          "tamanho_ponto_px": [
+            1,
+            3
+          ]
+        }
+      ],
+      "zonas_livres": [
+        {
+          "finalidade": "título e CTA centrados",
+          "x_pct": [
+            20,
+            80
+          ],
+          "y_pct": [
+            22,
+            72
+          ]
+        }
+      ],
+      "prompt_para_ia": "Fundo de chamada para acção claro e premium, com gradiente branco a menta muito ténue, glow difuso e uma onda verde translúcida nas bordas; preservar área central livre, sem texto ou botões."
+    }
+  },
+  "responsividade": {
+    "desktop_1440_mais": "Ondas com trajectórias largas; halftone apenas nos cantos; reservar 40-45% à esquerda na hero.",
+    "tablet_768_a_1439": "Reduzir amplitude e complexidade das ondas 20-30%; manter o glow em área periférica.",
+    "mobile_ate_767": "Usar gradiente base e no máximo uma onda na borda; ocultar halftone se interferir na legibilidade; não colocar formas atrás de texto e botões.",
+    "acessibilidade": "Elementos decorativos com aria-hidden=true; respeitar prefers-reduced-motion se houver animação; validar contraste WCAG do texto real.",
+    "comportamento": "SVG com viewBox e preserveAspectRatio adequado; não usar tamanhos fixos que recortem conteúdos importantes."
+  },
+  "desempenho": {
+    "prioridade": [
+      "CSS gradients",
+      "SVG para curvas e pontos",
+      "AVIF/WebP para assets 3D não vectoriais"
+    ],
+    "evitar": [
+      "PNG 4K de um simples gradiente",
+      "filtros CSS de blur excessivamente grandes",
+      "animações contínuas de efeitos caros",
+      "vários ficheiros grandes duplicados"
+    ],
+    "regra_de_assets": "Carregar imagens 3D separadamente, com srcset/sizes; nunca incorporar objectos 3D no fundo base reutilizável.",
+    "cache": "Usar ficheiros versionados e cache de longa duração para assets estáticos.",
+    "teste": [
+      "Lighthouse/PageSpeed",
+      "LCP",
+      "CLS",
+      "nitidez em 1920 e 3840 px",
+      "mobile com rede lenta"
+    ]
+  },
+  "contrato_para_modelos_de_ia": {
+    "ordem_de_trabalho": [
+      "Identificar a secção pretendida e carregar a variante correspondente.",
+      "Herdar os tokens globais de cor e opacidade.",
+      "Construir o fundo em CSS e SVG, com camadas separadas.",
+      "Manter vazias as zonas reservadas para o conteúdo, sem criar texto no fundo.",
+      "Não inserir automaticamente rochas, iPhone, moedas, cartão, logótipos ou terminal.",
+      "Adaptar ondas, pontos e glows à densidade prevista da secção.",
+      "Preparar regras responsivas e verificar contraste, performance e coerência com secções vizinhas."
+    ],
+    "criterios_de_aceitacao": [
+      "O fundo permanece claro e coerente com os verdes da iMali Way.",
+      "A secção tem identidade própria sem parecer uma nova marca.",
+      "A leitura do conteúdo não é prejudicada pelos elementos decorativos.",
+      "O fundo é leve e funciona de mobile a 4K.",
+      "A imagem de referência não é reproduzida como screenshot integral."
+    ],
+    "saida_desejada": [
+      "componente de fundo reutilizável",
+      "CSS e SVG necessários",
+      "configuração responsiva",
+      "sem conteúdo nem objectos comerciais incorporados"
+    ]
+  }
+}

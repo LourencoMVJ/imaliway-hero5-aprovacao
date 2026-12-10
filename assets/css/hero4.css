@@ -1,0 +1,64 @@
+/* Hero 4: fundo lima com cartão branco (sempre a cobrir o ecrã) + mão com telemóvel. Carrega depois de hero.css e hero3.css. */
+
+.hero4 { background: #b6ff3b; }
+.hero4 .h4-stage { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none; }
+.h4-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--h4-bg-pos, 50% 50%); }
+
+/* mão + telemóvel: ancorados ao canto inferior direito; a mão sai do ecrã por baixo e pela direita */
+.h4-hand { --hh: var(--h4-h, min(104cqh, 150cqw)); position: absolute; z-index: 2; right: calc(var(--h4-right, -3cqw) - var(--h4-dx, 0px)); bottom: calc(var(--h4-bottom, -17cqh) + var(--h4-dy, 0px)); height: var(--hh); aspect-ratio: 900 / 1324; container-type: inline-size; }
+.h4-hand-img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 26px 30px rgba(24, 71, 42, calc(.28 * var(--h4-shadow, 1)))); }
+
+/* ecrã: painel branco recortado pela forma real do ecrã (a ilha e a hora ficam visíveis) com o logo MWay ao centro */
+.h4-screen { position: absolute; inset: 0; background: var(--h4-screen, #fff);
+  -webkit-mask: url("../hero4/screen-mask.png") 0 0 / 100% 100% no-repeat; mask: url("../hero4/screen-mask.png") 0 0 / 100% 100% no-repeat; }
+.h4-logo { position: absolute; left: var(--h4-logo-x, 41.07%); top: var(--h4-logo-y, 39.9%); width: var(--h4-logo-w, 31%); height: auto; transform: translate(-50%, -50%); }
+
+/* ecrã alternativo: checkout em HTML (screen.mode = "checkout"), sobre a área do ecrã medida na imagem da mão. Valores de demonstração.
+   Cada elemento [data-ck] aceita deslocamento e escala (variáveis --dx, --dy, --s, definidas por hero4.js a partir de config.json). */
+.h4-checkout { position: absolute; left: 14.17%; top: 1.9%; width: 53.79%; height: 75.92%; container-type: inline-size; box-sizing: border-box; padding: 17cqw 5cqw 5cqw; display: flex; flex-direction: column; gap: 2.4cqw;
+  font-family: 'Inter', sans-serif; color: #141a12; background: #fff; }
+.h4-checkout[hidden] { display: none; }
+.h4-checkout [data-ck] { position: relative; transform: translate(var(--dx, 0cqw), var(--dy, 0cqw)) scale(var(--s, 1)); transform-origin: 50% 50%; }
+.h4-checkout .ck-top { display: flex; align-items: center; justify-content: space-between; height: 6cqw; }
+.h4-checkout .ck-top b { font-size: 8cqw; font-weight: 400; line-height: 1; color: #4b5546; }
+.h4-checkout .ck-top img { height: 5.5cqw; width: auto; }
+.h4-checkout .ck-top em { width: 6cqw; }
+.h4-checkout .ck-shop { display: flex; align-items: center; gap: 3.5cqw; padding: 1.5cqw 3cqw; }
+.h4-checkout .ck-shop i { width: 12cqw; height: 12cqw; border-radius: 3.4cqw; display: grid; place-items: center; background: #e4f3dc; color: #2f8a1c; flex: none; }
+.h4-checkout .ck-shop i svg { width: 7.4cqw; height: 7.4cqw; }
+.h4-checkout .ck-shop b { display: block; font-size: 5.4cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.h4-checkout .ck-shop small { display: block; margin-top: .8cqw; font-size: 3.6cqw; color: #4b5546; }
+.h4-checkout .ck-amount { padding: 3.2cqw 4.4cqw; border-radius: 4cqw; background: #e6f5dc; }
+.h4-checkout .ck-amount small { display: block; font-size: 3.5cqw; color: #4b5546; }
+.h4-checkout .ck-amount b { display: block; margin-top: .8cqw; font-size: 8.2cqw; font-weight: 800; letter-spacing: -.02em; }
+.h4-checkout .ck-h { margin: 1cqw 0 0; font-size: 4.4cqw; font-weight: 800; letter-spacing: -.01em; }
+.h4-checkout .ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2cqw; }
+.h4-checkout .ck-list li { display: flex; align-items: center; gap: 4cqw; padding: 1.8cqw 3.6cqw 1.8cqw 1.8cqw; border-radius: 4.4cqw; background: #fff; box-shadow: 0 0 0 1px rgba(20, 26, 18, .09), 0 3px 8px rgba(20, 26, 18, .07); }
+.h4-checkout .ck-list .lg { width: 16.5cqw; height: 16.5cqw; border-radius: 3.8cqw; display: grid; place-items: center; flex: none; overflow: hidden; }
+.h4-checkout .ck-list .lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.h4-checkout .ck-list .lg.chip { background: linear-gradient(150deg, var(--a), var(--b)); }
+.h4-checkout .ck-list .lg.chip img { width: 58%; height: 58%; object-fit: contain; filter: brightness(0) invert(1); }
+.h4-checkout .ck-list span { flex: 1; font-size: 5.9cqw; font-weight: 800; letter-spacing: -.01em; }
+.h4-checkout .ck-list u { width: 6.4cqw; height: 6.4cqw; border-radius: 50%; border: .6cqw solid #8f988a; flex: none; }
+.h4-checkout .ck-pay { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 2.4cqw; height: 11cqw; border-radius: 99px; background: #23a00f; color: #fff; font-size: 4.8cqw; font-weight: 800; }
+.h4-checkout .ck-pay svg { width: 5.4cqw; height: 5.4cqw; }
+
+/* texto sobre o cartão branco; a navegação desce para ficar dentro do cartão (o cartão começa a ~5,4% da altura) */
+.hero4 .nav { margin-top: max(0px, calc(5.4svh - 10px)); }
+.hero4 .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-top: 0; padding-bottom: 6vh; }
+.hero4 .hero-copy { max-width: 720px; padding-left: clamp(0px, 1.2vw, 24px); }
+.hero4 h1 { font-size: clamp(2.5rem, 4.9vw, 4.5rem); }
+.hero4 .btn-solid { background: #a5f01f; color: #0e1a05; box-shadow: 0 10px 26px rgba(120, 190, 10, .4); }
+.hero4 .btn-solid:hover { background: #b6ff3b; }
+.hero4 .btn-outline { border-color: #7fd11b; background: rgba(255, 255, 255, .7); }
+.hero4 .nav-links { background: rgba(255, 255, 255, .8); }
+@media (min-width: 901px) and (max-height: 820px) { .hero4 h1 { font-size: clamp(2.3rem, 4.1vw, 3.7rem); } }
+
+@media (max-width: 900px) {
+  .hero4 .hero-grid { grid-template-columns: 1fr; align-items: start; padding-top: 4vh; }
+  .hero4 h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+  .hero4 .lead { max-width: 80%; }
+}
+/* ecrãs mais largos que 16:9: o cartão branco fica mais estreito que o ecrã, por isso o conteúdo recua para dentro dele */
+@media (min-aspect-ratio: 16/9) and (min-width: 901px) { .hero4 { padding-left: calc(4vw + 48px); padding-right: calc(4vw + 48px); } }
+@media (prefers-reduced-motion: reduce) { .hero4 * { animation: none !important; } }

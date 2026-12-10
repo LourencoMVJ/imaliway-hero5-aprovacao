@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.style.visibility = 'hidden';               // esconde já, antes de pintar qualquer coisa
+  var ua = navigator.userAgent || '';
+  var isTabletLike = /iPad/.test(ua) || (/Android/.test(ua) && !/Mobile/i.test(ua)) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isPhoneUA = /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|BB10|IEMobile|Opera Mini/i.test(ua);
+  var smallTouch = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 500;
+  if (!(!isTabletLike && (isPhoneUA || smallTouch))) {    // não é telemóvel -> volta ao desktop
+    var dir = location.pathname.replace(/[^\/]*$/, '');   // …/mobile/
+    var parent = dir.replace(/[^\/]+\/$/, '');            // …/
+    location.replace(parent + 'index.html');
+    return;
+  }
+  d.style.visibility = '';                      // telemóvel: revela a versão mobile (sem flash)
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pageTitle">iMali Way · Mobile</title>
+<link rel="icon" type="image/png" href="../assets/favicon/favicon-imali(white).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #0c0c0c;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #6DC135; text-decoration: none; }
+  a:hover { color: #8ed85a; }
+
+  /* Full-screen mobile shell (centred on wide screens, edge-to-edge on phones) */
+  .app {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #0c0c0c;
+    min-height: 100vh;
+    box-shadow: 0 0 60px rgba(0,0,0,.4);
+  }
+
+  /* image slots */
+  .img-slot {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: repeating-linear-gradient(45deg, rgba(109,193,53,.06) 0 12px, rgba(109,193,53,.02) 12px 24px);
+    border: 1px dashed rgba(109,193,53,.35);
+    color: rgba(82,168,40,.85); font: 600 11px/1.4 'Inter', sans-serif; padding: 10px;
+  }
+  .img-slot.on-dark { color: rgba(158,230,92,.85); }
+
+  /* real images pulled from the main site (index.html) */
+  .orb-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .solution-img { width: 100%; height: 220px; object-fit: contain; display: block; }
+  .showcase-img { width: 100%; height: auto; display: block; }
+  .cert-shield-img { width: 180px; height: auto; display: block; }
+  .cert-badge { position: absolute; width: 46px; height: auto; bottom: 12px; left: 50%; margin-left: 12px; }
+  /* branded method cards (full SVG cards, scaled to fit the grid) */
+  .method-card-img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.15); }
+  .choose-card-img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.12); }
+
+  /* ── sticky header ── */
+  .app-header {
+    position: sticky; top: 0; z-index: 6;
+    background: rgba(12,12,12,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .app-logo { font: 700 15px/1 'Inter', sans-serif; color: #fff; letter-spacing: -.01em; }
+  .app-logo b { color: #6DC135; font-weight: 800; }
+  .hamburger {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 40px; height: 40px; padding: 8px 9px; box-sizing: border-box;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; cursor: pointer;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .lang-toggle {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 40px; height: 40px; padding: 0 10px; box-sizing: border-box;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; cursor: pointer;
+    font: 700 11px/1 'Inter', sans-serif; color: #fff; letter-spacing: .02em;
+  }
+  .hamburger span { display: block; height: 2px; width: 100%; background: #fff; border-radius: 2px; transition: transform .25s, opacity .2s; }
+  .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  section { position: relative; scroll-margin-top: 60px; }
+
+  /* ── hero ── */
+  .hero { background: #000; padding: 38px 20px 44px; text-align: center; position: relative; overflow: hidden; }
+  .orb-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+  .orb-glow { position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(82,168,40,.35) 0%, rgba(82,168,40,.08) 50%, transparent 72%); }
+  .orb-fade { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 40%, #000 78%); pointer-events: none; }
+  .orb-word {
+    position: absolute; font: 800 30px/1 'Inter', sans-serif;
+    background: linear-gradient(90deg, #6DC135 0%, #9be65c 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-lead { font: 500 15px/1.5 'Inter', sans-serif; color: #fff; max-width: 320px; margin: 0 auto 22px; }
+  .hero-cta { display: flex; flex-direction: column; gap: 10px; max-width: 260px; margin: 0 auto 22px; }
+  .btn-primary { background: #6DC135; color: #0c0c0c; font: 700 14px/1 'Inter', sans-serif; padding: 14px; border: none; border-radius: 12px; cursor: pointer; }
+  .btn-ghost { background: transparent; color: #fff; font: 600 14px/1 'Inter', sans-serif; padding: 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 12px; cursor: pointer; }
+  .hero-badges { display: flex; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.04); }
+  .hero-badge { flex: 1; padding: 10px 8px; }
+  .hero-badge + .hero-badge { border-left: 1px solid rgba(255,255,255,.1); }
+  .hero-badge .k { font: 700 8px/1 'Inter', sans-serif; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 3px; }
+  .hero-badge .v { font: 700 11px/1 'Inter', sans-serif; color: #fff; }
+
+  /* section defaults */
+  .sec-light { background: #fff; padding: 36px 20px; }
+  .h2 { font: 800 20px/1.25 'Inter', sans-serif; text-align: center; margin: 0 0 20px; }
+  .h2.dark-text { color: #1A1A1A; }
+  .green { color: #6DC135; }
+
+  /* methods */
+  .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .method-card { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 12px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.12); }
+  .method-ico { width: 34px; height: 34px; border-radius: 10px; background: #0C0C0C; color: #6DC135; display: flex; align-items: center; justify-content: center; font: 800 13px/1 'Inter', sans-serif; flex-shrink: 0; }
+  .method-name { font: 600 12.5px/1.3 'Inter', sans-serif; color: #1A1A1A; }
+  .h3 { font: 700 16px/1.3 'Inter', sans-serif; color: #1A1A1A; text-align: center; margin: 0 0 16px; }
+  .choose-list { display: flex; flex-direction: column; gap: 10px; }
+  .choose-card { display: flex; align-items: center; gap: 10px; background: #fafafa; border: 1px solid #eee; border-radius: 14px; padding: 12px; }
+  .choose-ico { width: 34px; height: 34px; border-radius: 10px; background: rgba(109,193,53,.12); color: #52A828; display: flex; align-items: center; justify-content: center; font: 800 13px/1 'Inter', sans-serif; flex-shrink: 0; }
+
+  /* solutions */
+  .solution-card { background: #fafafa; border: 1px solid #eee; border-radius: 18px; padding: 16px; }
+  .solution-card p { font: 600 13px/1.5 'Inter', sans-serif; color: #1A1A1A; margin: 12px 0 0; }
+  .showcase-frame { border-radius: 24px; overflow: hidden; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 20px 50px rgba(0,0,0,.14); }
+
+  /* dev */
+  .sec-dev { background: #0c0c0c; padding: 36px 20px; }
+  .h2.light-text { color: #fff; text-align: left; }
+  .pillars { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+  .pillar { display: flex; gap: 12px; align-items: flex-start; }
+  .pillar-ico { width: 32px; height: 32px; border-radius: 9px; background: rgba(109,193,53,.14); color: #6DC135; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pillar h4 { font: 800 11.5px/1.3 'Inter', sans-serif; color: #fff; letter-spacing: .03em; margin: 0 0 4px; }
+  .pillar p { font: 400 12.5px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0; }
+  .code-card { background: #121212; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow-x: auto; }
+  .code-dots { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .code-dots span { width: 9px; height: 9px; border-radius: 50%; }
+  .code-card pre { margin: 0; padding: 14px 12px; font: 400 10.5px/1.6 'JetBrains Mono', monospace; color: #a8e88a; white-space: pre; overflow-x: auto; }
+
+  /* how it works / steps */
+  .h2-sub { font: 400 13px/1.5 'Inter', sans-serif; color: #555; text-align: center; margin: 0 0 20px; }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step { border: 1px solid #eee; border-radius: 16px; overflow: hidden; background: #fafafa; }
+  .step-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: transparent; border: none; text-align: left; cursor: pointer; }
+  .step-n { width: 26px; height: 26px; border-radius: 50%; background: #52A828; color: #fff; font: 700 12px/1 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-title { flex: 1; font: 700 13.5px/1.3 'Inter', sans-serif; color: #1A1A1A; }
+  .step-chev { font: 600 16px/1 'Inter', sans-serif; color: #999; }
+  .step-body { padding: 0 16px 18px; }
+  .step-badge { display: inline-block; font: 700 9.5px/1 'Inter', sans-serif; color: #52A828; background: rgba(82,168,40,.1); border: 1px solid rgba(82,168,40,.2); padding: 4px 9px; border-radius: 100px; margin-bottom: 10px; }
+  .step-desc { font: 400 13px/1.55 'Inter', sans-serif; color: #555; margin: 0 0 10px; }
+  .step-bullets { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .step-bullets li { display: flex; gap: 8px; font: 400 12.5px/1.4 'Inter', sans-serif; color: #555; }
+  .step-bullets li .tick { color: #52A828; flex-shrink: 0; }
+  .step-panel { background: #111; border-radius: 12px; padding: 12px; }
+  .step-url { font: 500 9.5px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.4); margin-bottom: 8px; }
+  .step-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .step-row .label { font: 400 11.5px/1.3 'Inter', sans-serif; color: rgba(255,255,255,.55); }
+  .step-row .val { font: 700 11.5px/1 'JetBrains Mono', monospace; }
+  .val.done { color: #7ed957; } .val.active { color: #f0b429; } .val.pending { color: rgba(255,255,255,.35); } .val.neutral { color: #fff; }
+
+  /* pricing */
+  .sec-pricing { background: #111111; padding: 36px 20px; }
+  .sec-pricing .h2 { color: #fff; }
+  .pricing-sub { font: 400 13px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.55); text-align: center; margin: 0 0 22px; }
+  .price-card { background: #141416; border: 1px solid #28282b; border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; }
+  .price-card h3 { font: 800 14px/1 'Inter', sans-serif; color: #fff; margin: 0 0 14px; }
+  .flow-toggle { display: flex; background: #0a0a0c; border: 1px solid #252528; border-radius: 100px; padding: 4px; gap: 4px; margin-bottom: 16px; }
+  .flow-btn { flex: 1; background: transparent; color: rgba(255,255,255,.5); border: none; border-radius: 100px; padding: 11px 14px; font: 700 13px/1 'Inter', sans-serif; cursor: pointer; }
+  .flow-btn.active { background: #202025; color: #6DC135; }
+  .flow-range { font: 800 34px/1.1 'Inter', sans-serif; background: linear-gradient(135deg, #6DC135 0%, #9be65c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+  .flow-sub { font: 400 12.5px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.5); margin: 0 0 18px; }
+  .fee-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .fee-bullets li { display: flex; gap: 10px; align-items: center; font: 400 12.5px/1.3 'Inter', sans-serif; color: rgba(255,255,255,.85); }
+  .fee-bullets li .dot { width: 16px; height: 16px; border-radius: 50%; background: #6DC135; color: #0c0c0c; display: flex; align-items: center; justify-content: center; font-size: 9px; flex-shrink: 0; }
+  .calc-card { background: #141416; border: 1px solid #28282b; border-radius: 20px; padding: 24px 20px; }
+  .calc-card h3 { font: 800 14px/1 'Inter', sans-serif; color: #fff; margin: 0 0 2px; }
+  .calc-sub { font: 400 12px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.5); margin: 0 0 18px; }
+  .calc-label { display: block; font: 700 10.5px/1 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 0 0 10px; }
+  .calc-range { width: 100%; margin-bottom: 8px; accent-color: #6DC135; }
+  .calc-ends { display: flex; justify-content: space-between; font: 400 10.5px/1 'Inter', sans-serif; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+  .calc-amount { width: 100%; background: #0c0c0e; border: 1px solid #252528; border-radius: 12px; padding: 12px 14px; font: 600 15px/1 'JetBrains Mono', monospace; color: #fff; margin-bottom: 20px; }
+  .calc-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .calc-method { background: #0c0c0e; border: 1px solid #252528; border-radius: 12px; padding: 11px 12px; text-align: left; cursor: pointer; }
+  .calc-method.active { background: rgba(109,193,53,.1); border-color: #6DC135; }
+  .calc-method span { font: 500 10px/1 'Inter', sans-serif; color: rgba(255,255,255,.5); display: block; margin-bottom: 3px; }
+  .calc-method strong { font: 700 13px/1 'Inter', sans-serif; color: #fff; }
+  .calc-result { background: #0c0c0e; border: 1px solid #252528; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .calc-result .line { display: flex; justify-content: space-between; font: 400 12.5px/1 'Inter', sans-serif; color: rgba(255,255,255,.6); }
+  .calc-result .line strong { font: 600 12.5px/1 'JetBrains Mono', monospace; color: #fff; }
+  .calc-result .total { border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; align-items: center; font: 600 13px/1 'Inter', sans-serif; color: rgba(255,255,255,.9); }
+  .calc-result .total strong { font: 800 20px/1 'Inter', sans-serif; color: #6DC135; }
+
+  /* certified */
+  .sec-certified { background: #0a0a0a; padding: 42px 20px; text-align: center; }
+  .sec-certified .h2 { font-weight: 700; color: #fff; margin: 0 0 24px; }
+  .cert-shield-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .cert-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .cert-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 16px; display: flex; gap: 12px; align-items: center; text-align: left; }
+  .cert-ico { width: 54px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-ico img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .cert-card p { font: 400 12px/1.4 'Inter', sans-serif; color: #d1d1d1; margin: 0; }
+  .cert-note { font: 400 14px/1.55 'Inter', sans-serif; color: #fff; margin: 0; }
+
+  /* faq */
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  .faq { border: 1px solid #eee; border-radius: 14px; overflow: hidden; background: #fafafa; }
+  .faq-head { width: 100%; display: flex; gap: 10px; align-items: center; padding: 14px 16px; background: transparent; border: none; text-align: left; cursor: pointer; }
+  .faq-q { flex: 1; font: 600 13px/1.4 'Inter', sans-serif; color: #1A1A1A; }
+  .faq-sign { font: 600 17px/1 'Inter', sans-serif; color: #52A828; flex-shrink: 0; }
+  .faq-a { margin: 0; padding: 0 16px 16px; font: 400 12.5px/1.55 'Inter', sans-serif; color: #555; }
+
+  /* footer */
+  .app-footer { background: #080808; padding: 36px 20px calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .app-footer .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 700 15px/1 'Inter', sans-serif; color: #fff; }
+  .app-footer .brand b { color: #6DC135; font-weight: 800; }
+  .app-footer .tag { font: 400 12px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 16px; }
+  .app-footer .links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .app-footer .links a { font: 400 12.5px/1.5 'Inter', sans-serif; }
+  .app-footer .addr { font: 400 12.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0 0 4px; }
+  .app-footer .copy { font: 700 10.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.55); letter-spacing: .03em; margin: 0 0 3px; }
+  .app-footer .reg { font: 400 10px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.4); margin: 0; }
+
+  /* off-canvas sidebar (hamburger menu) */
+  .sidebar-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55);
+    opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s ease;
+    z-index: 30;
+  }
+  .sidebar-overlay.open { opacity: 1; visibility: visible; }
+  .sidebar {
+    position: fixed; top: 0; height: 100%;
+    right: max(0px, calc((100vw - 480px) / 2));
+    width: min(320px, 86vw);
+    background: #101012; border-left: 1px solid rgba(255,255,255,.08);
+    transform: translateX(100%); transition: transform .28s cubic-bezier(.16,1,.3,1);
+    z-index: 31; display: flex; flex-direction: column;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px calc(env(safe-area-inset-bottom, 0px) + 18px);
+    box-sizing: border-box; overflow-y: auto;
+  }
+  .sidebar.open { transform: translateX(0); box-shadow: -20px 0 50px rgba(0,0,0,.5); }
+  .sidebar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .sidebar-close {
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; color: #fff; font-size: 15px; cursor: pointer;
+  }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .sidebar-group {
+    font: 700 10px/1 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(255,255,255,.35); margin: 16px 8px 8px;
+  }
+  .sidebar-group:first-child { margin-top: 0; }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    background: transparent; border: none; text-align: left; cursor: pointer;
+    font: 600 14px/1 'Inter', sans-serif; color: rgba(255,255,255,.85);
+    padding: 13px 12px; border-radius: 12px; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .sidebar-link:hover { background: rgba(255,255,255,.05); color: #fff; }
+  .sidebar-link.active { background: rgba(109,193,53,.12); color: #8ed85a; }
+  .sidebar-cta { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); }
+  .sidebar-cta a { text-align: center; text-decoration: none; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- STICKY HEADER -->
+  <div class="app-header">
+    <div class="app-logo">iMali <b>Way</b></div>
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Mudar idioma / Change language"><span id="langCur">PT</span></button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="sec-hero">
+    <div class="orb-wrap">
+      <div class="orb-glow"></div>
+      <img class="orb-img" src="../assets/designer/abstract-twisted-cosmic-wormhole-technology-background-data-network-3d-rendering.jpg" alt="" aria-hidden="true">
+      <div class="orb-fade"></div>
+      <div class="orb-word">iMali Way</div>
+    </div>
+    <p class="hero-lead" data-i18n="heroLead">Gateway de pagamentos concebido para todo o tipo de negócio. Aceite e optimize pagamentos a nível nacional, online e presencial.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="pedido-acesso/index.html" data-i18n="access">Solicitar acesso</a>
+      <button class="btn-ghost" data-goto="how" data-i18n="howItWorks">Como funciona</button>
+    </div>
+    
+  </section>
+
+  <!-- METHODS -->
+  <section class="sec-light" id="sec-methods">
+    <h2 class="h2 dark-text" data-i18n-html="methodsH2"><span class="green">Todos métodos de pagamento</span><br>na palma da mão.</h2>
+    <div class="methods-grid" id="methods-grid"></div>
+    <h3 class="h3" data-i18n-html="methodsH3"><span class="green">Escolha</span> como o seu cliente paga.</h3>
+    <div class="choose-list" id="choose-list"></div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="sec-light" id="sec-solutions" style="padding-top:4px;">
+    <h2 class="h2 dark-text" data-i18n-html="solutionsH2"><span class="green">Soluções flexíveis</span> para todos os modelos de negócio.</h2>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="solution-card">
+        <img class="solution-img" src="../assets/designer/cards/ASSETS/smartphone.svg" alt="iMali Way App">
+        <p data-i18n="solutionCard1">Desenhado para funcionar individualmente ou em conjunto com o teu negócio.</p>
+      </div>
+      <div class="solution-card">
+        <img class="solution-img" src="../assets/designer/cards/ASSETS/Dahboard.svg" alt="Dashboard iMali Way">
+        <p data-i18n="solutionCard2">Expanda o seu negócio com um conjunto completo de ferramentas de pagamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHOWCASE -->
+  <section class="sec-light" style="padding:0 20px 36px;">
+    <div class="showcase-frame">
+      <img class="showcase-img" src="../assets/designer/dashboard e info.png" alt="Dashboard iMali Way">
+    </div>
+  </section>
+
+  <!-- DEV / INTEGRATION -->
+  <section class="sec-dev">
+    <h2 class="h2 light-text" data-i18n-html="devH2">Integração em<br><span class="green">minutos</span></h2>
+    <div class="pillars" id="pillars"></div>
+    <div class="code-card">
+      <div class="code-dots"><span style="background:#ff5f57;"></span><span style="background:#ffbd2e;"></span><span style="background:#28c840;"></span></div>
+      <pre><code><span style="color:#fff">curl</span> https://api.imaliway.co.mz/v1/payments \
+  -H "Authorization: Bearer sk_live_..." \
+  -d '{
+    "amount": 2500.00,
+    "currency": "MZN",
+    "method": "mpesa"
+  }'
+
+<span style="color:#666" data-i18n="termComment"># Response: 200 OK</span>
+status: "pending_customer_action"</code></pre>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec-light" id="sec-how">
+    <h2 class="h2 dark-text" style="margin-bottom:8px;" data-i18n-html="stepperH2"><span class="green">Como integrar</span> o iMali Way</h2>
+    <p class="h2-sub" data-i18n="stepperSub">Cria uma conta em menos de 3 minutos</p>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec-pricing" id="sec-pricing">
+    <h2 class="h2" data-i18n-html="pricingH2"><span class="green">Tarifário</span> simples e transparente</h2>
+    <p class="pricing-sub" data-i18n="pricingSub">Sem mensalidades, sem custos adicionais.</p>
+
+    <div class="price-card">
+      <h3 data-i18n="pricingCardTitle">Taxa por Transacção</h3>
+      <div class="flow-toggle" id="flow-toggle"></div>
+      <div class="flow-range" id="flow-range"></div>
+      <p class="flow-sub" id="flow-sub"></p>
+      <ul class="fee-bullets" id="fee-bullets"></ul>
+    </div>
+
+    <div class="calc-card" id="calc-card">
+      <h3 data-i18n="pricingCalcTitle">Calculadora de Taxas</h3>
+      <p class="calc-sub" data-i18n="pricingCalcSub">Veja exactamente quanto vai receber</p>
+
+      <label class="calc-label" data-i18n="pricingAmountLabel">Valor da Transacção (MZN)</label>
+      <input type="range" class="calc-range" id="calc-slider" min="50" max="200000" step="50" value="1000">
+      <div class="calc-ends"><span>50 MT</span><span>200 000 MT</span></div>
+      <input type="number" class="calc-amount" id="calc-input" min="50" max="200000" value="1000">
+
+      <label class="calc-label" data-i18n="pricingMethodLabel">Método de Pagamento</label>
+      <div class="calc-methods" id="calc-methods"></div>
+
+      <div class="calc-result">
+        <div class="line"><span id="calc-fee-label"></span><strong id="calc-fee"></strong></div>
+        <div class="line"><span data-i18n="pricingSettleLabel">Liquidação</span><strong id="calc-settle"></strong></div>
+        <div class="line total"><span data-i18n="pricingNetLabel">Valor líquido</span><strong id="calc-net"></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFIED -->
+  <section class="sec-certified">
+    <h2 class="h2" data-i18n-html="certifiedH2"><span class="green">Uma solução licenciada,</span><br>um negócio seguro.</h2>
+    <div class="cert-shield-wrap">
+      <img class="cert-shield-img" src="../assets/certified section/Shield.png" alt="Solução licenciada" data-i18n-attr="alt:altShield">
+      <img class="cert-badge" src="../assets/certified section/Verified.png" alt="Verificado" data-i18n-attr="alt:altVerified">
+    </div>
+    <div class="cert-list" id="cert-list"></div>
+    <p class="cert-note" data-i18n="certifiedDesc">O iMali Way é uma solução da PAYTEK, empresa aprovada pelo SandBox Regulatório, licenciada pelo Banco de Moçambique, e com ligação directa à SIMOrede.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec-light" id="sec-faq">
+    <h2 class="h2 dark-text" style="margin-bottom:8px;" data-i18n="faqH2">Dúvidas Frequentes</h2>
+    <p class="h2-sub" data-i18n="faqSub">Tudo o que precisas saber para começar a transaccionar hoje.</p>
+    <div class="faq-list" id="faq-list"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="brand">iMali <b>Way</b></div>
+    <p class="tag" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+    <div class="links">
+      <a href="../Termos%20e%20condico/termos.html" data-i18n="footerLegal1">Termos e Condições</a>
+      <a href="../Termos%20e%20condico/privacidade.html" data-i18n="footerLegal2">Política de Privacidade</a>
+      <a href="../Termos%20e%20condico/privacidade.html#seguranca" data-i18n="footerLegal3">Política de Segurança de Informação</a>
+    </div>
+    <p class="addr" data-i18n="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo</p>
+    <p class="addr" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</p>
+    <p class="addr" style="margin-bottom:20px;">Email: info@paytekafrica.com</p>
+    <p class="copy" data-i18n="footerCopy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+    <p class="reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+  </footer>
+
+  <!-- SIDEBAR (hamburger menu) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar" aria-hidden="true">
+    <div class="sidebar-head">
+      <div class="app-logo">iMali <b>Way</b></div>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fechar menu">&#10005;</button>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-cta">
+      <a class="btn-primary" href="pedido-acesso/index.html" data-i18n="access">Solicitar acesso</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var config = {
+    showPricingCalculator: true,
+    startTab: 'hero',
+    allowMultipleFaqOpen: false,
+  };
+
+  // ── i18n (PT default / EN) ──
+  var LANG_KEY = 'imaliway-lang';
+  var STATIC_T = {
+    pt: {
+      pageTitle: 'iMali Way · Mobile',
+      heroLead: 'Gateway de pagamentos concebido para todo o tipo de negócio. Aceite e optimize pagamentos a nível nacional, online e presencial.',
+      access: 'Solicitar acesso', howItWorks: 'Como funciona',
+      methodsH2: '<span class="green">Todos métodos de pagamento</span><br>na palma da mão.',
+      methodsH3: '<span class="green">Escolha</span> como o seu cliente paga.',
+      solutionsH2: '<span class="green">Soluções flexíveis</span> para todos os modelos de negócio.',
+      solutionCard1: 'Desenhado para funcionar individualmente ou em conjunto com o teu negócio.',
+      solutionCard2: 'Expanda o seu negócio com um conjunto completo de ferramentas de pagamento.',
+      devH2: 'Integração em<br><span class="green">minutos</span>',
+      termComment: '# Response: 200 OK',
+      stepperH2: '<span class="green">Como integrar</span> o iMali Way',
+      stepperSub: 'Cria uma conta em menos de 3 minutos',
+      pricingH2: '<span class="green">Tarifário</span> simples e transparente',
+      pricingSub: 'Sem mensalidades, sem custos adicionais.',
+      pricingCardTitle: 'Taxa por Transacção',
+      pricingCalcTitle: 'Calculadora de Taxas',
+      pricingCalcSub: 'Veja exactamente quanto vai receber',
+      pricingAmountLabel: 'Valor da Transacção (MZN)',
+      pricingMethodLabel: 'Método de Pagamento',
+      pricingSettleLabel: 'Liquidação',
+      pricingNetLabel: 'Valor líquido',
+      pricingFeeLabel: 'Taxa da transacção',
+      certifiedH2: '<span class="green">Uma solução licenciada,</span><br>um negócio seguro.',
+      altShield: 'Solução licenciada', altVerified: 'Verificado',
+      certifiedDesc: 'O iMali Way é uma solução da PAYTEK, empresa aprovada pelo SandBox Regulatório, licenciada pelo Banco de Moçambique, e com ligação directa à SIMOrede.',
+      faqH2: 'Dúvidas Frequentes',
+      faqSub: 'Tudo o que precisas saber para começar a transaccionar hoje.',
+      footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+      footerLegal1: 'Termos e Condições', footerLegal2: 'Política de Privacidade', footerLegal3: 'Política de Segurança de Informação',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo',
+      footerPhone: 'Telefone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique',
+    },
+    en: {
+      pageTitle: 'iMali Way · Mobile',
+      heroLead: 'A payment gateway built for every type of business. Accept and optimise payments nationwide, online and in person.',
+      access: 'Request access', howItWorks: 'How it works',
+      methodsH2: '<span class="green">Every payment method</span><br>in the palm of your hand.',
+      methodsH3: '<span class="green">Choose</span> how your customer pays.',
+      solutionsH2: '<span class="green">Flexible solutions</span> for every business model.',
+      solutionCard1: 'Designed to work standalone or together with your business.',
+      solutionCard2: 'Grow your business with a full set of payment tools.',
+      devH2: 'Integrate in<br><span class="green">minutes</span>',
+      termComment: '# Response: 200 OK',
+      stepperH2: '<span class="green">How to integrate</span> iMali Way',
+      stepperSub: 'Create an account in under 3 minutes',
+      pricingH2: '<span class="green">Pricing</span> simple and transparent',
+      pricingSub: 'No monthly fees, no extra costs.',
+      pricingCardTitle: 'Fee per Transaction',
+      pricingCalcTitle: 'Fee Calculator',
+      pricingCalcSub: "See exactly how much you'll receive",
+      pricingAmountLabel: 'Transaction Amount (MZN)',
+      pricingMethodLabel: 'Payment Method',
+      pricingSettleLabel: 'Settlement',
+      pricingNetLabel: 'Net amount',
+      pricingFeeLabel: 'Transaction fee',
+      certifiedH2: '<span class="green">A licensed solution,</span><br>a secure business.',
+      altShield: 'Licensed solution', altVerified: 'Verified',
+      certifiedDesc: "iMali Way is a PAYTEK solution, a company approved in the Regulatory Sandbox, licensed by the Bank of Mozambique, with a direct connection to SIMOrede.",
+      faqH2: 'Frequently Asked Questions',
+      faqSub: 'Everything you need to know to start transacting today.',
+      footerDesc: "Paytek's payment gateway.<br>Regulated by the Bank of Mozambique.",
+      footerLegal1: 'Terms and Conditions', footerLegal2: 'Privacy Policy', footerLegal3: 'Information Security Policy',
+      footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor, Door 8, Maputo',
+      footerPhone: 'Phone: (+258) 84 600 2000',
+      footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      footerReg: 'Financial service regulated by the Bank of Mozambique',
+    }
+  };
+  var currentLang = (function () {
+    try { var v = localStorage.getItem(LANG_KEY); return v === 'en' ? 'en' : 'pt'; } catch (e) { return 'pt'; }
+  })();
+  function t(key) { return STATIC_T[currentLang][key]; }
+  // Reads a translatable value that may be a plain string (same in both langs)
+  // or a {pt,en} pair.
+  function tr(v) { return (v && typeof v === 'object') ? v[currentLang] : v; }
+  function applyStaticI18n() {
+    document.documentElement.setAttribute('lang', currentLang);
+    document.querySelectorAll('[data-i18n]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n');
+      if (STATIC_T[currentLang][key] !== undefined) elx.textContent = STATIC_T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n-html');
+      if (STATIC_T[currentLang][key] !== undefined) elx.innerHTML = STATIC_T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (elx) {
+      elx.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var idx = pair.indexOf(':');
+        if (idx === -1) return;
+        var attr = pair.slice(0, idx).trim();
+        var key = pair.slice(idx + 1).trim();
+        if (STATIC_T[currentLang][key] !== undefined) elx.setAttribute(attr, STATIC_T[currentLang][key]);
+      });
+    });
+    var langCur = document.getElementById('langCur');
+    if (langCur) langCur.textContent = currentLang === 'en' ? 'EN' : 'PT';
+  }
+
+  var header = document.querySelector('.app-header');
+
+  var sections = {
+    hero: document.getElementById('sec-hero'),
+    methods: document.getElementById('sec-methods'),
+    solutions: document.getElementById('sec-solutions'),
+    how: document.getElementById('sec-how'),
+    pricing: document.getElementById('sec-pricing'),
+    faq: document.getElementById('sec-faq'),
+  };
+
+  // ── Data ──
+  var IMG = '../assets/designer/cards/ASSETS/';
+  var methodsList = [
+    { name: 'M-Pesa', img: IMG + 'MPesa.svg' },
+    { name: 'e-Mola', img: IMG + 'eMola.svg' },
+    { name: 'mKesh', img: IMG + 'mKesh.svg' },
+    { name: 'PayPal', img: IMG + 'PayPal.svg' },
+    { name: 'Visa / Mastercard', img: IMG + 'Visa.svg' },
+    { name: 'Google Pay & Apple Pay', img: IMG + 'Google n Apple.svg' },
+  ];
+  var chooseList = [
+    { name: { pt: 'Via QR Code', en: 'Via QR Code' }, img: IMG + 'QRcode.svg' },
+    { name: { pt: 'Por Entidade e Referência', en: 'Via Entity and Reference' }, img: IMG + 'Ent Ref.svg' },
+    { name: { pt: 'Via Link de Pagamento', en: 'Via Payment Link' }, img: IMG + 'Link.svg' },
+  ];
+  var devPillars = [
+    { icon: '⌘', title: { pt: 'SDKS MODERNOS', en: 'MODERN SDKS' }, desc: { pt: 'Bibliotecas prontas para Node.js, Python, PHP e Go.', en: 'Ready-to-use libraries for Node.js, Python, PHP and Go.' } },
+    { icon: '⇄', title: { pt: 'WEBHOOKS ROBUSTOS', en: 'ROBUST WEBHOOKS' }, desc: { pt: 'Notificações em tempo real com retry automático em caso de falha.', en: 'Real-time notifications with automatic retry on failure.' } },
+    { icon: '▢', title: { pt: 'SANDBOX GRATUITO', en: 'FREE SANDBOX' }, desc: { pt: 'Ambiente de testes completo com espelhamento de produção.', en: 'A full test environment that mirrors production.' } },
+  ];
+  var feeBullets = [
+    { pt: 'Sem taxa de adesão', en: 'No onboarding fee' },
+    { pt: 'Sem volume mínimo', en: 'No minimum volume' },
+    { pt: 'Todos os métodos de pagamento incluídos', en: 'Every payment method included' },
+    { pt: 'Relatórios em tempo real incluídos', en: 'Real-time reporting included' },
+    { pt: 'Suporte dedicado', en: 'Dedicated support' },
+  ];
+  var CERT_IMG = '../assets/certified section/';
+  var certifiedList = [
+    { img: CERT_IMG + 'SANDBOX BM_white 1.png', alt: 'SandBox', desc: { pt: '1ª Fintech Aprovada no SandBox Regulatório do Banco de Moçambique', en: "1st Fintech approved in the Bank of Mozambique's Regulatory Sandbox" } },
+    { img: CERT_IMG + 'Banco de Moçambique_white 1.png', alt: 'Banco de Moçambique', desc: { pt: '1ª Fintech licenciada pelo Banco de Moçambique', en: '1st Fintech licensed by the Bank of Mozambique' } },
+    { img: CERT_IMG + 'SIMOrede.png', alt: 'SIMOrede', desc: { pt: '1ª Fintech com ligação directa à SIMOrede', en: '1st Fintech with a direct connection to SIMOrede' } },
+    { img: CERT_IMG + 'INTIC-logo_branco 1.png', alt: 'INTIC', desc: { pt: '1ª Fintech licenciada pelo INTIC como Operadora de Serviços de Pagamentos Digitais', en: '1st Fintech licensed by INTIC as a Digital Payment Services Operator' } },
+  ];
+  var steps = [
+    { n: 1, title: { pt: 'Cria a tua conta iMali Business', en: 'Create your iMali Business account' }, badge: { pt: 'Passo 1 de 5', en: 'Step 1 of 5' },
+      desc: { pt: 'Regista-te em menos de 2 minutos. Sem cartão de crédito, sem burocracia. Acesso imediato ao sandbox.', en: 'Sign up in under 2 minutes. No credit card, no red tape. Immediate access to the sandbox.' },
+      bullets: [{ pt: 'Email e número de telefone', en: 'Email and phone number' }, { pt: 'Confirmação automática', en: 'Automatic confirmation' }, { pt: 'Dashboard completo disponível', en: 'Full dashboard available' }],
+      url: 'app.imaliway.co.mz/signup',
+      rows: [{ label: { pt: 'Nome completo', en: 'Full name' }, value: '—' }, { label: { pt: 'Email', en: 'Email' }, value: '—' }, { label: { pt: 'Telefone', en: 'Phone' }, value: '—' }] },
+    { n: 2, title: { pt: 'Verificação da identidade', en: 'Identity verification' }, badge: { pt: 'Passo 2 de 5', en: 'Step 2 of 5' },
+      desc: { pt: 'Processo KYC simplificado e digital. Submete o teu BI ou passaporte e uma selfie. Aprovação em menos de 24h.', en: 'A simplified, fully digital KYC process. Submit your ID or passport and a selfie. Approval in under 24h.' },
+      bullets: [{ pt: 'Submissão de documentos 100% digital', en: '100% digital document submission' }, { pt: 'Aprovação em menos de 24h', en: 'Approval in under 24h' }, { pt: 'Dois níveis: básico e avançado', en: 'Two tiers: basic and advanced' }],
+      url: 'app.imaliway.co.mz/verificacao',
+      rows: [{ label: { pt: 'Dados pessoais', en: 'Personal details' }, value: { pt: 'Concluído', en: 'Completed' }, tone: 'done' }, { label: { pt: 'Documento de identificação', en: 'ID document' }, value: { pt: 'Em curso', en: 'In progress' }, tone: 'active' }, { label: { pt: 'Selfie de verificação', en: 'Verification selfie' }, value: { pt: 'Pendente', en: 'Pending' }, tone: 'pending' }] },
+    { n: 3, title: { pt: 'Obtém as tuas API Keys', en: 'Get your API keys' }, badge: { pt: 'Passo 3 de 5', en: 'Step 3 of 5' },
+      desc: { pt: 'Encontras as tuas chaves no dashboard. Chave separada para sandbox e produção. Troca com uma linha de código.', en: 'Find your keys in the dashboard. Separate keys for sandbox and production. Switch with a single line of code.' },
+      bullets: [{ pt: 'Chaves separadas: sandbox e produção', en: 'Separate keys: sandbox and production' }, { pt: 'Rotação de chaves com um clique', en: 'One-click key rotation' }, { pt: 'Webhook URL configurável', en: 'Configurable webhook URL' }],
+      url: 'app.imaliway.co.mz/dashboard/api',
+      rows: [{ label: 'API Key (Live)', value: 'im_live_sk_••••' }, { label: 'API Key (Sandbox)', value: 'im_test_sk_•••' }] },
+    { n: 4, title: { pt: 'Testa no ambiente sandbox', en: 'Test in the sandbox environment' }, badge: { pt: 'Passo 4 de 5', en: 'Step 4 of 5' },
+      desc: { pt: 'Simula pagamentos reais sem movimentar dinheiro. Testa todos os métodos, cenários de erro e webhooks antes de ir a produção.', en: 'Simulate real payments without moving money. Test every method, error scenario and webhook before going live.' },
+      bullets: [{ pt: 'Push payments simulados em tempo real', en: 'Real-time simulated push payments' }, { pt: 'Todos os métodos disponíveis no sandbox', en: 'Every method available in sandbox' }, { pt: 'Logs detalhados para debugging', en: 'Detailed logs for debugging' }],
+      url: 'docs.imaliway.co.mz/sandbox',
+      rows: [{ label: { pt: 'Número', en: 'Number' }, value: '258 84 000 0000' }, { label: { pt: 'Valor (MZN)', en: 'Amount (MZN)' }, value: '500,00' }, { label: { pt: 'Método', en: 'Method' }, value: 'M-Pesa' }] },
+    { n: 5, title: { pt: 'Em produção. A receber.', en: 'Live in production. Getting paid.' }, badge: { pt: '🎉 Pronto!', en: '🎉 All set!' },
+      desc: { pt: 'Troca a chave sandbox pela chave live — só isso. Os pagamentos chegam em tempo real à tua conta iMali.', en: "Swap the sandbox key for the live key — that's it. Payments land in your iMali account in real time." },
+      bullets: [{ pt: 'Troca de ambiente com uma linha de código', en: 'Switch environments with one line of code' }, { pt: 'Dashboard em tempo real', en: 'Real-time dashboard' }, { pt: 'Saques automáticos configuráveis', en: 'Configurable automatic payouts' }],
+      url: 'app.imaliway.co.mz/dashboard',
+      rows: [{ label: 'PAY-00892 · M-Pesa', value: '+2.450 MT', tone: 'done' }, { label: 'PAY-00891 · mKesh', value: '+12.000 MT', tone: 'done' }, { label: 'PAY-00890 · e-Mola', value: '+500 MT', tone: 'done' }] },
+  ];
+  var faqs = [
+    { q: { pt: 'Os pagamentos e dados dos meus clientes estão seguros?', en: "Are my customers' payments and data secure?" }, a: { pt: 'Sim. O iMali Way utiliza encriptação TLS em todas as transmissões, tokenização de dados sensíveis e cumpre os padrões de segurança PCI DSS. Sendo uma solução regulada pelo Banco de Moçambique e com ligação directa à SIMOrede, todas as transacções são auditadas e protegidas.', en: 'Yes. iMali Way uses TLS encryption on all transmissions, tokenises sensitive data and complies with PCI DSS security standards. As a solution regulated by the Bank of Mozambique with a direct connection to SIMOrede, every transaction is audited and protected.' } },
+    { q: { pt: 'Preciso de ter um site ou app para usar o iMali Way?', en: 'Do I need a website or app to use iMali Way?' }, a: { pt: 'Não. Embora a API e os SDKs permitam integração em sites e aplicações, também pode cobrar através de Link de Pagamento ou QR Code — sem precisar de qualquer desenvolvimento técnico.', en: 'No. While the API and SDKs allow integration into websites and apps, you can also charge through a Payment Link or QR Code — with no technical development required.' } },
+    { q: { pt: 'Quais são os custos e taxas envolvidos?', en: 'What costs and fees are involved?' }, a: { pt: 'O iMali Way cobra uma taxa por transacção, sem custos de adesão ou mensalidades fixas. As taxas variam conforme o método de pagamento e o volume mensal.', en: 'iMali Way charges a fee per transaction, with no onboarding cost or fixed monthly fees. Fees vary by payment method and monthly volume.' } },
+    { q: { pt: 'Quanto tempo demora a integração técnica?', en: 'How long does the technical integration take?' }, a: { pt: 'Com os SDKs disponíveis (Node.js, Python, PHP e Go) e a documentação completa, a integração básica pode ser feita em menos de um dia. Sandbox gratuito para testar sem riscos.', en: 'With the available SDKs (Node.js, Python, PHP and Go) and complete documentation, a basic integration can be done in under a day. Free sandbox to test risk-free.' } },
+    { q: { pt: 'Posso aceitar pagamentos de clientes sem conta bancária?', en: 'Can I accept payments from customers without a bank account?' }, a: { pt: 'Sim. O iMali Way suporta M-Pesa, e-Mola e mKesh — carteiras móveis que não exigem conta bancária — além de QR Code, Link de Pagamento e Entidade/Referência.', en: "Yes. iMali Way supports M-Pesa, e-Mola and mKesh — mobile wallets that don't require a bank account — plus QR Code, Payment Link and Entity/Reference." } },
+    { q: { pt: 'Posso receber pagamentos internacionais?', en: 'Can I receive international payments?' }, a: { pt: 'Sim. Além dos métodos locais, o iMali Way suporta Visa, Mastercard, PayPal, Google Pay e Apple Pay. Transacções internacionais convertidas automaticamente para MZN.', en: 'Yes. Besides local methods, iMali Way supports Visa, Mastercard, PayPal, Google Pay and Apple Pay. International transactions are automatically converted to MZN.' } },
+  ];
+  var flowDefs = [
+    { key: 'c2b', label: 'C2B', range: { pt: '1,5% – 4,5%', en: '1.5% – 4.5%' }, sub: { pt: 'por transacção (C2B)', en: 'per transaction (C2B)' } },
+    { key: 'b2c', label: 'B2C', range: { pt: '1% – 2,5%', en: '1% – 2.5%' }, sub: { pt: 'por transacção (B2C)', en: 'per transaction (B2C)' } },
+  ];
+  var methodDefs = [
+    { key: 'mpesa', label: 'M-Pesa', fee: 3.0, settle: { pt: 'Imediato', en: 'Instant' } },
+    { key: 'emola', label: 'e-Mola', fee: 3.0, settle: { pt: 'Imediato', en: 'Instant' } },
+    { key: 'mkesh', label: 'mKesh', fee: 3.0, settle: { pt: 'D+2', en: 'D+2' } },
+    { key: 'visa', label: 'Visa / Mastercard', fee: 4.5, settle: { pt: 'D+2', en: 'D+2' } },
+  ];
+  // Sidebar menu: in-page sections + the other screens/pages from index.html
+  var menuGroups = [
+    { title: { pt: 'Navegar', en: 'Navigate' }, items: [
+      { label: { pt: 'Início', en: 'Home' }, goto: 'hero' },
+      { label: { pt: 'Métodos', en: 'Methods' }, goto: 'methods' },
+      { label: { pt: 'Soluções', en: 'Solutions' }, goto: 'solutions' },
+      { label: { pt: 'Como Funciona', en: 'How It Works' }, goto: 'how' },
+      { label: { pt: 'Tarifário', en: 'Pricing' }, goto: 'pricing' },
+      { label: { pt: 'Ajuda / FAQ', en: 'Help / FAQ' }, goto: 'faq' },
+    ] },
+    { title: { pt: 'Páginas', en: 'Pages' }, items: [
+      { label: { pt: 'Documentação', en: 'Documentation' }, href: 'api-docs/index.html' },
+      { label: { pt: 'Contactos', en: 'Contact' }, href: 'contactos/index.html' },
+      { label: { pt: 'Sandbox', en: 'Sandbox' }, href: 'api-docs/index.html#sec-sandbox' },
+    ] },
+  ];
+  // sections whose position drives the active-link highlight
+  var spyKeys = ['hero', 'methods', 'solutions', 'how', 'pricing', 'faq'];
+
+  var state = {
+    activeTab: config.startTab || 'hero',
+    openStep: 0,
+    openFaqs: [],
+    flow: 'c2b',
+    amount: 1000,
+    method: 'mpesa',
+  };
+
+  function el(tag, attrs, html) {
+    var node = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === 'class') node.className = attrs[k]; else node.setAttribute(k, attrs[k]); }
+    if (html != null) node.innerHTML = html;
+    return node;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmt(n) { return n.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MT'; }
+
+  function goTo(key) {
+    state.activeTab = key;
+    highlightActive();
+    closeSidebar();
+    var target = sections[key];
+    if (target) {
+      var headerH = header ? header.offsetHeight : 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerH + 1;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    }
+  }
+
+  function renderMethods() {
+    var grid = document.getElementById('methods-grid');
+    grid.innerHTML = '';
+    methodsList.forEach(function (m) {
+      grid.appendChild(el('img', { class: 'method-card-img', src: m.img, alt: m.name }));
+    });
+    var choose = document.getElementById('choose-list');
+    choose.innerHTML = '';
+    chooseList.forEach(function (c) {
+      choose.appendChild(el('img', { class: 'choose-card-img', src: c.img, alt: tr(c.name) }));
+    });
+  }
+
+  function renderPillars() {
+    var wrap = document.getElementById('pillars');
+    wrap.innerHTML = '';
+    devPillars.forEach(function (p) {
+      wrap.appendChild(el('div', { class: 'pillar' },
+        '<div class="pillar-ico">' + esc(p.icon) + '</div><div><h4>' + esc(tr(p.title)) + '</h4><p>' + esc(tr(p.desc)) + '</p></div>'));
+    });
+  }
+
+  function renderCertified() {
+    var wrap = document.getElementById('cert-list');
+    wrap.innerHTML = '';
+    certifiedList.forEach(function (c) {
+      wrap.appendChild(el('div', { class: 'cert-card' },
+        '<div class="cert-ico"><img src="' + c.img + '" alt="' + esc(c.alt) + '"></div><p>' + esc(tr(c.desc)) + '</p>'));
+    });
+  }
+
+  function renderSteps() {
+    var wrap = document.getElementById('steps');
+    wrap.innerHTML = '';
+    steps.forEach(function (s, i) {
+      var open = state.openStep === i;
+      var step = el('div', { class: 'step' });
+      var head = el('button', { class: 'step-head', type: 'button' },
+        '<span class="step-n">' + s.n + '</span><span class="step-title">' + esc(tr(s.title)) + '</span><span class="step-chev">' + (open ? '−' : '+') + '</span>');
+      head.addEventListener('click', function () {
+        state.openStep = (state.openStep === i) ? -1 : i;
+        renderSteps();
+      });
+      step.appendChild(head);
+      if (open) {
+        var bullets = s.bullets.map(function (b) { return '<li><span class="tick">✓</span>' + esc(tr(b)) + '</li>'; }).join('');
+        var rows = s.rows.map(function (r) {
+          var tone = r.tone || 'neutral';
+          return '<div class="step-row"><span class="label">' + esc(tr(r.label)) + '</span><span class="val ' + tone + '">' + esc(tr(r.value)) + '</span></div>';
+        }).join('');
+        step.appendChild(el('div', { class: 'step-body' },
+          '<span class="step-badge">' + esc(tr(s.badge)) + '</span>' +
+          '<p class="step-desc">' + esc(tr(s.desc)) + '</p>' +
+          '<ul class="step-bullets">' + bullets + '</ul>' +
+          '<div class="step-panel"><div class="step-url">' + esc(s.url) + '</div>' + rows + '</div>'));
+      }
+      wrap.appendChild(step);
+    });
+  }
+
+  function renderFaqs() {
+    var wrap = document.getElementById('faq-list');
+    wrap.innerHTML = '';
+    faqs.forEach(function (f, i) {
+      var open = state.openFaqs.indexOf(i) !== -1;
+      var item = el('div', { class: 'faq' });
+      var head = el('button', { class: 'faq-head', type: 'button' },
+        '<span class="faq-q">' + esc(tr(f.q)) + '</span><span class="faq-sign">' + (open ? '−' : '+') + '</span>');
+      head.addEventListener('click', function () {
+        var idx = state.openFaqs.indexOf(i);
+        if (idx !== -1) { state.openFaqs.splice(idx, 1); }
+        else {
+          if (!config.allowMultipleFaqOpen) state.openFaqs = [];
+          state.openFaqs.push(i);
+        }
+        renderFaqs();
+      });
+      item.appendChild(head);
+      if (open) item.appendChild(el('p', { class: 'faq-a' }, esc(tr(f.a))));
+      wrap.appendChild(item);
+    });
+  }
+
+  function renderFlow() {
+    var toggle = document.getElementById('flow-toggle');
+    toggle.innerHTML = '';
+    flowDefs.forEach(function (f) {
+      var btn = el('button', { class: 'flow-btn' + (state.flow === f.key ? ' active' : ''), type: 'button' }, esc(f.label));
+      btn.addEventListener('click', function () { state.flow = f.key; renderFlow(); });
+      toggle.appendChild(btn);
+    });
+    var active = flowDefs.filter(function (f) { return f.key === state.flow; })[0] || flowDefs[0];
+    document.getElementById('flow-range').textContent = tr(active.range);
+    document.getElementById('flow-sub').textContent = tr(active.sub);
+
+    var bullets = document.getElementById('fee-bullets');
+    bullets.innerHTML = '';
+    feeBullets.forEach(function (b) { bullets.appendChild(el('li', null, '<span class="dot">✓</span>' + esc(tr(b)))); });
+  }
+
+  function renderCalcMethods() {
+    var wrap = document.getElementById('calc-methods');
+    wrap.innerHTML = '';
+    methodDefs.forEach(function (m) {
+      var feeLabel = (currentLang === 'en' ? m.fee.toFixed(1) : m.fee.toFixed(1).replace('.', ',')) + '%';
+      var btn = el('button', { class: 'calc-method' + (state.method === m.key ? ' active' : ''), type: 'button' },
+        '<span>' + esc(m.label) + '</span><strong>' + feeLabel + '</strong>');
+      btn.addEventListener('click', function () { state.method = m.key; renderCalcMethods(); updateCalc(); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updateCalc() {
+    var m = methodDefs.filter(function (x) { return x.key === state.method; })[0] || methodDefs[0];
+    var fee = state.amount * m.fee / 100;
+    var net = state.amount - fee;
+    var pct = currentLang === 'en' ? m.fee.toFixed(1) : m.fee.toFixed(1).replace('.', ',');
+    document.getElementById('calc-fee-label').textContent = t('pricingFeeLabel') + ' (' + pct + '%)';
+    document.getElementById('calc-fee').textContent = fmt(fee);
+    document.getElementById('calc-settle').textContent = tr(m.settle);
+    document.getElementById('calc-net').textContent = fmt(net);
+  }
+
+  function bindCalcInputs() {
+    var slider = document.getElementById('calc-slider');
+    var input = document.getElementById('calc-input');
+    slider.value = state.amount;
+    input.value = state.amount;
+    slider.addEventListener('input', function (e) {
+      state.amount = Number(e.target.value);
+      input.value = state.amount;
+      updateCalc();
+    });
+    input.addEventListener('input', function (e) {
+      state.amount = Math.min(200000, Math.max(50, Number(e.target.value) || 0));
+      slider.value = state.amount;
+      updateCalc();
+    });
+  }
+
+  var sidebar = document.getElementById('sidebar');
+  var sidebarOverlay = document.getElementById('sidebarOverlay');
+  var hamburger = document.getElementById('hamburger');
+
+  function renderSidebar() {
+    var nav = document.getElementById('sidebarNav');
+    nav.innerHTML = '';
+    menuGroups.forEach(function (group) {
+      nav.appendChild(el('div', { class: 'sidebar-group' }, esc(tr(group.title))));
+      group.items.forEach(function (item) {
+        var inner = esc(tr(item.label));
+        if (item.goto) {
+          var btn = el('button', { class: 'sidebar-link', type: 'button', 'data-key': item.goto }, inner);
+          btn.addEventListener('click', function () { goTo(item.goto); });
+          nav.appendChild(btn);
+        } else {
+          nav.appendChild(el('a', { class: 'sidebar-link external', href: item.href }, inner));
+        }
+      });
+    });
+    highlightActive();
+  }
+
+  function highlightActive() {
+    var links = document.querySelectorAll('.sidebar-link[data-key]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle('active', links[i].getAttribute('data-key') === state.activeTab);
+    }
+  }
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    sidebarOverlay.classList.add('open');
+    sidebar.setAttribute('aria-hidden', 'false');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('open');
+    sidebar.setAttribute('aria-hidden', 'true');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  function bindSidebarControls() {
+    hamburger.addEventListener('click', function () {
+      if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+    });
+    document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+    });
+    // external page links close the drawer before navigating
+    var externals = sidebar.querySelectorAll('a[href]');
+    for (var i = 0; i < externals.length; i++) externals[i].addEventListener('click', closeSidebar);
+  }
+
+  function bindGotoButtons() {
+    var nodes = document.querySelectorAll('[data-goto]');
+    for (var i = 0; i < nodes.length; i++) {
+      (function (node) {
+        node.addEventListener('click', function () { goTo(node.getAttribute('data-goto')); });
+      })(nodes[i]);
+    }
+  }
+
+  // ── Scroll-spy: highlight the sidebar link of the section in view ──
+  function onScrollSpy() {
+    var headerH = header ? header.offsetHeight : 0;
+    var probe = headerH + 20;
+    var current = state.activeTab;
+    spyKeys.forEach(function (key) {
+      var s = sections[key];
+      if (s && s.getBoundingClientRect().top <= probe) current = key;
+    });
+    if (current !== state.activeTab) { state.activeTab = current; highlightActive(); }
+  }
+
+  // ── Init ──
+  function renderAll() {
+    applyStaticI18n();
+    renderMethods();
+    renderPillars();
+    renderCertified();
+    renderSteps();
+    renderFaqs();
+    renderFlow();
+    renderSidebar();
+    if (config.showPricingCalculator) {
+      renderCalcMethods();
+      updateCalc();
+    }
+  }
+
+  var langToggle = document.getElementById('langToggle');
+  langToggle && langToggle.addEventListener('click', function () {
+    currentLang = currentLang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    renderAll();
+  });
+
+  applyStaticI18n();
+  renderMethods();
+  renderPillars();
+  renderCertified();
+  renderSteps();
+  renderFaqs();
+  renderFlow();
+  renderSidebar();
+  bindSidebarControls();
+  bindGotoButtons();
+
+  if (config.showPricingCalculator) {
+    renderCalcMethods();
+    bindCalcInputs();
+    updateCalc();
+  } else {
+    document.getElementById('calc-card').classList.add('hidden');
+  }
+
+  var spyTick = false;
+  window.addEventListener('scroll', function () {
+    if (spyTick) return;
+    spyTick = true;
+    window.requestAnimationFrame(function () { onScrollSpy(); spyTick = false; });
+  }, { passive: true });
+
+  if (config.startTab && config.startTab !== 'hero') {
+    setTimeout(function () { goTo(config.startTab); }, 60);
+  }
+})();
+</script>
+</body>
+</html>

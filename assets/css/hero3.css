@@ -1,0 +1,79 @@
+/* Hero 3: fotografia a cobrir sempre o ecrã (portátil e monitor), telemóvel com o ecrã branco e o logo MWay.
+   Carrega depois de hero.css. Tema claro (a fotografia é clara). */
+
+.hero3 { height: 100svh; min-height: 100svh; padding-bottom: 0; background: #c9cacd; }
+
+/* ---------- camadas (fundo, rochas, telemóvel) ---------- */
+.h3-stage { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none;
+  --rw: calc(86cqw - 8px);      /* largura das rochas (antes 100%; ajuste fino: -8px) */
+  --rshift: calc(3cqw + 5px);   /* quanto as rochas passam do bordo direito (mais à direita; ajuste fino: +5px) */
+  --pdown: 4cqw;                       /* descida de referência (o telemóvel usa esta, não muda) */
+  --ph: min(50cqh, 68cqw);             /* altura do telemóvel */
+  --pw: calc(var(--ph) * 480 / 967);   /* largura do telemóvel */
+  --pshift: 3px;                       /* telemóvel afastado para a esquerda para caber o cartão */
+  --pcx: calc(100cqw - var(--rw) + var(--rshift) + .68 * var(--rw) - var(--pshift));  /* centro do telemóvel (x) */
+  --pbottom: calc(.0983 * var(--rw) - var(--pdown));                  /* base do telemóvel */
+  --rdown: calc(var(--pdown) - 3px); } /* rochas: descem menos 3px, ou seja, sobem 3px */
+.h3-bg { z-index: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--bg-pos, 30% 50%); }
+
+/* rochas: mais pequenas, encostadas à direita e a descer; a margem esquerda esbate-se em vez de acabar em corte seco.
+   Em ecrãs largos corta-se a parte vazia de cima, nunca a base. */
+.h3-rocks { z-index: 1; position: absolute; right: calc(-1 * var(--rshift)); bottom: calc(-1 * var(--rdown)); width: var(--rw); height: var(--rocks-h, min(calc(var(--rw) / 3), 58cqh));
+  object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--rocks-fade, 16%)); mask-image: linear-gradient(to right, transparent 0, #000 var(--rocks-fade, 16%)); }
+
+/* telemóvel pequeno, a pousar na laje: centro da laje a 68% da largura das rochas, base na superfície da laje */
+.h3-phone { position: absolute; z-index: 4;
+  left: var(--pcx);
+  bottom: var(--pbottom);
+  height: var(--ph); aspect-ratio: 480 / 967; transform: translateX(-50%); }
+.h3-phone-in { position: relative; width: 100%; height: 100%; container-type: inline-size; }
+.h3-phone-in::before { content: ""; position: absolute; left: -26%; right: -26%; bottom: -3%; height: 8%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 18, 22, calc(.72 * var(--sh-phone, 1))), rgba(14, 18, 22, calc(.28 * var(--sh-phone, 1))) 55%, transparent); filter: blur(6px); }
+.h3-phone-img { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 5px rgba(14, 18, 22, calc(.28 * var(--sh-phone, 1)))) drop-shadow(0 22px 22px rgba(14, 18, 22, calc(.42 * var(--sh-phone, 1)))); }
+/* cartão em pé na laje, à direita do telemóvel; tudo vem das variáveis --c-* (config.json). Os valores por omissão são os do layout aprovado. */
+.h3-card { position: absolute; z-index: 3; width: calc(var(--ph) * var(--c-w, .40));
+  left: calc(var(--pcx) + var(--c-dxpw, .55) * var(--pw) + var(--c-dxpx, 3px));
+  bottom: calc(var(--pbottom) + var(--c-dyph, -.02) * var(--ph) + var(--c-dypx, 0px)); }
+.h3-card::before { content: ""; position: absolute; left: -4%; right: -16%; bottom: -9%; height: 17%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 18, 22, calc(.62 * var(--sh-card, 1))), rgba(14, 18, 22, calc(.22 * var(--sh-card, 1))) 60%, transparent); filter: blur(6px); }
+.h3-card-img { position: relative; display: block; width: 100%; height: auto;
+  transform: perspective(var(--c-persp, 900px)) rotateY(var(--c-ry, -24deg)) rotateZ(var(--c-rz, -1.5deg)); transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 3px rgba(14, 18, 22, calc(.3 * var(--sh-card, 1)))) drop-shadow(0 14px 14px rgba(14, 18, 22, calc(.22 * var(--sh-card, 1)))); }
+
+/* moedas em órbita: posição e profundidade tratadas em hero3.js (z-index 2 atrás do telemóvel, 6 à frente) */
+.h3-coins { position: absolute; inset: 0; z-index: 2; visibility: hidden; }
+.h3-coins.is-ready { visibility: visible; }
+.h3-coin { position: absolute; left: 0; top: 0; display: block; height: auto; will-change: transform; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 12px rgba(14, 18, 22, .32)); }
+
+/* ecrã branco com o logo: posição medida na imagem do telemóvel (480x967) */
+.h3-screen { position: absolute; left: 5.21%; top: 2.07%; width: 89.58%; height: 95.74%; display: grid; place-items: center; }
+.h3-logo { width: var(--logo-w, 59cqw); height: auto; }
+
+/* ---------- navegação (como no esboço: pílula larga, PT redondo, botão) ---------- */
+.hero3 .nav-links { gap: 34px; padding: 6px 34px; border-radius: 999px; color: #2a3326;
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 8px 24px rgba(30, 40, 25, .12), inset 0 1px 0 rgba(255, 255, 255, .9); }
+.hero3 .nav-links a:hover, .hero3 .nav-links a.is-active { color: #0e150b; }
+.lang { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: #1d2619;
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 6px 16px rgba(30, 40, 25, .12); cursor: pointer; transition: background .2s, transform .2s; }
+.lang:hover { background: #fff; transform: translateY(-1px); }
+
+/* ---------- texto ---------- */
+.hero3 .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-top: 0; padding-bottom: 6vh; }
+.hero3 .hero-copy { max-width: 720px; }
+.hero3 h1 { color: #101810; }
+.hero3 .lead { color: #3d4639; }
+.hero3 .btn-outline { background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 900px) {
+  .hero3 .hero-grid { grid-template-columns: 1fr; align-items: start; padding-top: 4vh; }
+  .h3-stage { --rw: 130cqw; --rshift: 12cqw; --pdown: 6cqw; }
+  .h3-stage { --ph: min(34cqh, 60cqw); }
+  .hero3 h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+  .hero3 .lead { max-width: 80%; }
+}
+@media (min-width: 901px) and (max-height: 820px) { .hero3 .hero-grid { padding-bottom: 4vh; } }

@@ -1,0 +1,7 @@
+/* Moedas em SVG (própria ou vectorizada do render). Carrega depois de hero-c.css. */
+.svgcoins .orb.is-coin { width: min(29%, 190px); }
+.coin-svg { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(0,0,0,.38)); animation: float 7s ease-in-out infinite; }
+.svgcoins .orb:nth-child(2) .coin-svg { animation-delay: -2.3s; }
+.svgcoins .orb:nth-child(3) .coin-svg { animation-delay: -4.6s; }
+@media (max-width: 560px) { .svgcoins .orb.is-coin { width: min(34%, 130px); } }
+@media (prefers-reduced-motion: reduce) { .coin-svg { animation: none; } }

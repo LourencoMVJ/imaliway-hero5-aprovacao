@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><title>Laboratório de moedas</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="800" height="800" style="width:800px;height:800px"></canvas>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/js/coin3d.js"></script>
+<script>
+  var q = new URLSearchParams(location.search);
+  Coin3D.create(document.getElementById('c'), {
+    logo: 'assets/designer/tile-icons/' + q.get('logo') + '.png', tint: '#' + q.get('tint'), still: true, size: 800,
+    tilt: [parseFloat(q.get('rx') || -.32), parseFloat(q.get('ry') || .55), parseFloat(q.get('rz') || -.18)]
+  }).then(function () { window.__done = true; }).catch(function (e) { window.__err = String(e); });
+</script></body></html>

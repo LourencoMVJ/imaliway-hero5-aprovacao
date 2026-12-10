@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+    <!-- Utilizadores de telemóvel são sempre encaminhados para a versão mobile -->
+    <script>
+    (function(){var d=document.documentElement;d.style.visibility='hidden';var ua=navigator.userAgent||'';var tablet=/iPad/.test(ua)||(/Android/.test(ua)&&!/Mobile/i.test(ua))||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);var phoneUA=/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|BB10|IEMobile|Opera Mini/i.test(ua);var smallTouch=navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=500;if(!tablet&&(phoneUA||smallTouch)){var root=location.pathname.replace(/[^\/]*$/,'').replace(/[^\/]+\/$/,'');location.replace(root+'mobile/pedido-acesso/');return;}d.style.visibility='';})();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicite acesso à plataforma iMali Way — aceite M-Pesa, e-Mola, mKesh, QR Code e cartões numa só integração." data-i18n-attr="content:metaDesc">
+    <title data-i18n="pageTitle">Pedido de Acesso — iMali Way</title>
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-imali(white).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variaveis.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../components/navbar-components.js?v=3" defer></script>
+</head>
+<body>
+
+    <site-header></site-header>
+
+
+    <!-- ═══════════════════════════════════════
+         HERO DA PÁGINA
+    ═══════════════════════════════════════ -->
+    <header class="page-hero page-hero--access">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <h1 data-i18n="heroH1">Comece a aceitar pagamentos hoje</h1>
+            <p data-i18n="heroP">Preencha o formulário abaixo e a nossa equipa entra em contacto em até 24 horas para activar o seu acesso à IMali Way.</p>
+        </div>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════
+         PROCESSO + BENEFÍCIOS + FORMULÁRIO
+    ═══════════════════════════════════════ -->
+    <section class="section section--access" aria-labelledby="access-heading">
+        <div class="container">
+
+
+            <!-- ── Formulário ── -->
+            <div class="access-grid access-grid--centered">
+
+                <!-- Formulário -->
+                <div class="access-form-wrap reveal">
+                    <div class="section-header">
+                        <h2 data-i18n="formH2">Formulário para solicitar acesso</h2>
+                        <p data-i18n="formSub">Todos os campos marcados com "*" são obrigatórios.</p>
+                    </div>
+
+                    <form class="cform" id="access-form" novalidate>
+
+                        <h3 class="cform-section-title" data-i18n="sec1">Dados da empresa</h3>
+                        <div class="cform-row">
+                            <div class="cform-field">
+                                <label for="af-company" data-i18n="fldCompany">Nome da empresa *</label>
+                                <input type="text" id="af-company" name="empresa" placeholder="Nome do negócio" data-i18n-attr="placeholder:fldCompanyPh" required>
+                            </div>
+                            <div class="cform-field">
+                                <label for="af-nuit" data-i18n="fldNuit">NUIT</label>
+                                <input type="text" id="af-nuit" name="nuit" placeholder="Nº de contribuinte" data-i18n-attr="placeholder:fldNuitPh">
+                            </div>
+                        </div>
+                        <div class="cform-row cform-row-3">
+                            <div class="cform-field">
+                                <label for="af-country" data-i18n="fldCountry">País *</label>
+                                <select id="af-country" name="pais">
+                                    <option value="" disabled selected data-i18n="fldCountryPh">País</option>
+                                    <option data-i18n="optMoz">Moçambique</option>
+                                    <option data-i18n="optZa">África do Sul</option>
+                                    <option data-i18n="optAo">Angola</option>
+                                    <option data-i18n="optNg">Nigéria</option>
+                                    <option data-i18n="optKe">Quénia</option>
+                                    <option data-i18n="optOther">Outro</option>
+                                </select>
+                            </div>
+                            <div class="cform-field">
+                                <label for="af-province" data-i18n="fldProvince">Província / Estado *</label>
+                                <input id="af-province" name="provincia" type="text" placeholder="Província" data-i18n-attr="placeholder:fldProvincePh">
+                            </div>
+                            <div class="cform-field">
+                                <label for="af-city" data-i18n="fldCity">Cidade *</label>
+                                <input id="af-city" name="cidade" type="text" placeholder="Cidade" data-i18n-attr="placeholder:fldCityPh">
+                            </div>
+                        </div>
+                        <div class="cform-row">
+                            <div class="cform-field">
+                                <label for="af-address" data-i18n="fldAddress">Endereço físico *</label>
+                                <input type="text" id="af-address" name="endereco" placeholder="Endereço da empresa" data-i18n-attr="placeholder:fldAddressPh" required>
+                            </div>
+                            <div class="cform-field">
+                                <label for="af-company-phone" data-i18n="fldCompanyPhone">Telefone da empresa *</label>
+                                <input type="tel" id="af-company-phone" name="telefoneEmpresa" placeholder="(+258) 8X XXX XXXX" required>
+                            </div>
+                        </div>
+                        <div class="cform-field">
+                            <label for="af-site" data-i18n="fldSite">Website</label>
+                            <input type="text" id="af-site" name="site" placeholder="https:// ou @perfil" data-i18n-attr="placeholder:fldSitePh">
+                        </div>
+
+                        <h3 class="cform-section-title" data-i18n="sec2">Dados Pessoa de contacto</h3>
+                        <div class="cform-row">
+                            <div class="cform-field">
+                                <label for="af-name" data-i18n="fldContactPerson">Pessoa de contacto *</label>
+                                <input type="text" id="af-name" name="pessoaContacto" placeholder="Nome do responsável" data-i18n-attr="placeholder:fldContactPersonPh" required>
+                            </div>
+                            <div class="cform-field">
+                                <label for="af-phone" data-i18n="fldContactPhone">Telemóvel de contacto *</label>
+                                <input type="tel" id="af-phone" name="telemovelContacto" placeholder="(+258) 8X XXX XXXX" required>
+                            </div>
+                        </div>
+                        <div class="cform-field">
+                            <label for="af-email" data-i18n="fldContactEmail">Email de contacto *</label>
+                            <input type="email" id="af-email" name="emailContacto" placeholder="email@empresa.co.mz" required>
+                        </div>
+
+                        <h3 class="cform-section-title" data-i18n="sec3">Produto / serviço e ramo de actividade</h3>
+                        <div class="cform-field">
+                            <label for="af-message" data-i18n="fldDesc">Breve descrição do produto ou serviço onde pretende utilizar a gateway de pagamentos iMali *</label>
+                            <textarea id="af-message" name="descricao" placeholder="Descreva o produto ou serviço..." data-i18n-attr="placeholder:fldDescPh" required></textarea>
+                        </div>
+
+                        <div class="cform-field">
+                            <label data-i18n="fldRamo">Ramo de actividade *</label>
+                            <div class="cform-checkbox-group" id="af-ramo-group" role="radiogroup" aria-label="Ramo de actividade">
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Loja online"><span data-i18n="ramo1">Loja online</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Alimentação e bebidas"><span data-i18n="ramo2">Alimentação e bebidas</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Transportes"><span data-i18n="ramo3">Transportes</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Sites comércio electrónico vários produtos"><span data-i18n="ramo4">Sites comércio electrónico vários produtos</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Serviços públicos"><span data-i18n="ramo5">Serviços públicos</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Saúde"><span data-i18n="ramo6">Saúde</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Gateway de pagamentos"><span data-i18n="ramoGw">Gateway de pagamentos</span></label>
+                                <label class="cform-checkbox"><input type="radio" name="ramo" value="Outros" id="af-ramo-outros"><span data-i18n="ramo7">Outros</span></label>
+                            </div>
+                            <div class="cform-field cform-field-conditional" id="af-ramo-outros-wrap" hidden>
+                                <label for="af-ramo-outros-text" data-i18n="fldRamoOutros">Especifique o ramo de actividade *</label>
+                                <input type="text" id="af-ramo-outros-text" name="ramoOutros" placeholder="Qual é o ramo de actividade?" data-i18n-attr="placeholder:fldRamoOutrosPh">
+                            </div>
+                        </div>
+
+                        <div class="cform-consent">
+                            <input type="checkbox" id="af-consent" name="consent" required>
+                            <label for="af-consent" data-i18n-html="consentLabel">
+                                Aceito os <a href="../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Termos e Condições</a> e a
+                                <a href="../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da Paytek. *
+                            </label>
+                        </div>
+
+                        <div class="cform-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+                            <label>Não preencher <input type="text" name="hp" id="af-hp" tabindex="-1" autocomplete="off"></label>
+                        </div>
+
+                        <div class="h-captcha cform-captcha" data-sitekey="__HCAPTCHA_SITE_KEY__" style="margin:0 0 16px"></div>
+
+                        <p class="cform-status" id="form-status" role="status" aria-live="polite" hidden></p>
+
+                        <button type="submit" class="btn-submit" id="form-submit">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            <span data-i18n="submitBtn">Solicitar Acesso</span>
+                        </button>
+                        <dialog class="docs-modal" id="docs-modal" aria-labelledby="docs-title">
+                            <h3 class="docs-modal__title" id="docs-title" data-i18n="sec4">Documentos necessários</h3>
+                            <p class="cform-hint" data-i18n="docHint">Todos os documentos são obrigatórios. Formatos aceites: PDF, JPG ou PNG, até 3 MB cada.</p>
+                        <div class="cform-field">
+                            <label for="af-doc-constituicao" data-i18n="docConstituicao">Publicação da constituição da empresa *</label>
+                            <input type="file" id="af-doc-constituicao" name="docConstituicao" class="cform-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                        </div>
+                        <div class="cform-field">
+                            <label for="af-doc-certidao" data-i18n="docCertidao">Certidão comercial *</label>
+                            <input type="file" id="af-doc-certidao" name="docCertidao" class="cform-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                        </div>
+                        <div class="cform-field">
+                            <label for="af-doc-nuit" data-i18n="docNuit">NUIT da empresa *</label>
+                            <input type="file" id="af-doc-nuit" name="docNuit" class="cform-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                        </div>
+                        <div class="cform-field">
+                            <label for="af-doc-id" data-i18n="docIdentificacao">Documento de identificação do responsável da empresa *</label>
+                            <input type="file" id="af-doc-id" name="docIdentificacao" class="cform-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                        </div>
+                            <p class="cform-status" id="docs-status" role="alert" hidden></p>
+                            <div class="docs-modal__actions">
+                                <button type="button" class="btn-ghost" id="docs-cancel" data-i18n="docsCancel">Cancelar</button>
+                                <button type="button" class="btn-submit" id="docs-confirm"><span data-i18n="docsConfirm">Enviar pedido</span></button>
+                            </div>
+                        </dialog>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         FOOTER (igual ao usado em index.html)
+    ═══════════════════════════════════════ -->
+    <footer class="footer3" aria-label="Rodapé">
+      <div class="footer3-top">
+        <div class="footer3-brand">
+          <a href="#" class="footer3-logo" onclick="return false;">
+            <img src="../assets/designer/Logo MWay dark.png" alt="iMali Way" style="height:28px;width:auto;display:block;">
+          </a>
+          <p class="footer3-desc" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+          <div class="footer3-socials">
+            <a href="https://www.facebook.com/imalimoz/" class="footer3-soc" aria-label="Facebook" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="https://mz.linkedin.com/company/imalimoz" class="footer3-soc" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com/imalimoz?igsh=MWN1ZGxvNDI2a2FlcQ==" class="footer3-soc" aria-label="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://wa.me/258846002000" class="footer3-soc" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          </div>
+        </div>
+        <!-- LEGAL -->
+        <div class="footer3-col">
+          <div class="footer3-col-h" data-i18n="footerLegalH">LEGAL</div>
+          <a href="../Termos%20e%20condico/termos.html" class="footer3-lnk" data-i18n-html="footerLegal1">Termos e Condições</a>
+          <a href="../Termos%20e%20condico/privacidade.html" class="footer3-lnk" data-i18n-html="footerLegal2">Política de Privacidade</a>
+          <a href="../Termos%20e%20condico/privacidade.html#seguranca" class="footer3-lnk" data-i18n-html="footerLegal3">Política de Segurança de Informação</a>
+        </div>
+        <!-- CONTACTE-NOS -->
+        <div class="footer3-col">
+          <div class="footer3-col-h" data-i18n="footerContactH">CONTACTE-NOS</div>
+          <span class="footer3-lnk" data-i18n-html="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo</span>
+          <a href="#" class="footer3-lnk" onclick="return false;" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</a>
+          <a href="#" class="footer3-lnk" onclick="return false;">Email: info@paytekafrica.com</a>
+        </div>
+      </div>
+      <div class="footer3-bottom">
+        <p class="footer3-copy" data-i18n="footerCopy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+        <p class="footer3-reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+      </div>
+    </footer>
+
+    <script>
+    window.I18N_STRINGS = {
+      pt: {
+        pageTitle: 'Pedido de Acesso — iMali Way',
+        metaDesc: 'Solicite acesso à plataforma iMali Way — aceite M-Pesa, e-Mola, mKesh, QR Code e cartões numa só integração.',
+        heroH1: 'Comece a aceitar pagamentos hoje',
+        heroP: 'Preencha o formulário abaixo e a nossa equipa entra em contacto em até 24 horas para activar o seu acesso à IMali Way.',
+        formH2: 'Formulário para solicitar acesso',
+        formSub: 'Todos os campos marcados com "*" são obrigatórios.',
+        sec1: 'Dados da empresa',
+        fldCompany: 'Nome da empresa *', fldCompanyPh: 'Nome do negócio',
+        fldNuit: 'NUIT', fldNuitPh: 'Nº de contribuinte',
+        fldCountry: 'País *', fldCountryPh: 'País',
+        optMoz: 'Moçambique', optZa: 'África do Sul', optAo: 'Angola', optNg: 'Nigéria', optKe: 'Quénia', optOther: 'Outro',
+        fldProvince: 'Província / Estado *', fldProvincePh: 'Província',
+        fldCity: 'Cidade *', fldCityPh: 'Cidade',
+        fldAddress: 'Endereço físico *', fldAddressPh: 'Endereço da empresa',
+        fldCompanyPhone: 'Telefone da empresa *',
+        fldSite: 'Website', fldSitePh: 'https:// ou @perfil',
+        sec2: 'Dados Pessoa de contacto',
+        fldContactPerson: 'Pessoa de contacto *', fldContactPersonPh: 'Nome do responsável',
+        fldContactPhone: 'Telemóvel de contacto *',
+        fldContactEmail: 'Email de contacto *',
+        sec3: 'Produto / serviço e ramo de actividade',
+        fldDesc: 'Breve descrição do produto ou serviço onde pretende utilizar a gateway de pagamentos iMali *',
+        fldDescPh: 'Descreva o produto ou serviço...',
+        fldRamo: 'Ramo de actividade *',
+        ramo1: 'Loja online', ramo2: 'Alimentação e bebidas', ramo3: 'Transportes',
+        ramo4: 'Sites comércio electrónico vários produtos', ramo5: 'Serviços públicos',
+        ramo6: 'Saúde', ramoGw: 'Gateway de pagamentos', ramo7: 'Outros',
+        sec4: 'Documentos necessários',
+        docHint: 'Todos os documentos são obrigatórios. Formatos aceites: PDF, JPG ou PNG, até 3 MB cada.',
+        docConstituicao: 'Publicação da constituição da empresa *',
+        docCertidao: 'Certidão comercial *',
+        docNuit: 'NUIT da empresa *',
+        docIdentificacao: 'Documento de identificação do responsável da empresa *',
+        docsConfirm: 'Enviar pedido', docsCancel: 'Cancelar',
+        errDocs: 'Anexe os 4 documentos obrigatórios (PDF, JPG ou PNG, até 3 MB cada).',
+        errDocType: 'Formato inválido. Use PDF, JPG ou PNG.',
+        errDocSize: 'O ficheiro excede 3 MB.',
+        fldRamoOutros: 'Especifique o ramo de actividade *', fldRamoOutrosPh: 'Qual é o ramo de actividade?',
+        consentLabel: 'Aceito os <a href="../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Termos e Condições</a> e a\n                                <a href="../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da Paytek. *',
+        submitBtn: 'Solicitar Acesso',
+        submitSending: 'A enviar…', submitSent: 'Pedido enviado ✓',
+        errValidation: 'Verifique os campos assinalados e tente novamente.',
+        errRate: 'Demasiados pedidos. Tente novamente dentro de uma hora.',
+        errCaptcha: 'Confirme que não é um robô e tente novamente.',
+        errSend: 'Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone.',
+        errNetwork: 'Sem ligação ao servidor. Verifique a sua internet e tente novamente.',
+        okMsg: 'Recebemos o seu pedido. A nossa equipa entra em contacto em até 24 horas.',
+        footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+        footerLegalH: 'LEGAL',
+        footerLegal1: 'Termos e Condições',
+        footerLegal2: 'Política de Privacidade',
+        footerLegal3: 'Política de Segurança de Informação',
+        footerContactH: 'CONTACTE-NOS',
+        footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo',
+        footerPhone: 'Telefone: (+258) 84 600 2000',
+        footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+        footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique'
+      },
+      en: {
+        pageTitle: 'Request Access — iMali Way',
+        metaDesc: 'Request access to the iMali Way platform — accept M-Pesa, e-Mola, mKesh, QR Code and cards through a single integration.',
+        heroH1: 'Start accepting payments today',
+        heroP: 'Fill in the form below and our team will get in touch within 24 hours to activate your iMali Way access.',
+        formH2: 'Request access form',
+        formSub: 'All fields marked with "*" are required.',
+        sec1: 'Company details',
+        fldCompany: 'Company name *', fldCompanyPh: 'Business name',
+        fldNuit: 'Tax ID (NUIT)', fldNuitPh: 'Taxpayer number',
+        fldCountry: 'Country *', fldCountryPh: 'Country',
+        optMoz: 'Mozambique', optZa: 'South Africa', optAo: 'Angola', optNg: 'Nigeria', optKe: 'Kenya', optOther: 'Other',
+        fldProvince: 'Province / State *', fldProvincePh: 'Province',
+        fldCity: 'City *', fldCityPh: 'City',
+        fldAddress: 'Physical address *', fldAddressPh: 'Company address',
+        fldCompanyPhone: 'Company phone *',
+        fldSite: 'Website', fldSitePh: 'https:// or @handle',
+        sec2: 'Contact person details',
+        fldContactPerson: 'Contact person *', fldContactPersonPh: 'Manager\'s name',
+        fldContactPhone: 'Contact mobile number *',
+        fldContactEmail: 'Contact email *',
+        sec3: 'Product / service and business sector',
+        fldDesc: 'Brief description of the product or service where you plan to use the iMali payment gateway *',
+        fldDescPh: 'Describe the product or service...',
+        fldRamo: 'Business sector *',
+        ramo1: 'Online store', ramo2: 'Food and beverages', ramo3: 'Transport',
+        ramo4: 'Multi-product e-commerce sites', ramo5: 'Public services',
+        ramo6: 'Health', ramoGw: 'Payment gateway', ramo7: 'Other',
+        sec4: 'Required documents',
+        docHint: 'All documents are mandatory. Accepted formats: PDF, JPG or PNG, up to 3 MB each.',
+        docConstituicao: 'Company incorporation notice (publication) *',
+        docCertidao: 'Commercial registry certificate *',
+        docNuit: 'Company tax ID (NUIT) document *',
+        docIdentificacao: 'ID document of the company representative *',
+        docsConfirm: 'Submit request', docsCancel: 'Cancel',
+        errDocs: 'Attach the 4 required documents (PDF, JPG or PNG, up to 3 MB each).',
+        errDocType: 'Invalid format. Use PDF, JPG or PNG.',
+        errDocSize: 'The file exceeds 3 MB.',
+        fldRamoOutros: 'Specify the business sector *', fldRamoOutrosPh: 'What is the business sector?',
+        consentLabel: 'I accept Paytek\'s <a href="../Termos%20e%20condico/termos.html" target="_blank" rel="noopener">Terms and Conditions</a> and\n                                <a href="../Termos%20e%20condico/privacidade.html" target="_blank" rel="noopener">Privacy Policy</a>. *',
+        submitBtn: 'Request Access',
+        submitSending: 'Sending…', submitSent: 'Request sent ✓',
+        errValidation: 'Please check the highlighted fields and try again.',
+        errRate: 'Too many requests. Please try again in an hour.',
+        errCaptcha: 'Please confirm you are not a robot and try again.',
+        errSend: 'We could not send your request. Please try again or contact us by phone.',
+        errNetwork: 'Cannot reach the server. Check your connection and try again.',
+        okMsg: 'We received your request. Our team will contact you within 24 hours.',
+        footerDesc: 'Paytek\'s payment gateway.<br>Regulated by the Bank of Mozambique.',
+        footerLegalH: 'LEGAL',
+        footerLegal1: 'Terms and Conditions',
+        footerLegal2: 'Privacy Policy',
+        footerLegal3: 'Information Security Policy',
+        footerContactH: 'CONTACT US',
+        footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor,<br>Door 8, Maputo',
+        footerPhone: 'Phone: (+258) 84 600 2000',
+        footerCopy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+        footerReg: 'Financial service regulated by the Bank of Mozambique'
+      }
+    };
+    </script>
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    <script src="js/script.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+</body>
+</html>

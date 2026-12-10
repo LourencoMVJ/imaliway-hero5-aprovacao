@@ -1,0 +1,44 @@
+/* Vidro simples (sem refracção): ladrilhos translúcidos, desfoque, luz de cima à esquerda.
+   Carrega depois de hero.css. Só mexe nos ladrilhos (.tile), não na estrutura. */
+
+/* cores vivas, uma por marca */
+.t1 { --tint: #0a7cff; --tint2: #29d3ff; }   /* PayPal  azul eléctrico */
+.t2 { --tint: #ff2d2d; --tint2: #ff7a45; }   /* M-Pesa  vermelho */
+.t3 { --tint: #ff6a00; --tint2: #ffb21f; }   /* e-Mola  laranja */
+.t4 { --tint: #00b38f; --tint2: #7be04a; }   /* mKesh   verde-azulado a lima */
+.t5 { --tint: #2a47ff; --tint2: #7a5cff; }   /* Visa    azul-índigo */
+
+.tile {
+  --wash: 100%;                               /* quanto da cor da marca atravessa o vidro */
+  border-radius: 40%;                            /* quase círculo, ainda "ícone de app" */
+  background:
+    radial-gradient(60% 45% at 18% 8%, rgba(255,255,255,.4), rgba(255,255,255,0) 62%),             /* luz principal */
+    radial-gradient(60% 50% at 88% 96%, color-mix(in srgb, var(--tint2, var(--tint)) 85%, #fff 15%), transparent 72%), /* luz difusa que atravessa o vidro */
+    linear-gradient(155deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,.05) 100%),
+    linear-gradient(150deg, color-mix(in srgb, var(--tint) var(--wash), transparent), color-mix(in srgb, var(--tint2, var(--tint)) calc(var(--wash) - 6%), transparent));
+  -webkit-backdrop-filter: blur(22px) saturate(2.1) brightness(1.1); backdrop-filter: blur(22px) saturate(2.1) brightness(1.1);
+  box-shadow:
+    inset 0 2px 1px -1px rgba(255,255,255,.9),            /* fio de luz no topo */
+    inset 0 -2px 2px -1px color-mix(in srgb, var(--tint2, var(--tint)) 60%, #fff), /* luz de regresso em baixo */
+    inset 0 0 22px rgba(255,255,255,.14),                 /* brilho interior suave */
+    inset 0 -20px 30px -12px color-mix(in srgb, var(--tint) 45%, transparent),
+    0 22px 40px -8px color-mix(in srgb, var(--tint) 36%, rgba(0,0,0,.38)),
+    0 3px 8px rgba(0,0,0,.2);
+}
+[data-theme="light"] .tile { --wash: 100%; }
+
+.tile::before {                                   /* reflexo curvo no topo */
+  left: 11%; right: 11%; top: 4.5%; height: 36%; border-radius: 50% 50% 60% 60% / 70% 70% 45% 45%;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.04));
+  opacity: .78;
+}
+.tile::after {                                    /* aro de luz: forte em cima à esquerda, apaga-se, regressa em baixo à direita */
+  inset: 0; opacity: 1; padding: 1.6px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from 215deg at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,.12) 22%, rgba(255,255,255,.05) 48%, rgba(255,255,255,.45) 72%, rgba(255,255,255,.95));
+  background-image: conic-gradient(from 215deg at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,.12) 22%, rgba(255,255,255,.05) 48%, rgba(255,255,255,.45) 72%, rgba(255,255,255,.95));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ico { filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.28)); opacity: 1; }
+.tile-name { text-shadow: 0 1px 5px rgba(0,0,0,.4); }
+@media (prefers-reduced-transparency: reduce) { .tile { -webkit-backdrop-filter: none; backdrop-filter: none; --wash: 70%; } }

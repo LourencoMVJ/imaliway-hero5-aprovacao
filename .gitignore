@@ -1,0 +1,18 @@
+.vscode
+graphify-out
+.graphify_python
+.graphify_uncached.txt
+.claude
+.obsidian
+# mailer (backend do formulario)
+mailer/.env
+mailer/vendor/
+mailer/.phpunit.cache/
+mailer/storage/requests/*
+mailer/storage/ratelimit/*
+mailer/storage/*.log
+!mailer/storage/**/.gitkeep
+mailer/storage/ratelimit-global/*
+mailer/storage/contacts/*
+mailer/storage/ratelimit-contact/*
+mailer/storage/ratelimit-global-contact/*

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Termos e Condições de Utilização da plataforma, API e dashboard da IMaliWay." data-i18n-attr="content:metaDesc">
+    <title data-i18n="pageTitle">Termos e Condições — IMaliWay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="legal.css">
+    <script src="/components/navbar-components.js?v=3" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">Saltar para o conteúdo principal</a>
+    <site-header></site-header>
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Localização">
+                <a href="/index.html" data-i18n="bcHome">Início</a>
+                <span aria-hidden="true">›</span>
+                <a href="legal.html" data-i18n="bcLegal">Legal</a>
+                <span aria-hidden="true">›</span>
+                <span aria-current="page" data-i18n="bcTermos">Termos e Condições</span>
+            </nav>
+            <h1 data-i18n="heroH1">Termos e Condições de Utilização</h1>
+            <p data-i18n="heroP">Regras de acesso e utilização da plataforma, API, dashboard e sandbox da IMaliWay.</p>
+            <span class="hero-meta" data-i18n="heroMeta">Actualizado em Agosto de 2026</span>
+        </div>
+    </header>
+    <main id="main-content">
+        <section class="section">
+            <div class="container">
+                <div class="legal-layout">
+                    <aside class="legal-toc" aria-label="Índice do documento">
+                        <p data-i18n="tocLabel">Neste documento</p>
+                        <nav>
+            <a href="#objecto" data-i18n="toc1">Objecto</a>
+            <a href="#aceitacao" data-i18n="toc2">Aceitação dos termos</a>
+            <a href="#descricao" data-i18n="toc3">Descrição do serviço</a>
+            <a href="#registo" data-i18n="toc4">Registo, conta e chaves de API</a>
+            <a href="#uso-api" data-i18n="toc5">Uso aceitável da API e do ambiente de sandbox</a>
+            <a href="#kyc" data-i18n="toc6">Verificação de identidade e da empresa (KYC/KYB)</a>
+            <a href="#aml" data-i18n="toc7">Prevenção de branqueamento de capitais e financiamento do terrorismo</a>
+            <a href="#taxas" data-i18n="toc8">Taxas, liquidação e facturação</a>
+            <a href="#disponibilidade" data-i18n="toc9">Disponibilidade do serviço e SLA</a>
+            <a href="#responsabilidade-comerciante" data-i18n="toc10">Responsabilidade do Comerciante perante os seus clientes finais</a>
+            <a href="#reclamacoes" data-i18n="toc11">Reclamações e resolução de litígios</a>
+            <a href="#propriedade" data-i18n="toc12">Propriedade intelectual</a>
+            <a href="#limitacao" data-i18n="toc13">Limitação de responsabilidade</a>
+            <a href="#suspensao" data-i18n="toc14">Suspensão e encerramento de conta ou acesso à API</a>
+            <a href="#alteracoes" data-i18n="toc15">Alterações aos termos</a>
+            <a href="#lei" data-i18n="toc16">Lei aplicável e foro</a>
+            <a href="#contactos" data-i18n="toc17">Contactos</a>
+                        </nav>
+                    </aside>
+                    <div class="legal-prose">
+                        <p class="legal-meta" data-i18n="legalMeta">Última actualização: Agosto de 2026 · Aplica-se à plataforma, API, dashboard e sandbox da IMaliWay</p>
+                    <h2 id="objecto" data-i18n="h1">1. Objecto</h2>
+                    <p data-i18n="p_objecto">Os presentes Termos e Condições regulam o acesso e a utilização da plataforma IMaliWay — incluindo o sítio institucional, a API, o dashboard de gestão e o ambiente de sandbox — disponibilizada pela Paytek, Lda. (doravante "Paytek" ou "IMaliWay"), por parte de empresas, developers e demais utilizadores (doravante "Utilizador" ou "Comerciante").</p>
+
+                    <h2 id="aceitacao" data-i18n="h2">2. Aceitação dos termos</h2>
+                    <p data-i18n="p_aceitacao">Ao criar uma conta, gerar chaves de API ou utilizar qualquer funcionalidade da IMaliWay, o Utilizador declara ter lido, compreendido e aceite integralmente os presentes Termos. Caso não concorde, deve abster-se de utilizar os serviços.</p>
+
+                    <h2 id="descricao" data-i18n="h3">3. Descrição do serviço</h2>
+                    <p data-i18n="p_descricao1">A IMaliWay é uma gateway de pagamentos que permite a empresas e developers integrar, através de uma única API, os seguintes métodos de pagamento:</p>
+                    <ul>
+                        <li>M-Pesa</li>
+                        <li>e-Mola</li>
+                        <li>mKesh</li>
+                        <li>QR Code</li>
+                        <li data-i18n="li_paylink">Link de Pagamento</li>
+                    </ul>
+                    <p data-i18n-html="p_descricao2">O serviço inclui ainda: dashboard de gestão de transacções, ambiente de sandbox para testes, notificações via webhooks, e documentação técnica de integração. A IMaliWay opera como agregador de pagamentos licenciado pelo Banco de Moçambique, ao abrigo da Licença nº <span class="todo">TODO</span> detida pela Paytek.</p>
+
+                    <h2 id="registo" data-i18n="h4">4. Registo, conta e chaves de API</h2>
+                    <p data-i18n="p_registo1">4.1. Para aceder à API em ambiente de produção, o Utilizador deve criar uma conta e completar o processo de verificação da empresa (KYB), fornecendo dados verdadeiros, exactos e actualizados.</p>
+                    <p data-i18n="p_registo2">4.2. Após aprovação, são geradas chaves de API (pública e secreta) exclusivas do Utilizador, para autenticação de pedidos à API.</p>
+                    <p data-i18n="p_registo3">4.3. O Utilizador é o único responsável pela confidencialidade das suas chaves de API e credenciais de acesso, bem como por toda a actividade realizada através da sua conta ou API.</p>
+                    <p data-i18n="p_registo4">4.4. Em caso de suspeita de compromisso de uma chave de API, o Utilizador deve solicitar de imediato a sua revogação e substituição através do dashboard ou por contacto com o suporte.</p>
+
+                    <h2 id="uso-api" data-i18n="h5">5. Uso aceitável da API e do ambiente de sandbox</h2>
+                    <p data-i18n-html="p_uso1">5.1. O ambiente de <strong>sandbox</strong> destina-se exclusivamente a testes de integração, não devendo ser utilizado para processar transacções reais.</p>
+                    <p data-i18n-html="p_uso2">5.2. O acesso à API em <strong>produção</strong> está sujeito a limites de utilização (rate limits), cujos valores concretos são comunicados na documentação técnica.</p>
+                    <p data-i18n="p_uso3">5.3. É expressamente proibido: tentar contornar limites de utilização; efectuar chamadas automatizadas com intuito de sobrecarregar a infra-estrutura; utilizar a API para fins ilícitos, fraudulentos ou lesivos de terceiros; ou aceder indevidamente a dados, contas ou transacções de outros Utilizadores.</p>
+                    <p data-i18n="p_uso4">5.4. A IMaliWay reserva-se o direito de limitar, suspender ou revogar o acesso à API em caso de utilização abusiva, sem prejuízo do direito de indemnização por danos causados.</p>
+
+                    <h2 id="kyc" data-i18n="h6">6. Verificação de identidade e da empresa (KYC/KYB)</h2>
+                    <p data-i18n="p_kyc1">6.1. Para utilização dos serviços de pagamento, a Paytek exige a realização de um processo de verificação de identidade dos representantes da empresa ("Conheça o Seu Cliente" / KYC) e de verificação do negócio ("Conheça o Seu Negócio" / KYB), em cumprimento das obrigações regulatórias do Banco de Moçambique em matéria de prevenção de branqueamento de capitais e financiamento do terrorismo (AML/CFT).</p>
+                    <p data-i18n="p_kyc2">6.2. O Utilizador consente expressamente na recolha e verificação de documentos de identificação, documentos societários, dados biométricos quando aplicável, e demais informação necessária a este processo, nos termos definidos na Política de Privacidade.</p>
+                    <p data-i18n="p_kyc3">6.3. A Paytek reserva-se o direito de recusar, limitar ou suspender o acesso à API a Utilizadores que não completem o processo de KYC/KYB ou cuja informação não possa ser validada.</p>
+
+                    <h2 id="aml" data-i18n="h7">7. Prevenção de branqueamento de capitais e financiamento do terrorismo</h2>
+                    <p data-i18n="p_aml1">7.1. A Paytek implementa políticas e procedimentos de prevenção de branqueamento de capitais e financiamento do terrorismo (AML/CFT), em conformidade com a regulamentação aplicável do Banco de Moçambique, aplicáveis a todas as transacções processadas através da IMaliWay.</p>
+                    <p data-i18n="p_aml2">7.2. A Paytek monitoriza as transacções processadas via API para detecção de actividade suspeita e reserva-se o direito de reportar às autoridades competentes qualquer operação que suscite indícios de branqueamento de capitais, fraude ou financiamento do terrorismo, nos termos da lei.</p>
+                    <p data-i18n="p_aml3">7.3. O Utilizador compromete-se a não utilizar a IMaliWay para qualquer finalidade relacionada com branqueamento de capitais, financiamento do terrorismo, ou qualquer outra actividade financeira ilícita, e a implementar, do seu lado, mecanismos razoáveis de prevenção de fraude perante os seus próprios clientes finais.</p>
+
+                    <h2 id="taxas" data-i18n="h8">8. Taxas, liquidação e facturação</h2>
+                    <p data-i18n-html="p_taxas">As taxas aplicáveis a cada método de pagamento, os prazos de liquidação (D+1/D+2, consoante o plano) e as condições de facturação encontram-se detalhados na página de <a href="/index.html#tarifario">Preços</a>, que faz parte integrante destes Termos. A Paytek pode alterar as taxas mediante aviso prévio nos termos aí indicados.</p>
+
+                    <h2 id="disponibilidade" data-i18n="h9">9. Disponibilidade do serviço e SLA</h2>
+                    <p data-i18n="p_sla1">9.1. A Paytek envida os melhores esforços para assegurar a disponibilidade e o correcto funcionamento da API, do dashboard e da documentação, não garantindo, contudo, a ausência de interrupções, erros, latência ou falhas técnicas, incluindo as resultantes de indisponibilidade das operadoras de pagamento (M-Pesa, e-Mola, mKesh) ou de terceiros.</p>
+                    <p data-i18n="p_sla2">9.2. Manutenções programadas serão, sempre que possível, comunicadas com antecedência através do dashboard, documentação ou página de estado da API.</p>
+
+                    <h2 id="responsabilidade-comerciante" data-i18n="h10">10. Responsabilidade do Comerciante perante os seus clientes finais</h2>
+                    <p data-i18n="p_resp1">10.1. O Comerciante é o único responsável pela relação comercial com os seus próprios clientes finais, incluindo política de reembolsos, disputas, atendimento ao cliente e cumprimento da legislação aplicável ao seu sector de actividade.</p>
+                    <p data-i18n="p_resp2">10.2. A IMaliWay actua exclusivamente como infra-estrutura técnica de processamento de pagamentos, não sendo parte na relação comercial subjacente entre o Comerciante e o seu cliente final.</p>
+
+                    <h2 id="reclamacoes" data-i18n="h11">11. Reclamações e resolução de litígios</h2>
+                    <p data-i18n-html="p_rec1">11.1. O Utilizador que pretenda apresentar uma reclamação relativa aos serviços IMaliWay pode fazê-lo através do canal de contacto oficial: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a>.</p>
+                    <p data-i18n="p_rec2">11.2. A Paytek compromete-se a acusar recepção da reclamação em prazo razoável e a analisar e responder de acordo com os procedimentos internos de tratamento de reclamações.</p>
+                    <p data-i18n="p_rec3">11.3. Caso a reclamação não seja resolvida satisfatoriamente, o Utilizador mantém o direito de recorrer às instâncias competentes, incluindo o Banco de Moçambique, na qualidade de entidade reguladora, ou aos tribunais moçambicanos competentes.</p>
+
+                    <h2 id="propriedade" data-i18n="h12">12. Propriedade intelectual</h2>
+                    <p data-i18n="p_prop1">12.1. Todo o conteúdo da plataforma — incluindo marca, logótipo, textos, gráficos, código-fonte, SDKs, documentação técnica e design — é propriedade da Paytek ou dos seus licenciadores, sendo protegido pela legislação aplicável de propriedade intelectual.</p>
+                    <p data-i18n="p_prop2">12.2. É concedida ao Utilizador uma licença limitada, não exclusiva e revogável para utilizar a API e os SDKs exclusivamente para efeitos de integração dos seus próprios serviços com a IMaliWay. É proibida a reprodução, distribuição ou utilização comercial de qualquer outro conteúdo sem autorização prévia e escrita da Paytek.</p>
+
+                    <h2 id="limitacao" data-i18n="h13">13. Limitação de responsabilidade</h2>
+                    <p data-i18n="p_lim">A Paytek não se responsabiliza por danos indirectos, lucros cessantes ou perdas resultantes de utilização indevida da API pelo Utilizador ou por terceiros, de indisponibilidade de operadoras de pagamento parceiras, ou de incumprimento pelo Utilizador dos presentes Termos, nos limites permitidos pela lei moçambicana aplicável.</p>
+
+                    <h2 id="suspensao" data-i18n="h14">14. Suspensão e encerramento de conta ou acesso à API</h2>
+                    <p data-i18n="p_susp">A Paytek reserva-se o direito de suspender ou revogar o acesso à API e/ou encerrar contas que violem os presentes Termos, a legislação aplicável, ou que apresentem indícios de fraude ou branqueamento de capitais, sem prejuízo de comunicação às autoridades competentes quando exigido por lei.</p>
+
+                    <h2 id="alteracoes" data-i18n="h15">15. Alterações aos termos</h2>
+                    <p data-i18n="p_alt">A Paytek pode alterar os presentes Termos a qualquer momento, sendo a versão actualizada publicada nesta página com indicação da data de revisão. Alterações materiais serão comunicadas aos Utilizadores registados com antecedência razoável.</p>
+
+                    <h2 id="lei" data-i18n="h16">16. Lei aplicável e foro</h2>
+                    <p data-i18n="p_lei">Os presentes Termos regem-se pela legislação da República de Moçambique, sendo competente o foro da Cidade de Maputo para dirimir quaisquer litígios.</p>
+
+                    <h2 id="contactos" data-i18n="h17">17. Contactos</h2>
+                    <p data-i18n-html="p_contactos">Para questões relacionadas com estes Termos: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a> | <a href="tel:+258846002000">(+258) 84 600 2000</a> | Av. Agostinho Neto, nº <span class="todo">TODO</span>, Maputo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer3" aria-label="Rodapé">
+        <div class="footer3-top">
+            <div class="footer3-brand">
+                <a href="/" class="footer3-logo" aria-label="IMaliWay — Início">
+                    <img src="/assets/designer/Logo MWay dark.png" alt="iMali Way" style="height:28px;width:auto;display:block;">
+                </a>
+                <p class="footer3-desc" data-i18n-html="footerDesc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+                <div class="footer3-socials">
+                    <a href="https://www.facebook.com/imalimoz/" class="footer3-soc" aria-label="Facebook" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                    <a href="https://mz.linkedin.com/company/imalimoz" class="footer3-soc" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    <a href="https://www.instagram.com/imalimoz?igsh=MWN1ZGxvNDI2a2FlcQ==" class="footer3-soc" aria-label="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a href="https://wa.me/258846002000" class="footer3-soc" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                </div>
+            </div>
+            <!-- PRODUTO — oculto (MVP), tal como em index.html -->
+            <div class="footer3-col" style="display:none"><div class="footer3-col-h">PRODUTO</div><a href="#" class="footer3-lnk" onclick="return false;">Métodos de Pagamento</a><a href="#" class="footer3-lnk" onclick="return false;">Soluções</a><a href="#" class="footer3-lnk" onclick="return false;">Sandbox</a><a href="#" class="footer3-lnk" onclick="return false;">Como Funciona</a></div>
+            <!-- DEVELOPERS — oculto (MVP), tal como em index.html -->
+            <div class="footer3-col" style="display:none"><div class="footer3-col-h">DEVELOPERS</div><a href="#" class="footer3-lnk" onclick="return false;">Documentação</a><a href="#" class="footer3-lnk" onclick="return false;">API Reference</a><a href="#" class="footer3-lnk" onclick="return false;">SDKs</a><a href="#" class="footer3-lnk" onclick="return false;">Webhooks</a></div>
+            <!-- LEGAL -->
+            <div class="footer3-col">
+                <div class="footer3-col-h" data-i18n="footerLegalH">LEGAL</div>
+                <a href="termos.html" class="footer3-lnk" aria-current="page" data-i18n="footerLegal1">Termos e Condições</a>
+                <a href="privacidade.html" class="footer3-lnk" data-i18n="footerLegal2">Política de Privacidade</a>
+                <a href="cookies.html" class="footer3-lnk" data-i18n="footerLegal3">Política de Cookies</a>
+                <a href="compliance.html" class="footer3-lnk" data-i18n="footerLegal4">Compliance e Licenciamento</a>
+            </div>
+            <!-- CONTACTE-NOS -->
+            <div class="footer3-col">
+                <div class="footer3-col-h" data-i18n="footerContactH">CONTACTE-NOS</div>
+                <span class="footer3-lnk" data-i18n-html="footerAddress">Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo</span>
+                <a href="tel:+258846002000" class="footer3-lnk" data-i18n="footerPhone">Telefone: (+258) 84 600 2000</a>
+                <a href="mailto:info@paytekafrica.com" class="footer3-lnk">Email: info@paytekafrica.com</a>
+            </div>
+        </div>
+        <div class="footer3-bottom">
+            <p class="footer3-copy">© <span id="year"></span><span data-i18n="footerCopySuffix"> IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</span></p>
+            <p class="footer3-reg" data-i18n="footerReg">Serviço Financeiro Regulado pelo Banco de Moçambique</p>
+        </div>
+    </footer>
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Consentimento de cookies" aria-live="polite">
+        <p data-i18n-html="cookieBannerText">Usamos cookies essenciais e, com o teu consentimento, cookies analíticos para melhorar o site. <a href="cookies.html">Saber mais</a></p>
+        <div class="cookie-banner-actions">
+            <button id="cookie-accept" class="cookie-btn cookie-btn-accept" type="button" data-i18n="cookieAccept">Aceitar</button>
+            <button id="cookie-reject" class="cookie-btn cookie-btn-reject" type="button" data-i18n="cookieReject">Recusar</button>
+        </div>
+    </div>
+    <script>
+    window.I18N_STRINGS = {
+      pt: {
+        pageTitle: 'Termos e Condições — IMaliWay',
+        metaDesc: 'Termos e Condições de Utilização da plataforma, API e dashboard da IMaliWay.',
+        skipLink: 'Saltar para o conteúdo principal',
+        bcHome: 'Início', bcLegal: 'Legal', bcTermos: 'Termos e Condições',
+        heroH1: 'Termos e Condições de Utilização',
+        heroP: 'Regras de acesso e utilização da plataforma, API, dashboard e sandbox da IMaliWay.',
+        heroMeta: 'Actualizado em Agosto de 2026',
+        tocLabel: 'Neste documento',
+        toc1: 'Objecto', toc2: 'Aceitação dos termos', toc3: 'Descrição do serviço',
+        toc4: 'Registo, conta e chaves de API', toc5: 'Uso aceitável da API e do ambiente de sandbox',
+        toc6: 'Verificação de identidade e da empresa (KYC/KYB)',
+        toc7: 'Prevenção de branqueamento de capitais e financiamento do terrorismo',
+        toc8: 'Taxas, liquidação e facturação', toc9: 'Disponibilidade do serviço e SLA',
+        toc10: 'Responsabilidade do Comerciante perante os seus clientes finais',
+        toc11: 'Reclamações e resolução de litígios', toc12: 'Propriedade intelectual',
+        toc13: 'Limitação de responsabilidade', toc14: 'Suspensão e encerramento de conta ou acesso à API',
+        toc15: 'Alterações aos termos', toc16: 'Lei aplicável e foro', toc17: 'Contactos',
+        legalMeta: 'Última actualização: Agosto de 2026 · Aplica-se à plataforma, API, dashboard e sandbox da IMaliWay',
+        h1: '1. Objecto',
+        p_objecto: 'Os presentes Termos e Condições regulam o acesso e a utilização da plataforma IMaliWay — incluindo o sítio institucional, a API, o dashboard de gestão e o ambiente de sandbox — disponibilizada pela Paytek, Lda. (doravante "Paytek" ou "IMaliWay"), por parte de empresas, developers e demais utilizadores (doravante "Utilizador" ou "Comerciante").',
+        h2: '2. Aceitação dos termos',
+        p_aceitacao: 'Ao criar uma conta, gerar chaves de API ou utilizar qualquer funcionalidade da IMaliWay, o Utilizador declara ter lido, compreendido e aceite integralmente os presentes Termos. Caso não concorde, deve abster-se de utilizar os serviços.',
+        h3: '3. Descrição do serviço',
+        p_descricao1: 'A IMaliWay é uma gateway de pagamentos que permite a empresas e developers integrar, através de uma única API, os seguintes métodos de pagamento:',
+        li_paylink: 'Link de Pagamento',
+        p_descricao2: 'O serviço inclui ainda: dashboard de gestão de transacções, ambiente de sandbox para testes, notificações via webhooks, e documentação técnica de integração. A IMaliWay opera como agregador de pagamentos licenciado pelo Banco de Moçambique, ao abrigo da Licença nº <span class="todo">TODO</span> detida pela Paytek.',
+        h4: '4. Registo, conta e chaves de API',
+        p_registo1: '4.1. Para aceder à API em ambiente de produção, o Utilizador deve criar uma conta e completar o processo de verificação da empresa (KYB), fornecendo dados verdadeiros, exactos e actualizados.',
+        p_registo2: '4.2. Após aprovação, são geradas chaves de API (pública e secreta) exclusivas do Utilizador, para autenticação de pedidos à API.',
+        p_registo3: '4.3. O Utilizador é o único responsável pela confidencialidade das suas chaves de API e credenciais de acesso, bem como por toda a actividade realizada através da sua conta ou API.',
+        p_registo4: '4.4. Em caso de suspeita de compromisso de uma chave de API, o Utilizador deve solicitar de imediato a sua revogação e substituição através do dashboard ou por contacto com o suporte.',
+        h5: '5. Uso aceitável da API e do ambiente de sandbox',
+        p_uso1: '5.1. O ambiente de <strong>sandbox</strong> destina-se exclusivamente a testes de integração, não devendo ser utilizado para processar transacções reais.',
+        p_uso2: '5.2. O acesso à API em <strong>produção</strong> está sujeito a limites de utilização (rate limits), cujos valores concretos são comunicados na documentação técnica.',
+        p_uso3: '5.3. É expressamente proibido: tentar contornar limites de utilização; efectuar chamadas automatizadas com intuito de sobrecarregar a infra-estrutura; utilizar a API para fins ilícitos, fraudulentos ou lesivos de terceiros; ou aceder indevidamente a dados, contas ou transacções de outros Utilizadores.',
+        p_uso4: '5.4. A IMaliWay reserva-se o direito de limitar, suspender ou revogar o acesso à API em caso de utilização abusiva, sem prejuízo do direito de indemnização por danos causados.',
+        h6: '6. Verificação de identidade e da empresa (KYC/KYB)',
+        p_kyc1: '6.1. Para utilização dos serviços de pagamento, a Paytek exige a realização de um processo de verificação de identidade dos representantes da empresa ("Conheça o Seu Cliente" / KYC) e de verificação do negócio ("Conheça o Seu Negócio" / KYB), em cumprimento das obrigações regulatórias do Banco de Moçambique em matéria de prevenção de branqueamento de capitais e financiamento do terrorismo (AML/CFT).',
+        p_kyc2: '6.2. O Utilizador consente expressamente na recolha e verificação de documentos de identificação, documentos societários, dados biométricos quando aplicável, e demais informação necessária a este processo, nos termos definidos na Política de Privacidade.',
+        p_kyc3: '6.3. A Paytek reserva-se o direito de recusar, limitar ou suspender o acesso à API a Utilizadores que não completem o processo de KYC/KYB ou cuja informação não possa ser validada.',
+        h7: '7. Prevenção de branqueamento de capitais e financiamento do terrorismo',
+        p_aml1: '7.1. A Paytek implementa políticas e procedimentos de prevenção de branqueamento de capitais e financiamento do terrorismo (AML/CFT), em conformidade com a regulamentação aplicável do Banco de Moçambique, aplicáveis a todas as transacções processadas através da IMaliWay.',
+        p_aml2: '7.2. A Paytek monitoriza as transacções processadas via API para detecção de actividade suspeita e reserva-se o direito de reportar às autoridades competentes qualquer operação que suscite indícios de branqueamento de capitais, fraude ou financiamento do terrorismo, nos termos da lei.',
+        p_aml3: '7.3. O Utilizador compromete-se a não utilizar a IMaliWay para qualquer finalidade relacionada com branqueamento de capitais, financiamento do terrorismo, ou qualquer outra actividade financeira ilícita, e a implementar, do seu lado, mecanismos razoáveis de prevenção de fraude perante os seus próprios clientes finais.',
+        h8: '8. Taxas, liquidação e facturação',
+        p_taxas: 'As taxas aplicáveis a cada método de pagamento, os prazos de liquidação (D+1/D+2, consoante o plano) e as condições de facturação encontram-se detalhados na página de <a href="/index.html#tarifario">Preços</a>, que faz parte integrante destes Termos. A Paytek pode alterar as taxas mediante aviso prévio nos termos aí indicados.',
+        h9: '9. Disponibilidade do serviço e SLA',
+        p_sla1: '9.1. A Paytek envida os melhores esforços para assegurar a disponibilidade e o correcto funcionamento da API, do dashboard e da documentação, não garantindo, contudo, a ausência de interrupções, erros, latência ou falhas técnicas, incluindo as resultantes de indisponibilidade das operadoras de pagamento (M-Pesa, e-Mola, mKesh) ou de terceiros.',
+        p_sla2: '9.2. Manutenções programadas serão, sempre que possível, comunicadas com antecedência através do dashboard, documentação ou página de estado da API.',
+        h10: '10. Responsabilidade do Comerciante perante os seus clientes finais',
+        p_resp1: '10.1. O Comerciante é o único responsável pela relação comercial com os seus próprios clientes finais, incluindo política de reembolsos, disputas, atendimento ao cliente e cumprimento da legislação aplicável ao seu sector de actividade.',
+        p_resp2: '10.2. A IMaliWay actua exclusivamente como infra-estrutura técnica de processamento de pagamentos, não sendo parte na relação comercial subjacente entre o Comerciante e o seu cliente final.',
+        h11: '11. Reclamações e resolução de litígios',
+        p_rec1: '11.1. O Utilizador que pretenda apresentar uma reclamação relativa aos serviços IMaliWay pode fazê-lo através do canal de contacto oficial: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a>.',
+        p_rec2: '11.2. A Paytek compromete-se a acusar recepção da reclamação em prazo razoável e a analisar e responder de acordo com os procedimentos internos de tratamento de reclamações.',
+        p_rec3: '11.3. Caso a reclamação não seja resolvida satisfatoriamente, o Utilizador mantém o direito de recorrer às instâncias competentes, incluindo o Banco de Moçambique, na qualidade de entidade reguladora, ou aos tribunais moçambicanos competentes.',
+        h12: '12. Propriedade intelectual',
+        p_prop1: '12.1. Todo o conteúdo da plataforma — incluindo marca, logótipo, textos, gráficos, código-fonte, SDKs, documentação técnica e design — é propriedade da Paytek ou dos seus licenciadores, sendo protegido pela legislação aplicável de propriedade intelectual.',
+        p_prop2: '12.2. É concedida ao Utilizador uma licença limitada, não exclusiva e revogável para utilizar a API e os SDKs exclusivamente para efeitos de integração dos seus próprios serviços com a IMaliWay. É proibida a reprodução, distribuição ou utilização comercial de qualquer outro conteúdo sem autorização prévia e escrita da Paytek.',
+        h13: '13. Limitação de responsabilidade',
+        p_lim: 'A Paytek não se responsabiliza por danos indirectos, lucros cessantes ou perdas resultantes de utilização indevida da API pelo Utilizador ou por terceiros, de indisponibilidade de operadoras de pagamento parceiras, ou de incumprimento pelo Utilizador dos presentes Termos, nos limites permitidos pela lei moçambicana aplicável.',
+        h14: '14. Suspensão e encerramento de conta ou acesso à API',
+        p_susp: 'A Paytek reserva-se o direito de suspender ou revogar o acesso à API e/ou encerrar contas que violem os presentes Termos, a legislação aplicável, ou que apresentem indícios de fraude ou branqueamento de capitais, sem prejuízo de comunicação às autoridades competentes quando exigido por lei.',
+        h15: '15. Alterações aos termos',
+        p_alt: 'A Paytek pode alterar os presentes Termos a qualquer momento, sendo a versão actualizada publicada nesta página com indicação da data de revisão. Alterações materiais serão comunicadas aos Utilizadores registados com antecedência razoável.',
+        h16: '16. Lei aplicável e foro',
+        p_lei: 'Os presentes Termos regem-se pela legislação da República de Moçambique, sendo competente o foro da Cidade de Maputo para dirimir quaisquer litígios.',
+        h17: '17. Contactos',
+        p_contactos: 'Para questões relacionadas com estes Termos: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a> | <a href="tel:+258846002000">(+258) 84 600 2000</a> | Av. Agostinho Neto, nº <span class="todo">TODO</span>, Maputo.',
+        footerDesc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+        footerLegalH: 'LEGAL',
+        footerLegal1: 'Termos e Condições', footerLegal2: 'Política de Privacidade',
+        footerLegal3: 'Política de Cookies', footerLegal4: 'Compliance e Licenciamento',
+        footerContactH: 'CONTACTE-NOS',
+        footerAddress: 'Av. Agostinho Neto, No. 1862, 1º Andar,<br>Porta 8, Maputo',
+        footerPhone: 'Telefone: (+258) 84 600 2000',
+        footerCopySuffix: ' IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+        footerReg: 'Serviço Financeiro Regulado pelo Banco de Moçambique',
+        cookieBannerText: 'Usamos cookies essenciais e, com o teu consentimento, cookies analíticos para melhorar o site. <a href="cookies.html">Saber mais</a>',
+        cookieAccept: 'Aceitar', cookieReject: 'Recusar'
+      },
+      en: {
+        pageTitle: 'Terms and Conditions — IMaliWay',
+        metaDesc: "Terms and Conditions of Use for IMaliWay's platform, API and dashboard.",
+        skipLink: 'Skip to main content',
+        bcHome: 'Home', bcLegal: 'Legal', bcTermos: 'Terms and Conditions',
+        heroH1: 'Terms and Conditions of Use',
+        heroP: "Rules for accessing and using IMaliWay's platform, API, dashboard and sandbox.",
+        heroMeta: 'Updated in August 2026',
+        tocLabel: 'In this document',
+        toc1: 'Purpose', toc2: 'Acceptance of terms', toc3: 'Service description',
+        toc4: 'Registration, account and API keys', toc5: 'Acceptable use of the API and sandbox environment',
+        toc6: 'Identity and business verification (KYC/KYB)',
+        toc7: 'Anti-money laundering and counter-terrorism financing',
+        toc8: 'Fees, settlement and billing', toc9: 'Service availability and SLA',
+        toc10: "Merchant's responsibility to its end customers",
+        toc11: 'Complaints and dispute resolution', toc12: 'Intellectual property',
+        toc13: 'Limitation of liability', toc14: 'Suspension and termination of account or API access',
+        toc15: 'Changes to these terms', toc16: 'Governing law and jurisdiction', toc17: 'Contact',
+        legalMeta: 'Last updated: August 2026 · Applies to the IMaliWay platform, API, dashboard and sandbox',
+        h1: '1. Purpose',
+        p_objecto: 'These Terms and Conditions govern access to and use of the IMaliWay platform — including the institutional website, the API, the management dashboard and the sandbox environment — made available by Paytek, Lda. (hereinafter "Paytek" or "IMaliWay"), by businesses, developers and other users (hereinafter "User" or "Merchant").',
+        h2: '2. Acceptance of terms',
+        p_aceitacao: 'By creating an account, generating API keys or using any IMaliWay feature, the User declares to have read, understood and fully accepted these Terms. If you do not agree, you must refrain from using the services.',
+        h3: '3. Service description',
+        p_descricao1: 'IMaliWay is a payment gateway that allows businesses and developers to integrate, through a single API, the following payment methods:',
+        li_paylink: 'Payment Link',
+        p_descricao2: 'The service also includes: a transaction management dashboard, a sandbox environment for testing, webhook notifications, and technical integration documentation. IMaliWay operates as a payment aggregator licensed by the Bank of Mozambique, under Licence No. <span class="todo">TODO</span> held by Paytek.',
+        h4: '4. Registration, account and API keys',
+        p_registo1: '4.1. To access the API in the production environment, the User must create an account and complete the business verification process (KYB), providing true, accurate and up-to-date data.',
+        p_registo2: '4.2. Once approved, API keys (public and secret) exclusive to the User are generated, for authenticating requests to the API.',
+        p_registo3: '4.3. The User is solely responsible for the confidentiality of their API keys and access credentials, as well as for all activity carried out through their account or API.',
+        p_registo4: '4.4. In the event of a suspected compromise of an API key, the User must immediately request its revocation and replacement through the dashboard or by contacting support.',
+        h5: '5. Acceptable use of the API and sandbox environment',
+        p_uso1: '5.1. The <strong>sandbox</strong> environment is intended exclusively for integration testing and must not be used to process real transactions.',
+        p_uso2: '5.2. Access to the API in <strong>production</strong> is subject to usage limits (rate limits), the specific values of which are communicated in the technical documentation.',
+        p_uso3: '5.3. It is expressly prohibited to: attempt to circumvent usage limits; make automated calls intended to overload the infrastructure; use the API for unlawful or fraudulent purposes or purposes harmful to third parties; or improperly access data, accounts or transactions of other Users.',
+        p_uso4: '5.4. IMaliWay reserves the right to limit, suspend or revoke API access in the event of abusive use, without prejudice to the right to compensation for damages caused.',
+        h6: '6. Identity and business verification (KYC/KYB)',
+        p_kyc1: '6.1. To use the payment services, Paytek requires an identity verification process for the company\'s representatives ("Know Your Customer" / KYC) and a business verification process ("Know Your Business" / KYB), in compliance with the regulatory obligations of the Bank of Mozambique regarding the prevention of money laundering and terrorism financing (AML/CFT).',
+        p_kyc2: '6.2. The User expressly consents to the collection and verification of identification documents, corporate documents, biometric data where applicable, and any other information necessary for this process, under the terms defined in the Privacy Policy.',
+        p_kyc3: '6.3. Paytek reserves the right to refuse, limit or suspend API access for Users who do not complete the KYC/KYB process or whose information cannot be validated.',
+        h7: '7. Anti-money laundering and counter-terrorism financing',
+        p_aml1: '7.1. Paytek implements anti-money laundering and counter-terrorism financing (AML/CFT) policies and procedures, in accordance with applicable Bank of Mozambique regulations, applicable to all transactions processed through IMaliWay.',
+        p_aml2: '7.2. Paytek monitors transactions processed via the API to detect suspicious activity and reserves the right to report to the competent authorities any operation that raises indications of money laundering, fraud or terrorism financing, as required by law.',
+        p_aml3: '7.3. The User undertakes not to use IMaliWay for any purpose related to money laundering, terrorism financing, or any other unlawful financial activity, and to implement, on its own side, reasonable fraud-prevention mechanisms towards its own end customers.',
+        h8: '8. Fees, settlement and billing',
+        p_taxas: 'The fees applicable to each payment method, the settlement timelines (D+1/D+2, depending on the plan) and the billing conditions are detailed on the <a href="/index.html#tarifario">Pricing</a> page, which forms an integral part of these Terms. Paytek may change fees upon prior notice under the terms indicated there.',
+        h9: '9. Service availability and SLA',
+        p_sla1: '9.1. Paytek makes its best efforts to ensure the availability and proper functioning of the API, the dashboard and the documentation, but does not guarantee the absence of interruptions, errors, latency or technical failures, including those resulting from the unavailability of payment operators (M-Pesa, e-Mola, mKesh) or third parties.',
+        p_sla2: '9.2. Scheduled maintenance will, whenever possible, be communicated in advance through the dashboard, documentation or the API status page.',
+        h10: "10. Merchant's responsibility to its end customers",
+        p_resp1: '10.1. The Merchant is solely responsible for the commercial relationship with its own end customers, including refund policy, disputes, customer support and compliance with the legislation applicable to its sector of activity.',
+        p_resp2: "10.2. IMaliWay acts exclusively as a technical payment-processing infrastructure and is not a party to the underlying commercial relationship between the Merchant and its end customer.",
+        h11: '11. Complaints and dispute resolution',
+        p_rec1: '11.1. A User wishing to submit a complaint regarding IMaliWay services may do so through the official contact channel: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a>.',
+        p_rec2: '11.2. Paytek undertakes to acknowledge receipt of the complaint within a reasonable time and to review and respond in accordance with its internal complaint-handling procedures.',
+        p_rec3: '11.3. If the complaint is not satisfactorily resolved, the User retains the right to appeal to the competent bodies, including the Bank of Mozambique, in its capacity as regulator, or to the competent Mozambican courts.',
+        h12: '12. Intellectual property',
+        p_prop1: '12.1. All content on the platform — including brand, logo, text, graphics, source code, SDKs, technical documentation and design — is the property of Paytek or its licensors, and is protected by applicable intellectual property legislation.',
+        p_prop2: "12.2. The User is granted a limited, non-exclusive and revocable licence to use the API and SDKs exclusively for the purpose of integrating their own services with IMaliWay. Reproduction, distribution or commercial use of any other content without Paytek's prior written authorisation is prohibited.",
+        h13: '13. Limitation of liability',
+        p_lim: "Paytek is not liable for indirect damages, loss of profits or losses resulting from improper use of the API by the User or third parties, from the unavailability of partner payment operators, or from the User's failure to comply with these Terms, to the extent permitted by applicable Mozambican law.",
+        h14: '14. Suspension and termination of account or API access',
+        p_susp: 'Paytek reserves the right to suspend or revoke API access and/or terminate accounts that violate these Terms, applicable legislation, or that show signs of fraud or money laundering, without prejudice to reporting to the competent authorities when required by law.',
+        h15: '15. Changes to these terms',
+        p_alt: 'Paytek may change these Terms at any time, with the updated version published on this page along with the revision date. Material changes will be communicated to registered Users with reasonable advance notice.',
+        h16: '16. Governing law and jurisdiction',
+        p_lei: 'These Terms are governed by the laws of the Republic of Mozambique, with the courts of the City of Maputo having jurisdiction to settle any disputes.',
+        h17: '17. Contact',
+        p_contactos: 'For questions related to these Terms: <a href="mailto:info@imali.co.mz">info@imali.co.mz</a> | <a href="tel:+258846002000">(+258) 84 600 2000</a> | Av. Agostinho Neto, No. <span class="todo">TODO</span>, Maputo.',
+        footerDesc: "Paytek's payment gateway.<br>Regulated by the Bank of Mozambique.",
+        footerLegalH: 'LEGAL',
+        footerLegal1: 'Terms and Conditions', footerLegal2: 'Privacy Policy',
+        footerLegal3: 'Cookie Policy', footerLegal4: 'Compliance and Licensing',
+        footerContactH: 'CONTACT US',
+        footerAddress: 'Av. Agostinho Neto, No. 1862, 1st Floor,<br>Door 8, Maputo',
+        footerPhone: 'Phone: (+258) 84 600 2000',
+        footerCopySuffix: ' IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+        footerReg: 'Financial service regulated by the Bank of Mozambique',
+        cookieBannerText: 'We use essential cookies and, with your consent, analytics cookies to improve the site. <a href="cookies.html">Learn more</a>',
+        cookieAccept: 'Accept', cookieReject: 'Reject'
+      }
+    };
+    </script>
+    <script src="legal.js"></script>
+    <script src="/assets/js/i18n.js"></script>
+</body>
+</html>

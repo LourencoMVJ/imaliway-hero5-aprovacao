@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pageTitle">iMali Way · API Docs</title>
+<link rel="icon" type="image/png" href="../../assets/favicon/favicon-imali(white).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #0C0C0C; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #6DC135; text-decoration: none; }
+  a:hover { color: #8ed85a; }
+
+  .app {
+    position: relative; width: 100%; max-width: 480px; margin: 0 auto;
+    min-height: 100vh; background: #0C0C0C; overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,.4);
+  }
+
+  /* sticky header */
+  .app-header {
+    position: sticky; top: 0; z-index: 12;
+    background: rgba(12,12,12,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .header-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .menu-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; flex-shrink: 0; font-size: 15px; text-decoration: none; }
+  .lang-toggle { width: auto; padding: 0 8px; font: 700 10.5px/1 'Inter', sans-serif; }
+  .back-btn { font: 600 20px/1 'Inter', sans-serif; }
+  .brand { flex: 1; font: 700 14px/1 'Inter', sans-serif; color: #fff; }
+  .brand b { color: #6DC135; font-weight: 800; }
+  .brand .api { font: 800 8px/1 'Inter', sans-serif; color: rgba(255,255,255,.35); letter-spacing: .1em; text-transform: uppercase; margin-left: 4px; }
+  .search { width: 100%; background: #1A1A1A; border: 1px solid rgba(255,255,255,.09); border-radius: 8px; padding: 9px 12px; font: 400 12.5px/1 'Inter', sans-serif; color: #fff; }
+  .search::placeholder { color: rgba(255,255,255,.35); }
+
+  section { position: relative; scroll-margin-top: 92px; }
+  .sec { padding: 28px 18px; }
+  .sec.alt { background: #111111; }
+  .h1 { font: 800 21px/1.25 'Inter', sans-serif; color: #fff; margin: 0 0 10px; }
+  .h2 { font: 800 18px/1.25 'Inter', sans-serif; color: #fff; margin: 0 0 10px; }
+  .h3 { font: 700 13px/1 'Inter', sans-serif; color: #fff; margin: 0 0 12px; }
+  .lead { font: 400 13px/1.65 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 22px; }
+  .lead.tight { margin-bottom: 16px; }
+
+  .dots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .dot-pill { display: flex; align-items: center; gap: 6px; background: #181818; border: 1px solid rgba(255,255,255,.09); border-radius: 100px; padding: 6px 12px; font: 600 12px/1 'Inter', sans-serif; color: rgba(255,255,255,.75); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .flow-cards { display: flex; flex-direction: column; gap: 10px; }
+  .flow-card { background: #181818; border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 16px; }
+  .flow-num { font: 900 20px/1 'Inter', sans-serif; color: #52A828; opacity: .4; margin-bottom: 6px; }
+  .flow-title { font: 700 13px/1 'Inter', sans-serif; color: #fff; margin-bottom: 4px; }
+  .flow-desc { font: 400 12px/1.55 'Inter', sans-serif; color: rgba(255,255,255,.6); }
+
+  .steps { display: flex; flex-direction: column; gap: 1px; margin-bottom: 16px; border-radius: 16px; overflow: hidden; }
+  .step { display: flex; gap: 12px; padding: 14px; background: #181818; border: 1px solid rgba(255,255,255,.09); }
+  .step-n { width: 24px; height: 24px; border-radius: 50%; background: rgba(82,168,40,.12); border: 1px solid rgba(82,168,40,.22); color: #6DC135; font: 800 11px/1 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-title { font: 700 12.5px/1.3 'Inter', sans-serif; color: #fff; margin-bottom: 3px; }
+  .step-desc { font: 400 12px/1.55 'Inter', sans-serif; color: rgba(255,255,255,.6); }
+
+  .callout { display: flex; gap: 10px; border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; font: 400 12px/1.5 'Inter', sans-serif; }
+  .callout.warn { background: rgba(255,166,87,.08); border: 1px solid rgba(255,166,87,.18); color: #fca5a5; }
+  .callout.info { background: rgba(79,140,255,.08); border: 1px solid rgba(79,140,255,.18); color: #93c5fd; }
+
+  .kv { border: 1px solid rgba(255,255,255,.09); border-radius: 12px; overflow: hidden; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.09); font: 500 11.5px/1.4 'JetBrains Mono', monospace; }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row .k { color: #6DC135; }
+  .kv-row .v { color: rgba(255,255,255,.6); word-break: break-all; }
+
+  .code-block { border: 1px solid rgba(255,255,255,.09); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+  .code-block:last-child { margin-bottom: 0; }
+  .code-head { display: flex; align-items: center; gap: 6px; background: #1A1A1A; padding: 9px 14px; font: 800 10px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .code-head.ok { color: #56d364; }
+  .code-head.err { color: #ff7b72; }
+  .code-row { display: flex; gap: 10px; padding: 9px 14px; border-top: 1px solid rgba(255,255,255,.09); font: 400 12.5px/1 'Inter', sans-serif; color: rgba(255,255,255,.7); }
+  .code-row .code { font-family: 'JetBrains Mono', monospace; font-weight: 700; min-width: 32px; flex-shrink: 0; }
+  .code-row.ok .code { color: #56d364; }
+  .code-row.err .code { color: #ff7b72; }
+  .code-row.err { font-size: 12px; line-height: 1.4; }
+
+  /* endpoints accordion */
+  .endpoints { display: flex; flex-direction: column; gap: 10px; }
+  .endpoint { border: 1px solid rgba(255,255,255,.09); border-radius: 14px; overflow: hidden; background: #181818; }
+  .ep-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 13px 14px; background: transparent; border: none; text-align: left; cursor: pointer; }
+  .verb { font: 700 9.5px/1 'JetBrains Mono', monospace; padding: 3px 7px; border-radius: 5px; flex-shrink: 0; }
+  .verb.get { background: rgba(46,160,67,.15); color: #56d364; }
+  .verb.post { background: rgba(82,168,40,.15); color: #6DC135; }
+  .ep-title { flex: 1; font: 700 13px/1.3 'Inter', sans-serif; color: #fff; }
+  .ep-chev { font: 600 16px/1 'Inter', sans-serif; color: #888; }
+  .ep-body { padding: 0 14px 16px; }
+  .ep-path { display: flex; align-items: center; gap: 8px; background: #1A1A1A; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 9px 11px; margin-bottom: 12px; flex-wrap: wrap; }
+  .ep-path code { font: 600 11px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.7); word-break: break-all; }
+  .ep-desc { font: 400 12.5px/1.55 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 14px; }
+  .ep-sublabel { font: 800 10px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 8px; }
+  .params { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .param { background: #141414; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 9px 11px; }
+  .param-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .param-name { font: 600 11.5px/1 'JetBrains Mono', monospace; color: #6DC135; }
+  .param-type { font: 400 10px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.35); }
+  .badge { font: 700 8.5px/1 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 100px; }
+  .badge.req { background: rgba(255,127,80,.12); color: #ff7f50; border: 1px solid rgba(255,127,80,.2); }
+  .badge.opt { background: #1A1A1A; color: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.09); }
+  .badge.fix { background: rgba(82,168,40,.12); color: #6DC135; border: 1px solid rgba(82,168,40,.22); }
+  .param-desc { font: 400 11.5px/1.5 'Inter', sans-serif; color: rgba(255,255,255,.55); }
+  .ex-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .ex-label { font: 800 10px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+  .ex-label.ok { color: #6DC135; }
+  .copy-btn { font: 700 9.5px/1 'Inter', sans-serif; color: #6DC135; background: rgba(109,193,53,.1); border: 1px solid rgba(109,193,53,.25); border-radius: 100px; padding: 4px 9px; cursor: pointer; }
+  .pre { background: #0D1117; border-radius: 10px; padding: 11px; overflow-x: auto; margin: 0 0 14px; }
+  .pre:last-child { margin-bottom: 0; }
+  .pre pre { margin: 0; font: 400 10px/1.6 'JetBrains Mono', monospace; color: #c9d1d9; white-space: pre; }
+
+  /* webhooks */
+  .wh-events { border: 1px solid rgba(255,255,255,.09); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+  .wh-event { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-bottom: 1px solid rgba(255,255,255,.09); font: 400 12px/1.3 'Inter', sans-serif; color: rgba(255,255,255,.65); }
+  .wh-event:last-child { border-bottom: none; }
+  .wh-event code { font: 600 11px/1 'JetBrains Mono', monospace; color: #fff; background: #0D1117; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .wh-flow { margin: 0 0 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .wh-flow li { font: 400 12.5px/1.55 'Inter', sans-serif; color: rgba(255,255,255,.6); }
+  .mono-label { font: 600 11.5px/1 'Inter', sans-serif; color: rgba(255,255,255,.5); margin-bottom: 6px; }
+
+  /* sandbox */
+  .sb-label { display: block; font: 700 10px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+  .sb-select, .sb-input { width: 100%; background: #1A1A1A; border: 1px solid rgba(255,255,255,.09); border-radius: 8px; padding: 9px 11px; font: 400 12px/1 'JetBrains Mono', monospace; color: #fff; box-sizing: border-box; }
+  .sb-select { border-radius: 10px; font-weight: 600; font-size: 12.5px; padding: 10px 12px; margin-bottom: 16px; }
+  .sb-input:focus, .sb-select:focus { outline: none; border-color: #52A828; }
+  .sb-card { background: #181818; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .sb-req { color: #ff7f50; }
+  .sb-field { margin-bottom: 12px; }
+  .sb-field .sb-label { font-size: 10px; letter-spacing: .05em; }
+  .sb-err { font: 400 11px/1 'Inter', sans-serif; color: #ff7b72; margin-top: 4px; }
+  .sb-hint { font: 400 10.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.35); margin-top: 4px; }
+  .sb-divider { border-top: 1px solid rgba(255,255,255,.09); margin: 14px 0; }
+  .sb-send { width: 100%; background: #52A828; color: #fff; border: none; border-radius: 10px; padding: 12px; font: 700 13px/1 'Inter', sans-serif; cursor: pointer; margin-top: 4px; }
+  .sb-out { background: #0D1117; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; overflow: hidden; }
+  .sb-out-head { display: flex; align-items: center; gap: 6px; padding: 10px 13px; background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.07); }
+  .sb-out-head .tdot { width: 8px; height: 8px; border-radius: 50%; }
+  .sb-out-title { flex: 1; font: 400 10.5px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.3); }
+  .sb-status { font: 600 10.5px/1 'JetBrains Mono', monospace; background: rgba(82,168,40,.15); color: #6DC135; padding: 2px 7px; border-radius: 4px; }
+  .sb-out-body { padding: 13px; min-height: 110px; }
+  .sb-out-body pre { margin: 0; font: 400 10.5px/1.7 'JetBrains Mono', monospace; color: #c9d1d9; white-space: pre-wrap; word-break: break-word; }
+  .sb-empty { display: flex; align-items: center; justify-content: center; min-height: 100px; color: rgba(255,255,255,.2); font: 600 12px/1 'Inter', sans-serif; }
+
+  /* footer */
+  .app-footer { background: #080808; padding: 32px 18px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .app-footer .fbrand { font: 700 15px/1 'Inter', sans-serif; color: #fff; margin-bottom: 12px; }
+  .app-footer .fbrand b { color: #6DC135; font-weight: 800; }
+  .app-footer .tag { font: 400 12px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.6); margin: 0 0 16px; }
+  .app-footer .addr { font: 400 12.5px/1.6 'Inter', sans-serif; color: rgba(255,255,255,.75); margin: 0 0 4px; }
+  .app-footer .copy2 { font: 700 10.5px/1.4 'Inter', sans-serif; color: rgba(255,255,255,.55); margin: 12px 0 0; }
+
+  /* drawer */
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s ease; z-index: 30; }
+  .drawer-overlay.open { opacity: 1; visibility: visible; }
+  .drawer {
+    position: fixed; top: 0; height: 100%;
+    right: max(0px, calc((100vw - 480px) / 2));
+    width: min(300px, 80vw);
+    background: #111111; border-left: 1px solid rgba(255,255,255,.09);
+    transform: translateX(100%); transition: transform .28s cubic-bezier(.16,1,.3,1);
+    z-index: 31; overflow-y: auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 20px;
+  }
+  .drawer.open { transform: translateX(0); box-shadow: -20px 0 50px rgba(0,0,0,.5); }
+  .drawer-group { margin-bottom: 14px; }
+  .drawer-group-label { font: 800 9.5px/1 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); padding: 0 18px; margin-bottom: 6px; }
+  .drawer-link { width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 18px; background: transparent; border: none; text-align: left; cursor: pointer; font: 500 12.5px/1.3 'Inter', sans-serif; color: rgba(255,255,255,.75); }
+  .drawer-link:hover { background: rgba(255,255,255,.05); color: #fff; }
+  .drawer-link .m { font: 700 8.5px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.35); flex-shrink: 0; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- STICKY HEADER -->
+  <div class="app-header">
+    <div class="header-row">
+      <a class="menu-btn back-btn" href="../index.html" aria-label="Voltar à página inicial">&#8249;</a>
+      <div class="brand">iMali <b>Way</b> <span class="api">API</span></div>
+      <button class="menu-btn lang-toggle" id="langToggle" type="button" aria-label="Mudar idioma / Change language"><span id="langCur">PT</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu">&#9776;</button>
+    </div>
+    <input class="search" id="search" placeholder="Pesquisar endpoints…" data-i18n-attr="placeholder:search_ph">
+  </div>
+
+  <!-- INTRO -->
+  <section class="sec" id="sec-intro">
+    <h1 class="h1">IMaliWay Gateway API</h1>
+    <p class="lead" data-i18n="intro_desc">A API IMaliWay é organizada em torno de REST. Aceita corpos de pedido em JSON, devolve respostas em JSON e utiliza códigos de resposta HTTP padrão. Integre M-Pesa, e-Mola, mKesh e iMali em minutos.</p>
+    <h3 class="h3" data-i18n="methods_available">Métodos de Pagamento Disponíveis</h3>
+    <div class="dots" id="paymentDots"></div>
+    <h3 class="h3" data-i18n="payment_flows">Fluxos de Pagamento</h3>
+    <div class="flow-cards" id="flowCards"></div>
+  </section>
+
+  <!-- AUTH -->
+  <section class="sec alt" id="sec-auth">
+    <h2 class="h2" data-i18n="auth_title">Autenticação</h2>
+    <p class="lead tight" data-i18n="auth_desc">A IMaliWay utiliza encriptação RSA-ES-PKCS1 para gerar uma chave privada a partir do api_key e publicKey fornecidos pela Paytek. Este token deve ser enviado em cada pedido.</p>
+    <div class="steps" id="authSteps"></div>
+    <div class="callout warn"><span>⚠</span><span data-i18n="auth_warn">Nunca exponha a privateKey em código do lado do cliente. Gere-a sempre no servidor.</span></div>
+    <h3 class="h3" style="margin-bottom:10px;" data-i18n="auth_headers_title">Headers obrigatórios em todos os pedidos</h3>
+    <div class="kv" id="headerRows"></div>
+  </section>
+
+  <!-- CODES -->
+  <section class="sec" id="sec-codes">
+    <h2 class="h2" data-i18n="codes_title">Códigos de Resposta</h2>
+    <p class="lead tight" data-i18n="codes_desc">A API usa códigos no estilo HTTP para indicar sucesso ou falha.</p>
+    <div class="code-block">
+      <div class="code-head ok">✓ <span data-i18n="success">Sucesso</span></div>
+      <div id="successCodes"></div>
+    </div>
+    <div class="code-block">
+      <div class="code-head err">✕ <span data-i18n="errors">Erros</span></div>
+      <div id="errorCodes"></div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="sec alt" id="sec-payments">
+    <h2 class="h2" style="margin-bottom:6px;" data-i18n="lbl_payments">Pagamentos</h2>
+    <p class="lead" style="font-size:12.5px;margin-bottom:16px;color:rgba(255,255,255,.55);" data-i18n="payments_lead">Endpoints para criar e consultar pagamentos C2B.</p>
+    <div class="endpoints" id="paymentEndpoints"></div>
+  </section>
+
+  <!-- TRANSFERS -->
+  <section class="sec" id="sec-transfers">
+    <h2 class="h2" style="margin-bottom:6px;" data-i18n="lbl_transfers">Transferências</h2>
+    <p class="lead" style="font-size:12.5px;margin-bottom:16px;color:rgba(255,255,255,.55);" data-i18n="transfers_lead">Envio de fundos Business-to-Consumer (B2C).</p>
+    <div class="endpoints" id="transferEndpoints"></div>
+  </section>
+
+  <!-- WEBHOOKS -->
+  <section class="sec alt" id="sec-webhooks">
+    <h2 class="h2" data-i18n="webhooks_title">Webhooks — Visão Geral</h2>
+    <p class="lead" style="margin-bottom:14px;" data-i18n="webhooks_desc">Webhooks permitem que o sistema notifique automaticamente a sua aplicação sempre que ocorrer um evento importante, eliminando a necessidade de polling constante.</p>
+    <div class="callout info"><span>ⓘ</span><span data-i18n="webhooks_alert">A adesão ao webhook é feita automaticamente no acto da parceria. Forneça uma callback_url e receberá uma webhook_secret para validação.</span></div>
+    <h3 class="h3" style="margin-bottom:10px;" data-i18n="webhooks_events">Eventos Disponíveis</h3>
+    <div class="wh-events" id="webhookEvents"></div>
+    <h3 class="h3" style="margin-bottom:10px;" data-i18n="webhooks_flow_title">Fluxo do Webhook</h3>
+    <ol class="wh-flow" id="webhookFlow"></ol>
+    <div class="mono-label">Headers</div>
+    <div class="pre"><pre>Content-Type: application/json
+X-Webhook-Id: evt_123456
+X-Webhook-Timestamp: 1712750000
+X-Webhook-Signature: sha256=abc123...</pre></div>
+    <div class="mono-label">Body</div>
+    <div class="pre"><pre>{
+  "id": "evt_123456",
+  "type": "payment.success",
+  "data": {
+    "payment_id": "pay_123",
+    "amount": 5000,
+    "status": "SUCCESS"
+  }
+}</pre></div>
+    <div class="callout info"><span>ⓘ</span><span data-i18n-html="webhooks_retry"><strong>Retentativas:</strong> se o endpoint não responder com HTTP 2xx, o webhook é reenviado — até 10 tentativas em 72h.</span></div>
+  </section>
+
+  <!-- WEBHOOK SECURITY -->
+  <section class="sec" id="sec-webhook-security">
+    <h2 class="h2" data-i18n="webhook_sec_title">Segurança dos Webhooks</h2>
+    <p class="lead" style="margin-bottom:14px;" data-i18n="webhook_sec_desc">Valide cada webhook recebido usando a assinatura HMAC-SHA256 no cabeçalho X-Webhook-Signature para garantir autenticidade e proteção anti-replay.</p>
+    <div class="callout warn"><span>⚠</span><span data-i18n="webhook_sec_warn">Rejeite sempre webhooks com timestamp superior a 5 minutos para prevenir ataques de repetição.</span></div>
+    <div class="steps" id="webhookSecSteps"></div>
+  </section>
+
+  <!-- SANDBOX -->
+  <section class="sec alt" id="sec-sandbox">
+    <h2 class="h2" data-i18n="lbl_sandbox">API Sandbox</h2>
+    <p class="lead" style="margin-bottom:14px;" data-i18n="sandbox_desc">Teste os endpoints directamente no browser. Nenhum dinheiro real é movimentado.</p>
+    <div class="callout info"><span>ⓘ</span><span data-i18n-html="sandbox_alert">Para obter credenciais de Sandbox, contacte <strong>info@paytekafrica.com</strong>.</span></div>
+
+    <div class="hidden" id="sbTool">
+      <label class="sb-label" data-i18n="endpoint_label">Endpoint</label>
+      <select class="sb-select" id="sbEndpoint"></select>
+
+      <div class="sb-card">
+        <label class="sb-label" data-i18n="bearer_token">Bearer Token <span class="sb-req">*</span></label>
+        <input class="sb-input" id="sbToken" placeholder="privateKey">
+        <div class="sb-err hidden" id="sbTokenErr"></div>
+        <label class="sb-label" style="margin-top:10px;">X-Client-ID <span class="sb-req">*</span></label>
+        <input class="sb-input" id="sbClientId" placeholder="client_id">
+        <div class="sb-err hidden" id="sbClientErr"></div>
+        <div class="sb-divider"></div>
+        <div id="sbFields"></div>
+        <button class="sb-send" id="sbSend" type="button" data-i18n="send">Enviar Pedido</button>
+      </div>
+
+      <div class="sb-out">
+        <div class="sb-out-head">
+          <span class="tdot" style="background:#ff5f57;"></span>
+          <span class="tdot" style="background:#ffbd2e;"></span>
+          <span class="tdot" style="background:#28c840;"></span>
+          <span class="sb-out-title" data-i18n="response">Resposta</span>
+          <span class="sb-status hidden" id="sbStatus"></span>
+        </div>
+        <div class="sb-out-body">
+          <pre id="sbResponse" class="hidden"></pre>
+          <div class="sb-empty" id="sbEmpty">▶ <span data-i18n="resp_ph">Envie um pedido para ver a resposta aqui.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="fbrand">iMali <b>Way</b></div>
+    <p class="tag" data-i18n-html="footer_desc">Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.</p>
+    <p class="addr" data-i18n="footer_address">Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo</p>
+    <p class="addr">Email: info@paytekafrica.com</p>
+    <p class="copy2" data-i18n="footer_copy">© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.</p>
+  </footer>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer"><nav id="drawerNav"></nav></aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API_BASE = 'https://paytek-africa.net:11901/api/partners/imaliway/v2';
+
+  // ── i18n (PT default / EN) ──
+  var LANG_KEY = 'imaliway-lang';
+  var T = {
+    pt: {
+      pageTitle: 'iMali Way · API Docs', search_ph: 'Pesquisar endpoints…',
+      intro_desc: 'A API IMaliWay é organizada em torno de REST. Aceita corpos de pedido em JSON, devolve respostas em JSON e utiliza códigos de resposta HTTP padrão. Integre M-Pesa, e-Mola, mKesh e iMali em minutos.',
+      methods_available: 'Métodos de Pagamento Disponíveis', payment_flows: 'Fluxos de Pagamento',
+      auth_title: 'Autenticação',
+      auth_desc: 'A IMaliWay utiliza encriptação RSA-ES-PKCS1 para gerar uma chave privada a partir do api_key e publicKey fornecidos pela Paytek. Este token deve ser enviado em cada pedido.',
+      auth_warn: 'Nunca exponha a privateKey em código do lado do cliente. Gere-a sempre no servidor.',
+      auth_headers_title: 'Headers obrigatórios em todos os pedidos',
+      codes_title: 'Códigos de Resposta', codes_desc: 'A API usa códigos no estilo HTTP para indicar sucesso ou falha.',
+      success: 'Sucesso', errors: 'Erros',
+      lbl_payments: 'Pagamentos', payments_lead: 'Endpoints para criar e consultar pagamentos C2B.',
+      lbl_transfers: 'Transferências', transfers_lead: 'Envio de fundos Business-to-Consumer (B2C).',
+      webhooks_title: 'Webhooks — Visão Geral',
+      webhooks_desc: 'Webhooks permitem que o sistema notifique automaticamente a sua aplicação sempre que ocorrer um evento importante, eliminando a necessidade de polling constante.',
+      webhooks_alert: 'A adesão ao webhook é feita automaticamente no acto da parceria. Forneça uma callback_url e receberá uma webhook_secret para validação.',
+      webhooks_events: 'Eventos Disponíveis', webhooks_flow_title: 'Fluxo do Webhook',
+      webhooks_retry: '<strong>Retentativas:</strong> se o endpoint não responder com HTTP 2xx, o webhook é reenviado — até 10 tentativas em 72h.',
+      webhook_sec_title: 'Segurança dos Webhooks',
+      webhook_sec_desc: 'Valide cada webhook recebido usando a assinatura HMAC-SHA256 no cabeçalho X-Webhook-Signature para garantir autenticidade e proteção anti-replay.',
+      webhook_sec_warn: 'Rejeite sempre webhooks com timestamp superior a 5 minutos para prevenir ataques de repetição.',
+      lbl_sandbox: 'API Sandbox', sandbox_desc: 'Teste os endpoints directamente no browser. Nenhum dinheiro real é movimentado.',
+      sandbox_alert: 'Para obter credenciais de Sandbox, contacte <strong>info@paytekafrica.com</strong>.',
+      endpoint_label: 'Endpoint', bearer_token: 'Bearer Token', send: 'Enviar Pedido', sending: 'Enviando…',
+      response: 'Resposta', resp_ph: 'Envie um pedido para ver a resposta aqui.', copy: 'Copiar', copied: 'Copiado!',
+      params: 'Parâmetros', example_curl: 'Exemplo (cURL)', example_resp: 'Resposta (200 OK)',
+      req: 'obrigatório', opt: 'opcional', fix: 'fixo',
+      err_token: 'Token de autenticação é obrigatório', err_client: 'X-Client-ID é obrigatório',
+      err_required: 'Campo obrigatório', err_txn12: 'Deve ter exactamente 12 caracteres', err_amount: 'amount deve ser maior que 10 MT',
+      footer_desc: 'Gateway de pagamentos da Paytek.<br>Regulado pelo Banco de Moçambique.',
+      footer_address: 'Av. Agostinho Neto, No. 1862, 1º Andar, Porta 8, Maputo',
+      footer_copy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      drawer_intro: 'Introdução', drawer_intro_item: 'Introdução', drawer_auth: 'Autenticação', drawer_codes: 'Códigos de Resposta',
+      drawer_payments: 'Pagamentos', drawer_transfers: 'Transferências', drawer_webhooks: 'Webhooks',
+      drawer_webhooks_overview: 'Visão Geral', drawer_webhooks_security: 'Segurança',
+      drawer_tools: 'Ferramentas', drawer_sandbox: 'API Sandbox',
+    },
+    en: {
+      pageTitle: 'iMali Way · API Docs', search_ph: 'Search endpoints…',
+      intro_desc: 'The IMaliWay API is built around REST. It accepts JSON request bodies, returns JSON responses and uses standard HTTP response codes. Integrate M-Pesa, e-Mola, mKesh and iMali in minutes.',
+      methods_available: 'Available Payment Methods', payment_flows: 'Payment Flows',
+      auth_title: 'Authentication',
+      auth_desc: 'IMaliWay uses RSA-ES-PKCS1 encryption to generate a private key from the api_key and publicKey provided by Paytek. This token must be sent with every request.',
+      auth_warn: 'Never expose the privateKey in client-side code. Always generate it on the server.',
+      auth_headers_title: 'Headers required on every request',
+      codes_title: 'Response Codes', codes_desc: 'The API uses HTTP-style codes to indicate success or failure.',
+      success: 'Success', errors: 'Errors',
+      lbl_payments: 'Payments', payments_lead: 'Endpoints to create and check C2B payments.',
+      lbl_transfers: 'Transfers', transfers_lead: 'Sending Business-to-Consumer (B2C) funds.',
+      webhooks_title: 'Webhooks — Overview',
+      webhooks_desc: 'Webhooks let the system automatically notify your application whenever an important event occurs, removing the need for constant polling.',
+      webhooks_alert: 'Webhook enrolment happens automatically when the partnership is set up. Provide a callback_url and you will receive a webhook_secret for validation.',
+      webhooks_events: 'Available Events', webhooks_flow_title: 'Webhook Flow',
+      webhooks_retry: "<strong>Retries:</strong> if the endpoint doesn't respond with HTTP 2xx, the webhook is resent — up to 10 attempts over 72h.",
+      webhook_sec_title: 'Webhook Security',
+      webhook_sec_desc: 'Validate every incoming webhook using the HMAC-SHA256 signature in the X-Webhook-Signature header to guarantee authenticity and anti-replay protection.',
+      webhook_sec_warn: 'Always reject webhooks with a timestamp older than 5 minutes to prevent replay attacks.',
+      lbl_sandbox: 'API Sandbox', sandbox_desc: 'Test the endpoints directly in your browser. No real money is moved.',
+      sandbox_alert: 'To get Sandbox credentials, contact <strong>info@paytekafrica.com</strong>.',
+      endpoint_label: 'Endpoint', bearer_token: 'Bearer Token', send: 'Send Request', sending: 'Sending…',
+      response: 'Response', resp_ph: 'Send a request to see the response here.', copy: 'Copy', copied: 'Copied!',
+      params: 'Parameters', example_curl: 'Example (cURL)', example_resp: 'Response (200 OK)',
+      req: 'required', opt: 'optional', fix: 'fixed',
+      err_token: 'Authentication token is required', err_client: 'X-Client-ID is required',
+      err_required: 'Required field', err_txn12: 'Must be exactly 12 characters', err_amount: 'amount must be greater than 10 MT',
+      footer_desc: "Paytek's payment gateway.<br>Regulated by the Bank of Mozambique.",
+      footer_address: 'Av. Agostinho Neto, No. 1862, 1st Floor, Door 8, Maputo',
+      footer_copy: '© 2025 IMALI WAY · PAYTEK TECNOLOGIAS E SERVIÇOS DE PAGAMENTOS, LDA.',
+      drawer_intro: 'Introduction', drawer_intro_item: 'Introduction', drawer_auth: 'Authentication', drawer_codes: 'Response Codes',
+      drawer_payments: 'Payments', drawer_transfers: 'Transfers', drawer_webhooks: 'Webhooks',
+      drawer_webhooks_overview: 'Overview', drawer_webhooks_security: 'Security',
+      drawer_tools: 'Tools', drawer_sandbox: 'API Sandbox',
+    }
+  };
+  var currentLang = (function () {
+    try { var v = localStorage.getItem(LANG_KEY); return v === 'en' ? 'en' : 'pt'; } catch (e) { return 'pt'; }
+  })();
+  function t(key) { return T[currentLang][key]; }
+  function tr(v) { return (v && typeof v === 'object' && ('pt' in v || 'en' in v)) ? v[currentLang] : v; }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function j(obj){ return JSON.stringify(obj, null, 2); }
+
+  function buildCurl(method, path, body) {
+    var headers = [
+      "-H 'Authorization: Bearer {privateKey}'",
+      "-H 'X-Client-ID: {client_id}'",
+      "-H 'Content-Type: application/json'",
+      "-H 'Accept: application/json'",
+    ];
+    if (method === 'GET') {
+      var qs = body ? '?' + Object.keys(body).map(function (k) { return k + '=' + encodeURIComponent(body[k]); }).join('&') : '';
+      return "curl -X GET '" + API_BASE + path + qs + "' \\\n  " + headers.join(' \\\n  ');
+    }
+    return "curl -X " + method + " '" + API_BASE + path + "' \\\n  " + headers.join(' \\\n  ') + " \\\n  --data '" + JSON.stringify(body) + "'";
+  }
+
+  // ── endpoint definitions ──
+  var paymentDefs = [
+    { key: 'push', method: 'POST', path: '/payments', title: 'Push Payment',
+      desc: { pt: 'Cria uma transação de pagamento Push (C2B) para qualquer método disponível: M-Pesa, e-Mola, mKesh ou conta digital iMali. O cliente recebe uma notificação push para confirmar.', en: 'Creates a Push (C2B) payment transaction for any available method: M-Pesa, e-Mola, mKesh or a digital iMali account. The customer receives a push notification to confirm.' },
+      params: [
+        { name: 'client_account_number', type: 'string', kind: 'req', desc: { pt: 'Número da carteira (M-Pesa: 84xxxxxxx) ou conta iMali (9 dígitos)', en: 'Wallet number (M-Pesa: 84xxxxxxx) or iMali account (9 digits)' } },
+        { name: 'amount', type: 'decimal', kind: 'req', desc: { pt: 'Valor a pagar. Mínimo 10 MT.', en: 'Amount to pay. Minimum 10 MT.' } },
+        { name: 'store_account_number', type: 'string', kind: 'req', desc: { pt: 'Conta STORE iMali (9 dígitos)', en: 'iMali STORE account (9 digits)' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'req', desc: { pt: 'ID único, exactamente 12 caracteres', en: 'Unique ID, exactly 12 characters' } },
+        { name: 'payment_method', type: 'enum: mpesa|emola|mkesh|imali', kind: 'req', desc: { pt: 'Método de pagamento em minúsculas', en: 'Payment method in lowercase' } },
+        { name: 'payment_type', type: 'fixed: push', kind: 'fix', desc: { pt: 'Fixo: "push"', en: 'Fixed: "push"' } },
+        { name: 'transaction_type', type: 'fixed: C2B', kind: 'fix', desc: { pt: 'Fixo: "C2B"', en: 'Fixed: "C2B"' } },
+        { name: 'expiration_datetime', type: 'string', kind: 'opt', desc: { pt: 'Padrão: 2 minutos', en: 'Default: 2 minutes' } },
+      ],
+      body: { client_account_number: '842592349', amount: '1000.00', store_account_number: '290000001', partner_transaction_id: 'MPS25KLHLIKA', payment_method: 'mpesa', payment_type: 'push', transaction_type: 'C2B' },
+      response: { data: { transaction_id: 'MPS25KLHLIKA', partner_transaction_id: 'MPS25KLHLIKA', amount: '1000.00', expiration_datetime: '2026-05-06 14:32:00', status: 'PENDING' } } },
+    { key: 'link', method: 'POST', path: '/payments', title: 'Pay-By-Link',
+      desc: { pt: 'Gera um link de pagamento e envia via SMS. O cliente escolhe o método na página do gateway. Suporta DIRECT, RECURRING e DONATION.', en: 'Generates a payment link and sends it via SMS. The customer chooses the method on the gateway page. Supports DIRECT, RECURRING and DONATION.' },
+      params: [
+        { name: 'title', type: 'string', kind: 'req', desc: { pt: 'Título do link', en: 'Link title' } },
+        { name: 'short_description', type: 'string', kind: 'req', desc: { pt: 'Descrição breve', en: 'Brief description' } },
+        { name: 'amount', type: 'decimal', kind: 'req', desc: { pt: 'Valor a pagar', en: 'Amount to pay' } },
+        { name: 'type', type: 'enum: DIRECT|RECURRING|DONATION', kind: 'req', desc: { pt: 'Tipo de link', en: 'Link type' } },
+        { name: 'store_account_number', type: 'string', kind: 'req', desc: { pt: 'Conta STORE iMali', en: 'iMali STORE account' } },
+        { name: 'customer_link_id', type: 'string', kind: 'req', desc: { pt: 'ID único do link', en: 'Unique link ID' } },
+        { name: 'send_to_phone', type: 'string', kind: 'req', desc: { pt: 'Telefone para SMS', en: 'Phone number for SMS' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'req', desc: { pt: 'ID único, 12 caracteres', en: 'Unique ID, 12 characters' } },
+        { name: 'payment_method', type: 'fixed: imali', kind: 'fix', desc: { pt: 'Fixo: "imali"', en: 'Fixed: "imali"' } },
+        { name: 'payment_type', type: 'fixed: link', kind: 'fix', desc: { pt: 'Fixo: "link"', en: 'Fixed: "link"' } },
+      ],
+      body: { title: 'Pagamento de Serviços', short_description: 'PAY BY LINK', amount: '500.00', type: 'DIRECT', store_account_number: '290000001', customer_link_id: 'LINK_PARTNER_001', send_to_phone: '846002000', partner_transaction_id: 'SJM5LYOVU5GJ', payment_method: 'imali', payment_type: 'link', transaction_type: 'C2B' },
+      response: { data: { link_id: 'LNK9F3KX021P', customer_link_id: 'https://pay.imali.co.mz/l/LINK_PARTNER_001', amount: '500.00', imali_fee: '5.00', amount_to_credit: '495.00', status: 'PENDING' } } },
+    { key: 'qrcode', method: 'POST', path: '/payments', title: 'QR Code',
+      desc: { pt: 'Gera um QR Code dinâmico (terminal ou ticket) para pagamento via conta iMali.', en: 'Generates a dynamic QR Code (terminal or ticket) for payment via an iMali account.' },
+      params: [
+        { name: 'store_account_number', type: 'string', kind: 'req', desc: { pt: 'Conta STORE iMali', en: 'iMali STORE account' } },
+        { name: 'amount', type: 'decimal', kind: 'req', desc: { pt: 'Valor a pagar', en: 'Amount to pay' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'req', desc: { pt: 'ID único, 12 caracteres', en: 'Unique ID, 12 characters' } },
+        { name: 'qrcode_type', type: 'enum: DYNAMIC_TERMINAL|DYNAMIC_TICKET', kind: 'req', desc: { pt: 'Tipo de QR', en: 'QR type' } },
+        { name: 'payment_method', type: 'fixed: imali', kind: 'fix', desc: { pt: 'Fixo: "imali"', en: 'Fixed: "imali"' } },
+      ],
+      body: { store_account_number: '290000001', amount: '400.00', partner_transaction_id: 'FJNGMQWLXCP3', payment_method: 'imali', payment_type: 'qrcode', qrcode_type: 'DYNAMIC_TERMINAL', transaction_type: 'C2B' },
+      response: { data: { qrcode_id: 'a1b2c3d4-e5f6-47a8-9b0c-1d2e3f4a5b6c', partner_transaction_id: 'FJNGMQWLXCP3', amount: '400.00', qrcode_type: 'DYNAMIC_TERMINAL', status: 'PENDING' }, qrcode_token: 'a7c6a:fcc8ee9c...a37d0c' } },
+    { key: 'status', method: 'GET', path: '/payments/status', title: 'Verificar Estado', titleEn: 'Check Status',
+      desc: { pt: 'Verifica o estado actual de uma transação Push, Link ou QR Code.', en: 'Checks the current status of a Push, Link or QR Code transaction.' },
+      params: [
+        { name: 'payment_type', type: 'enum: push|link|qrcode', kind: 'req', desc: { pt: 'Tipo de pagamento a consultar', en: 'Payment type to check' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'opt', desc: { pt: 'ID da transação (push/link)', en: 'Transaction ID (push/link)' } },
+        { name: 'qrcode_token', type: 'string', kind: 'opt', desc: { pt: 'Token do QR Code', en: 'QR Code token' } },
+      ],
+      body: { partner_transaction_id: 'MPS25KLHLIKA', payment_type: 'push' },
+      response: { data: { status: 'SUCCESS', left_time: '0:22' } } },
+    { key: 'refresh', method: 'POST', path: '/payments/qrcode/refresh', title: 'Atualizar QR', titleEn: 'QR Refresh',
+      desc: { pt: 'Gera um novo QR Code dinâmico a partir de um token expirado.', en: 'Generates a new dynamic QR Code from an expired token.' },
+      params: [{ name: 'qrcode_token', type: 'string', kind: 'req', desc: { pt: 'Token do QR Code a renovar', en: 'QR Code token to renew' } }],
+      body: { qrcode_token: 'a7c6a:fcc8ee9c...a37d0c' },
+      response: { data: { qrcode_id: 'b7e2f9a1-...', partner_transaction_id: 'FJNGMQWLXCP3', amount: '400.00', status: 'PENDING' }, qrcode_token: 'f4d1b:aa32cc1e...ff90a2' } },
+  ];
+
+  var transferDefs = [
+    { key: 'b2c_check', method: 'POST', path: '/payments/check', title: 'Verificação B2C', titleEn: 'B2C Check',
+      desc: { pt: 'Verifica o valor total e taxas antes de executar uma transferência B2C.', en: 'Checks the total amount and fees before executing a B2C transfer.' },
+      params: [
+        { name: 'client_account_number', type: 'string', kind: 'req', desc: { pt: 'Número do destinatário', en: "Recipient's number" } },
+        { name: 'amount', type: 'decimal', kind: 'req', desc: { pt: 'Valor a transferir', en: 'Amount to transfer' } },
+        { name: 'store_account_number', type: 'string', kind: 'req', desc: { pt: 'Conta BUSINESS', en: 'BUSINESS account' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'req', desc: { pt: 'ID único, 12 caracteres', en: 'Unique ID, 12 characters' } },
+        { name: 'payment_method', type: 'enum: mpesa|emola|mkesh|imali', kind: 'req', desc: { pt: 'Método de pagamento', en: 'Payment method' } },
+        { name: 'transaction_type', type: 'fixed: B2C', kind: 'fix', desc: { pt: 'Fixo: "B2C"', en: 'Fixed: "B2C"' } },
+      ],
+      body: { client_account_number: '846002000', amount: '100.00', store_account_number: '290000002', partner_transaction_id: 'B2C25CHECK001', payment_method: 'mpesa', transaction_type: 'B2C' },
+      response: { data: { client_account_number: '846002000', amount: '100.00', total: '102.25', fee: '0.0225', masked_name: 'A*** B***' } } },
+    { key: 'b2c', method: 'POST', path: '/payments', title: 'Transferência B2C', titleEn: 'B2C Transfer',
+      desc: { pt: 'Executa uma transferência Business-to-Consumer (B2C) para carteiras móveis ou conta iMali.', en: 'Executes a Business-to-Consumer (B2C) transfer to mobile wallets or an iMali account.' },
+      params: [
+        { name: 'client_account_number', type: 'string', kind: 'req', desc: { pt: 'Número do destinatário', en: "Recipient's number" } },
+        { name: 'amount', type: 'decimal', kind: 'req', desc: { pt: 'Valor a transferir', en: 'Amount to transfer' } },
+        { name: 'store_account_number', type: 'string', kind: 'req', desc: { pt: 'Conta BUSINESS', en: 'BUSINESS account' } },
+        { name: 'partner_transaction_id', type: 'string', kind: 'req', desc: { pt: 'ID único, 12 caracteres', en: 'Unique ID, 12 characters' } },
+        { name: 'payment_method', type: 'enum: mpesa|emola|mkesh|imali', kind: 'req', desc: { pt: 'Método de pagamento', en: 'Payment method' } },
+        { name: 'transaction_type', type: 'fixed: B2C', kind: 'fix', desc: { pt: 'Fixo: "B2C"', en: 'Fixed: "B2C"' } },
+      ],
+      body: { client_account_number: '846002000', amount: '100.00', store_account_number: '290000002', partner_transaction_id: 'B2C25TRANS001', payment_method: 'mpesa', transaction_type: 'B2C' },
+      response: { code: 'IMS002', success: 'Created Successfully', type: 'IMS', message: 'Transferência feita com sucesso' } },
+  ];
+
+  function defTitle(d) { return (currentLang === 'en' && d.titleEn) ? d.titleEn : d.title; }
+
+  var allDefs = paymentDefs.concat(transferDefs);
+
+  var paymentDots = [
+    { name: 'M-Pesa', color: '#D92B2B' }, { name: 'e-Mola', color: '#F59E0B' },
+    { name: 'mKesh', color: '#3B82F6' }, { name: 'iMali', color: '#52A828' },
+  ];
+  var flowCards = [
+    { num: '01', title: 'Push Payment', desc: { pt: 'Cria uma transação e envia notificação push ao cliente para confirmar.', en: 'Creates a transaction and sends a push notification to the customer to confirm.' } },
+    { num: '02', title: 'Pay-By-Link', desc: { pt: 'Gera link e envia SMS. Cliente escolhe método ao clicar.', en: 'Generates a link and sends an SMS. The customer chooses the method when they click it.' } },
+    { num: '03', title: 'QR Code', desc: { pt: 'Gera QR Code dinâmico para pagamento com conta iMali.', en: 'Generates a dynamic QR Code for payment with an iMali account.' } },
+  ];
+  var authSteps = [
+    { n: 1, title: { pt: 'Receber credenciais da Paytek', en: 'Receive credentials from Paytek' }, desc: { pt: 'Após registo como parceiro, a Paytek fornece api_key e publicKey para o ambiente Sandbox.', en: 'After registering as a partner, Paytek provides an api_key and publicKey for the Sandbox environment.' } },
+    { n: 2, title: { pt: 'Gerar a privateKey', en: 'Generate the privateKey' }, desc: { pt: 'Encripte o api_key com RSA-ES-PKCS1 usando a publicKey para obter a privateKey.', en: 'Encrypt the api_key with RSA-ES-PKCS1 using the publicKey to obtain the privateKey.' } },
+    { n: 3, title: { pt: 'Incluir em cada pedido', en: 'Include it in every request' }, desc: { pt: 'Envie Authorization: Bearer {privateKey} e X-Client-ID em todos os headers.', en: 'Send Authorization: Bearer {privateKey} and X-Client-ID in every header.' } },
+  ];
+  var headerRows = [
+    { k: 'Authorization', v: 'Bearer <privateKey>' }, { k: 'X-Client-ID', v: '<your_client_id>' },
+    { k: 'Content-Type', v: 'application/json' }, { k: 'Accept', v: 'application/json' },
+  ];
+  var successCodes = [{ code: '200', label: 'Success' }, { code: '201', label: 'Success — Created' }];
+  var errorCodes = [
+    { code: '400', label: { pt: 'partner_transaction_id com menos de 12 caracteres', en: 'partner_transaction_id less than 12 characters' } },
+    { code: '401', label: { pt: 'Pagamento não aceite / transação expirada', en: 'Payment not accepted / transaction expired' } },
+    { code: '402', label: { pt: 'Valor inválido (negativo ou zero)', en: 'Invalid amount (negative or zero)' } },
+    { code: '404', label: { pt: 'Cliente/loja/conta inválida', en: 'Invalid customer/store/account' } },
+    { code: '405', label: { pt: 'Método não permitido', en: 'Method not allowed' } },
+    { code: '406', label: { pt: 'partner_transaction_id já em uso', en: 'partner_transaction_id already in use' } },
+    { code: '407', label: { pt: 'Saldo insuficiente', en: 'Insufficient funds' } },
+    { code: '408', label: { pt: 'Conta/loja bloqueada', en: 'Account/store blocked' } },
+    { code: '409', label: { pt: 'Valor não disponível', en: 'Amount not available' } },
+    { code: '422', label: { pt: 'Pedido mal formatado', en: 'Badly formatted request' } },
+    { code: '500', label: { pt: 'Token inválido', en: 'Invalid token' } },
+    { code: '501', label: { pt: 'Limite KYC do cliente atingido', en: 'Customer KYC limit reached' } },
+    { code: '502', label: { pt: 'Limite KYC da loja atingido', en: 'Store KYC limit reached' } },
+  ];
+  var webhookEvents = [
+    { event: 'PAYMENT.PENDING', label: { pt: 'Pagamento criado, aguarda conclusão', en: 'Payment created, awaiting completion' }, color: '#ffa657' },
+    { event: 'PAYMENT.SUCCESS', label: { pt: 'Pagamento concluído com sucesso', en: 'Payment completed successfully' }, color: '#6DC135' },
+    { event: 'PAYMENT.FAILED', label: { pt: 'Pagamento falhou', en: 'Payment failed' }, color: '#ff7b72' },
+  ];
+  var webhookFlow = [
+    { pt: 'Cliente inicia transação no sistema do parceiro', en: "Customer starts a transaction in the partner's system" },
+    { pt: 'iMali Gateway processa a transação e atualiza o estado', en: 'iMali Gateway processes the transaction and updates the status' },
+    { pt: 'Gateway envia requisição HTTP POST para a callback_url configurada', en: 'Gateway sends an HTTP POST request to the configured callback_url' },
+    { pt: 'Sistema do parceiro valida assinatura e processa a notificação', en: "Partner's system validates the signature and processes the notification" },
+  ];
+  var webhookSecSteps = [
+    { n: 1, title: { pt: 'Ler dados do header', en: 'Read header data' }, desc: { pt: 'Obter X-Webhook-Timestamp e X-Webhook-Signature do header.', en: 'Get X-Webhook-Timestamp and X-Webhook-Signature from the header.' } },
+    { n: 2, title: { pt: 'Construir string assinada', en: 'Build the signed string' }, desc: { pt: 'Concatenar: timestamp + "." + payload_bruto', en: 'Concatenate: timestamp + "." + raw_payload' } },
+    { n: 3, title: { pt: 'Gerar assinatura esperada', en: 'Generate the expected signature' }, desc: { pt: 'HMAC-SHA256(signed_string, webhook_secret)', en: 'HMAC-SHA256(signed_string, webhook_secret)' } },
+    { n: 4, title: { pt: 'Comparar e validar tempo', en: 'Compare and validate timing' }, desc: { pt: 'Usar hash_equals() para comparação. Validar timestamp ≤ 5 min.', en: 'Use hash_equals() for comparison. Validate timestamp ≤ 5 min.' } },
+  ];
+
+  // ── state ──
+  var state = { openEndpoint: null, drawerOpen: false, filter: '', sbKey: 'push', sbValues: {}, sbFieldErrs: {} };
+
+  var header = document.querySelector('.app-header');
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  // key → section element id
+  function elementForKey(key) {
+    var map = {
+      intro: 'sec-intro', auth: 'sec-auth', codes: 'sec-codes',
+      webhooks: 'sec-webhooks', 'webhook-security': 'sec-webhook-security', sandbox: 'sec-sandbox',
+    };
+    if (map[key]) return document.getElementById(map[key]);
+    return document.getElementById('ep-' + key); // endpoint accordions
+  }
+
+  function goTo(key) {
+    closeDrawer();
+    var target = elementForKey(key);
+    if (!target) return;
+    // open the endpoint accordion if navigating to one
+    if (/^(push|link|qrcode|status|refresh|b2c_check|b2c)$/.test(key) && state.openEndpoint !== key) {
+      state.openEndpoint = key;
+      renderEndpoints();
+      target = document.getElementById('ep-' + key);
+    }
+    var headerH = header ? header.offsetHeight : 0;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 6;
+    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+  }
+
+  // ── static list renders ──
+  function renderStatics() {
+    var dotsWrap = document.getElementById('paymentDots');
+    dotsWrap.innerHTML = '';
+    paymentDots.forEach(function (p) {
+      dotsWrap.appendChild(el('div', 'dot-pill', '<span class="dot" style="background:' + p.color + '"></span>' + esc(p.name)));
+    });
+    var flowWrap = document.getElementById('flowCards');
+    flowWrap.innerHTML = '';
+    flowCards.forEach(function (f) {
+      flowWrap.appendChild(el('div', 'flow-card',
+        '<div class="flow-num">' + esc(f.num) + '</div><div class="flow-title">' + esc(f.title) + '</div><div class="flow-desc">' + esc(tr(f.desc)) + '</div>'));
+    });
+    var authWrap = document.getElementById('authSteps');
+    authWrap.innerHTML = '';
+    authSteps.forEach(function (s) {
+      authWrap.appendChild(el('div', 'step',
+        '<span class="step-n">' + s.n + '</span><div><div class="step-title">' + esc(tr(s.title)) + '</div><div class="step-desc">' + esc(tr(s.desc)) + '</div></div>'));
+    });
+    var hWrap = document.getElementById('headerRows');
+    hWrap.innerHTML = '';
+    headerRows.forEach(function (h) {
+      hWrap.appendChild(el('div', 'kv-row', '<span class="k">' + esc(h.k) + '</span><span class="v">' + esc(h.v) + '</span>'));
+    });
+    var scWrap = document.getElementById('successCodes');
+    scWrap.innerHTML = '';
+    successCodes.forEach(function (c) {
+      scWrap.appendChild(el('div', 'code-row ok', '<span class="code">' + esc(c.code) + '</span>' + esc(c.label)));
+    });
+    var ecWrap = document.getElementById('errorCodes');
+    ecWrap.innerHTML = '';
+    errorCodes.forEach(function (c) {
+      ecWrap.appendChild(el('div', 'code-row err', '<span class="code">' + esc(c.code) + '</span>' + esc(tr(c.label))));
+    });
+    var weWrap = document.getElementById('webhookEvents');
+    weWrap.innerHTML = '';
+    webhookEvents.forEach(function (w) {
+      weWrap.appendChild(el('div', 'wh-event', '<span class="dot" style="background:' + w.color + '"></span><code>' + esc(w.event) + '</code>' + esc(tr(w.label))));
+    });
+    var wfWrap = document.getElementById('webhookFlow');
+    wfWrap.innerHTML = '';
+    webhookFlow.forEach(function (item) { wfWrap.appendChild(el('li', '', esc(tr(item)))); });
+    var wsWrap = document.getElementById('webhookSecSteps');
+    wsWrap.innerHTML = '';
+    webhookSecSteps.forEach(function (s) {
+      wsWrap.appendChild(el('div', 'step',
+        '<span class="step-n">' + s.n + '</span><div><div class="step-title">' + esc(tr(s.title)) + '</div><div class="step-desc">' + esc(tr(s.desc)) + '</div></div>'));
+    });
+  }
+
+  // ── endpoints ──
+  function paramBadge(kind) {
+    if (kind === 'req') return '<span class="badge req">' + esc(t('req')) + '</span>';
+    if (kind === 'opt') return '<span class="badge opt">' + esc(t('opt')) + '</span>';
+    if (kind === 'fix') return '<span class="badge fix">' + esc(t('fix')) + '</span>';
+    return '';
+  }
+
+  function copyToClipboard(text, btn) {
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var prev = btn.textContent;
+    btn.textContent = t('copied');
+    setTimeout(function () { btn.textContent = prev; }, 1500);
+  }
+
+  function buildEndpoint(d) {
+    var open = state.openEndpoint === d.key;
+    var card = el('div', 'endpoint');
+    card.id = 'ep-' + d.key;
+    var verbCls = d.method === 'GET' ? 'get' : 'post';
+    var head = el('button', 'ep-head',
+      '<span class="verb ' + verbCls + '">' + d.method + '</span>' +
+      '<span class="ep-title">' + esc(defTitle(d)) + '</span>' +
+      '<span class="ep-chev">' + (open ? '−' : '+') + '</span>');
+    head.type = 'button';
+    head.addEventListener('click', function () {
+      state.openEndpoint = open ? null : d.key;
+      renderEndpoints();
+    });
+    card.appendChild(head);
+
+    if (open) {
+      var params = d.params.map(function (p) {
+        return '<div class="param"><div class="param-top">' +
+          '<code class="param-name">' + esc(p.name) + '</code>' +
+          '<span class="param-type">' + esc(p.type) + '</span>' + paramBadge(p.kind) +
+          '</div><div class="param-desc">' + esc(tr(p.desc)) + '</div></div>';
+      }).join('');
+      var curl = buildCurl(d.method, d.path, d.body);
+      var response = j(d.response);
+
+      var body = el('div', 'ep-body',
+        '<div class="ep-path"><code>' + esc(d.method) + ' ' + esc(d.path) + '</code></div>' +
+        '<p class="ep-desc">' + esc(tr(d.desc)) + '</p>' +
+        '<div class="ep-sublabel">' + esc(t('params')) + '</div>' +
+        '<div class="params">' + params + '</div>' +
+        '<div class="ex-head"><span class="ex-label">' + esc(t('example_curl')) + '</span><button class="copy-btn" type="button" data-copy="curl">' + esc(t('copy')) + '</button></div>' +
+        '<div class="pre"><pre>' + esc(curl) + '</pre></div>' +
+        '<div class="ex-head"><span class="ex-label ok">' + esc(t('example_resp')) + '</span><button class="copy-btn" type="button" data-copy="resp">' + esc(t('copy')) + '</button></div>' +
+        '<div class="pre"><pre>' + esc(response) + '</pre></div>');
+      body.querySelector('[data-copy="curl"]').addEventListener('click', function (e) { copyToClipboard(curl, e.currentTarget); });
+      body.querySelector('[data-copy="resp"]').addEventListener('click', function (e) { copyToClipboard(response, e.currentTarget); });
+      card.appendChild(body);
+    }
+    return card;
+  }
+
+  function renderEndpoints() {
+    var pWrap = document.getElementById('paymentEndpoints');
+    pWrap.innerHTML = '';
+    paymentDefs.forEach(function (d) { pWrap.appendChild(buildEndpoint(d)); });
+    var tWrap = document.getElementById('transferEndpoints');
+    tWrap.innerHTML = '';
+    transferDefs.forEach(function (d) { tWrap.appendChild(buildEndpoint(d)); });
+  }
+
+  // ── drawer ──
+  var drawer = document.getElementById('drawer');
+  var drawerOverlay = document.getElementById('drawerOverlay');
+
+  function drawerGroups() {
+    return [
+      { label: t('drawer_intro'), items: [{ key: 'intro', label: t('drawer_intro_item') }, { key: 'auth', label: t('drawer_auth') }, { key: 'codes', label: t('drawer_codes') }] },
+      { label: t('drawer_payments'), items: paymentDefs.map(function (d) { return { key: d.key, label: defTitle(d), method: d.method }; }) },
+      { label: t('drawer_transfers'), items: transferDefs.map(function (d) { return { key: d.key, label: defTitle(d), method: d.method }; }) },
+      { label: t('drawer_webhooks'), items: [{ key: 'webhooks', label: t('drawer_webhooks_overview') }, { key: 'webhook-security', label: t('drawer_webhooks_security') }] },
+      { label: t('drawer_tools'), items: [{ key: 'sandbox', label: t('drawer_sandbox') }] },
+    ];
+  }
+
+  function renderDrawer() {
+    var nav = document.getElementById('drawerNav');
+    nav.innerHTML = '';
+    var filter = state.filter.trim().toLowerCase();
+    drawerGroups().forEach(function (g) {
+      var items = g.items.filter(function (it) { return !filter || it.label.toLowerCase().indexOf(filter) !== -1; });
+      if (!items.length) return;
+      var group = el('div', 'drawer-group');
+      group.appendChild(el('div', 'drawer-group-label', esc(g.label)));
+      items.forEach(function (it) {
+        var btn = el('button', 'drawer-link',
+          (it.method ? '<span class="m">' + it.method + '</span>' : '') + esc(it.label));
+        btn.type = 'button';
+        btn.addEventListener('click', function () { goTo(it.key); });
+        group.appendChild(btn);
+      });
+      nav.appendChild(group);
+    });
+  }
+
+  function openDrawer() {
+    drawer.classList.add('open'); drawerOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    state.drawerOpen = true;
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open'); drawerOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    state.drawerOpen = false;
+  }
+
+  // ── sandbox ──
+  function activeEp() { return allDefs.filter(function (d) { return d.key === state.sbKey; })[0] || allDefs[0]; }
+
+  function renderSbEndpointOptions() {
+    var sel = document.getElementById('sbEndpoint');
+    sel.innerHTML = '';
+    allDefs.forEach(function (d) {
+      var o = document.createElement('option');
+      o.value = d.key; o.textContent = d.method + ' — ' + defTitle(d);
+      sel.appendChild(o);
+    });
+    sel.value = state.sbKey;
+    sel.addEventListener('change', function (e) {
+      state.sbKey = e.target.value; state.sbValues = {}; state.sbFieldErrs = {};
+      clearSbOutput();
+      renderSbFields();
+    });
+  }
+
+  function renderSbFields() {
+    var wrap = document.getElementById('sbFields');
+    wrap.innerHTML = '';
+    activeEp().params.filter(function (p) { return p.kind !== 'fix'; }).forEach(function (p) {
+      var isSelect = p.type.indexOf('enum:') === 0;
+      var options = isSelect ? p.type.replace('enum:', '').trim().split('|') : [];
+      var value = state.sbValues[p.name] != null ? state.sbValues[p.name] : (isSelect ? options[0] : '');
+      var field = el('div', 'sb-field');
+      var reqStar = p.kind === 'req' ? ' <span class="sb-req">*</span>' : '';
+      var control;
+      var pDesc = tr(p.desc);
+      if (isSelect) {
+        control = '<select class="sb-input" data-name="' + p.name + '">' +
+          options.map(function (o) { return '<option' + (o === value ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+      } else {
+        control = '<input class="sb-input" data-name="' + p.name + '" value="' + esc(value) + '" placeholder="' + esc(pDesc) + '">';
+      }
+      var err = state.sbFieldErrs[p.name];
+      field.innerHTML = '<label class="sb-label">' + esc(p.name) + reqStar + '</label>' + control +
+        (err ? '<div class="sb-err">' + esc(err) + '</div>' : '<div class="sb-hint">' + esc(pDesc) + '</div>');
+      var ctrl = field.querySelector('[data-name]');
+      ctrl.addEventListener(isSelect ? 'change' : 'input', function (e) {
+        state.sbValues[p.name] = e.target.value;
+        delete state.sbFieldErrs[p.name];
+      });
+      wrap.appendChild(field);
+    });
+  }
+
+  function clearSbOutput() {
+    document.getElementById('sbStatus').classList.add('hidden');
+    var resp = document.getElementById('sbResponse');
+    resp.classList.add('hidden'); resp.textContent = '';
+    document.getElementById('sbEmpty').classList.remove('hidden');
+  }
+
+  function showError(id, msg) {
+    var node = document.getElementById(id);
+    node.textContent = msg; node.classList.remove('hidden');
+  }
+  function hideError(id) { document.getElementById(id).classList.add('hidden'); }
+
+  function sendSandbox() {
+    var ep = activeEp();
+    var token = document.getElementById('sbToken').value.trim();
+    var clientId = document.getElementById('sbClientId').value.trim();
+    var ok = true;
+    if (!token) { showError('sbTokenErr', t('err_token')); ok = false; } else hideError('sbTokenErr');
+    if (!clientId) { showError('sbClientErr', t('err_client')); ok = false; } else hideError('sbClientErr');
+
+    state.sbFieldErrs = {};
+    ep.params.filter(function (p) { return p.kind === 'req'; }).forEach(function (p) {
+      var isSelect = p.type.indexOf('enum:') === 0;
+      var fallback = isSelect ? p.type.replace('enum:', '').trim().split('|')[0] : '';
+      var v = (state.sbValues[p.name] != null ? state.sbValues[p.name] : fallback).toString().trim();
+      if (!v) { state.sbFieldErrs[p.name] = t('err_required'); ok = false; return; }
+      if (p.name === 'partner_transaction_id' && v.length !== 12) { state.sbFieldErrs[p.name] = t('err_txn12'); ok = false; }
+      if (p.name === 'amount' && parseFloat(v) < 10) { state.sbFieldErrs[p.name] = t('err_amount'); ok = false; }
+    });
+    renderSbFields();
+    if (!ok) return;
+
+    var sendBtn = document.getElementById('sbSend');
+    sendBtn.textContent = t('sending');
+    setTimeout(function () {
+      sendBtn.textContent = t('send');
+      document.getElementById('sbEmpty').classList.add('hidden');
+      var resp = document.getElementById('sbResponse');
+      resp.textContent = j(ep.response); resp.classList.remove('hidden');
+      var status = document.getElementById('sbStatus');
+      status.textContent = '200 OK'; status.classList.remove('hidden');
+    }, 500 + Math.random() * 500);
+  }
+
+  // ── wiring ──
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    if (state.drawerOpen) closeDrawer(); else openDrawer();
+  });
+  drawerOverlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.drawerOpen) closeDrawer(); });
+  document.getElementById('search').addEventListener('input', function (e) {
+    state.filter = e.target.value; renderDrawer();
+    if (!state.drawerOpen && e.target.value.trim()) openDrawer();
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (n) {
+    n.addEventListener('click', function () { goTo(n.getAttribute('data-goto')); });
+  });
+  document.getElementById('sbSend').addEventListener('click', sendSandbox);
+
+  // ── i18n apply + full re-render ──
+  function applyStaticI18n() {
+    document.documentElement.setAttribute('lang', currentLang);
+    document.querySelectorAll('[data-i18n]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n');
+      if (T[currentLang][key] !== undefined) elx.textContent = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (elx) {
+      var key = elx.getAttribute('data-i18n-html');
+      if (T[currentLang][key] !== undefined) elx.innerHTML = T[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (elx) {
+      elx.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var idx = pair.indexOf(':');
+        if (idx === -1) return;
+        var attr = pair.slice(0, idx).trim();
+        var key = pair.slice(idx + 1).trim();
+        if (T[currentLang][key] !== undefined) elx.setAttribute(attr, T[currentLang][key]);
+      });
+    });
+    var langCur = document.getElementById('langCur');
+    if (langCur) langCur.textContent = currentLang === 'en' ? 'EN' : 'PT';
+  }
+
+  function renderAll() {
+    applyStaticI18n();
+    renderStatics();
+    renderEndpoints();
+    renderDrawer();
+    renderSbEndpointOptions();
+    renderSbFields();
+  }
+
+  var langToggle = document.getElementById('langToggle');
+  langToggle && langToggle.addEventListener('click', function () {
+    currentLang = currentLang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    renderAll();
+  });
+
+  // ── init ──
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Proposta B: palco com telemóvel e pódio (estrutura inspirada em hero "app + objectos à volta"),
+   identidade iMali (verde) e ladrilhos de vidro em órbita 3D. Carrega depois de hero.css. */
+
+.hero-b .hero-visual { height: clamp(430px, 41vw, 610px); }
+.hero-b .orb { top: 47%; left: 50%; z-index: 1; }
+
+/* ---------- palco: brilho + pódio em degraus ---------- */
+.stage-glow { position: absolute; left: 50%; top: 46%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 38%, transparent), transparent 72%); }
+.pod { position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--green) 26%, transparent) 0%, color-mix(in srgb, var(--text) 3%, transparent) 75%, transparent 100%);
+  box-shadow: inset 0 1.5px 0 color-mix(in srgb, var(--text) 38%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
+.pod.back  { bottom: 11%; width: 58%; height: 34%; border-radius: 20px 20px 0 0; }
+.pod.front { bottom: 0;   width: 98%; height: 19%; border-radius: 24px 24px 0 0; }
+
+/* ---------- telemóvel ---------- */
+.phone { position: absolute; z-index: 2; left: 0; right: 0; margin: 0 auto; bottom: 10%; height: 78%; aspect-ratio: 9 / 18.4; container-type: inline-size; }
+.phone-in { position: relative; width: 100%; height: 100%; padding: 3.4%; border-radius: 12cqw; background: linear-gradient(160deg, #1b2418, #0a0d09);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2), 0 0 0 2px #151b12, 0 38px 60px rgba(0,0,0,.5), 0 0 70px color-mix(in srgb, var(--green) 32%, transparent);
+  transform: rotate(-5deg); animation: phone-float 8s ease-in-out infinite; }
+.notch { position: absolute; z-index: 2; left: 50%; top: 4.6%; width: 26%; height: 2.4%; margin-left: -13%; border-radius: 99px; background: #05070405; background: #050704; }
+.scr { height: 100%; padding: 13% 7% 6%; border-radius: 9.6cqw; overflow: hidden; display: flex; flex-direction: column; gap: 4.5cqw; color: #fff; font-size: 4.3cqw; line-height: 1.2;
+  background: radial-gradient(120% 60% at 80% 0%, rgba(105,205,60,.22), transparent 60%), linear-gradient(180deg, #11190e, #080a07); }
+.scr-top { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 4.8cqw; }
+.scr-top i { width: 7cqw; height: 7cqw; border-radius: 50%; background: linear-gradient(135deg, var(--green-light), var(--green-dark)); }
+.scr-title { font-size: 3.6cqw; color: rgba(255,255,255,.6); }
+.scr-qr { display: flex; align-items: center; gap: 4cqw; padding: 4cqw; border-radius: 5cqw; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.scr-qr img { width: 15cqw; height: 15cqw; padding: 2cqw; border-radius: 3cqw; background: rgba(105,205,60,.9); filter: none; object-fit: contain; }
+.scr-qr b { display: block; font-size: 4.2cqw; } .scr-qr small { color: rgba(255,255,255,.6); font-size: 3.3cqw; }
+.scr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4cqw; }
+.scr-list li { display: flex; align-items: center; gap: 3.4cqw; padding: 2.6cqw 3.4cqw; border-radius: 4cqw; background: rgba(255,255,255,.055); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font-weight: 600; }
+.scr-list em { margin-left: auto; font-style: normal; color: rgba(255,255,255,.45); }
+.chip { --tint: #888; width: 8.4cqw; height: 8.4cqw; border-radius: 2.6cqw; display: grid; place-items: center; flex: none;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 85%, #fff 0%), color-mix(in srgb, var(--tint2, var(--tint)) 70%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55); }
+.chip img { width: 60%; height: 60%; object-fit: contain; filter: brightness(0) invert(1); }
+.scr-btn { margin-top: auto; height: 11cqw; border-radius: 99px; display: grid; place-items: center; font-weight: 700; color: #07120a;
+  background: linear-gradient(180deg, var(--green-light), var(--green)); box-shadow: 0 8px 18px rgba(82,168,40,.35); }
+
+@keyframes phone-float { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-10px); } }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 900px) { .hero-b .hero-visual { height: 460px; } }
+@media (max-width: 560px) { .hero-b .hero-visual { height: 400px; } .hero-b .orb { width: min(27%, 100px); } .phone { height: 72%; bottom: 12%; } }
+@media (min-width: 901px) and (max-height: 820px) { .hero-b .hero-visual { height: clamp(360px, 38vw, 500px); } }
+@media (prefers-reduced-motion: reduce) { .phone-in { animation: none; } }
+
+/* ---------- moedas (PNG renderizado ou canvas 3D vivo) ---------- */
+.hero-b .orb.is-coin { width: min(31%, 200px); }
+.coin { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 22px 26px rgba(0,0,0,.5)); animation: float 7s ease-in-out infinite; }
+@media (max-width: 560px) { .hero-b .orb.is-coin { width: min(34%, 130px); } }
+@media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
